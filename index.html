@@ -308,6 +308,9 @@
   .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform 0.2s ease, background 0.2s ease; }
   .toggle[aria-checked="true"] .switch { background: var(--accent); border-color: transparent; }
   .toggle[aria-checked="true"] .switch::after { transform: translateX(14px); background: var(--accent-ink); }
+  /* Settings: the current choice, at the end of a row */
+  .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .settings .group { margin-bottom: 24px; }
   /* Eye: is this category visible? */
   .eyebtn { flex: none; display: grid; place-items: center; color: var(--accent); }
   .eyebtn.is-off { color: var(--muted); }
@@ -5468,6 +5471,7 @@ I.image = ic("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1
 
 I.search = ic("M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z|M21 21l-4.35-4.35", 18);
 I.chevDown = ic("M6 9l6 6 6-6", 18, 2.4);
+I.sliders = ic("M4 21v-7|M4 10V3|M12 21v-9|M12 8V3|M20 21v-5|M20 12V3|M1 14h6|M9 8h6|M17 16h6", 20);
 I.sort = ic("M7 4v16|M3 8l4-4 4 4|M17 20V4|M13 16l4 4 4-4", 18);
 
 // Labels: your own tags on a list (e.g. "Food", "Weekend"), shown as little
@@ -5532,7 +5536,7 @@ const grip = `<span class="grip" aria-hidden="true">${I.grip}</span>`;
 
 function render() {
   const r = route();
-  if (r.view === "home" || r.view === "manage") cur = null;
+  if (["home", "manage", "settings"].includes(r.view)) cur = null;
 
   if (r.view === "list" || r.view === "edit" || r.view === "cat") {
     const list = findList(r.id);
@@ -5549,6 +5553,8 @@ function render() {
     }
   } else if (r.view === "manage") {
     renderManage();
+  } else if (r.view === "settings") {
+    renderSettings();
   } else {
     renderHome();
   }
@@ -5601,9 +5607,15 @@ function fillHomeList() {
     : `<div class="no-match"><p class="hint">No lists match${homeQuery.trim() ? ` “${esc(homeQuery.trim())}”` : ""}.</p><button class="pill" data-act="clearFilters">Clear search and filter</button></div>`;
 }
 
-function renderHome() {
+// The labels Home can be filtered by.
+function homeLabels() {
   const labels = allLabels(db.lists.filter((l) => !l.off));
   if (db.view.label && !labels.includes(db.view.label)) db.view.label = null; // that label is gone
+  return labels;
+}
+
+function renderHome() {
+  const labels = homeLabels();
   const chips = labels.length ? `
     <div class="chips-row" role="toolbar" aria-label="Filter by label">
       <button class="chip${db.view.label ? "" : " on"}" data-act="filterLabel" data-v="">All</button>
@@ -6042,6 +6054,48 @@ function renderManage() {
     </main>`;
 }
 
+// Every app-wide setting in one place, the ones you'd change most often first. Each can also be
+// changed where it's used (result screen, Home, Menu). A list's own settings are in Edit lists.
+function renderSettings() {
+  const hidden = db.lists.filter((l) => l.off).length;
+  const row = (act, ico, name, sub, value) => `
+        <button class="row" data-act="${act}">
+          <span class="menu-icon">${ico}</span>
+          <span class="row-text"><div class="row-name">${name}</div><div class="row-sub">${sub}</div></span>
+          ${value == null ? "" : `<span class="row-value">${esc(value)}</span><span class="chev">${I.chev}</span>`}
+        </button>`;
+  app.innerHTML = `
+    <main class="view settings">
+      <header class="head">
+        <h1>Settings</h1>
+        <button class="pill" data-act="done">Done</button>
+      </header>
+      <div class="label">Picking</div>
+      <div class="group">
+        <button class="row toggle" data-act="wheel" role="switch" aria-checked="${!!db.wheel}">
+          <span class="menu-icon">${I.reroll}</span>
+          <span class="row-text"><div class="row-name">Wheel and Reels</div><div class="row-sub">Spin before showing the answer</div></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="label">Home screen</div>
+      <div class="group">
+        ${row("sortSheet", I.sort, "Sort lists", "The order lists show in", SORTS[db.view.sort || "custom"])}
+        ${homeLabels().length ? row("filterSheet", I.tag, "Filter by label", "Which lists show", db.view.label || "All") : ""}
+      </div>
+      <div class="label">Lists</div>
+      <div class="group">
+        ${row("openManage", I.lists, "Edit lists", "Add, rename, reorder, hide, delete", hidden ? `${hidden} hidden` : "")}
+      </div>
+      <div class="label">Backup</div>
+      <div class="group">
+        ${row("export", I.download, "Back up", "Save a backup file to Downloads")}
+        ${row("import", I.upload, "Restore from backup", "Replace lists with a backup file")}
+      </div>
+      <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>
+    </main>`;
+}
+
 // Our own "Are you sure?" sheet. The browser's confirm() box doesn't show
 // in some installed apps and previews (it just answers Cancel).
 // Resolves true for the main button; false for Cancel, a backdrop tap or Back.
@@ -6084,6 +6138,7 @@ function renderSheet(again) {
         <button class="row" data-act="manage"><span class="menu-icon">${I.lists}</span><span class="row-text"><div class="row-name">Edit lists</div><div class="row-sub">Add, rename, reorder, hide, delete</div></span></button>
         <button class="row" data-act="export"><span class="menu-icon">${I.download}</span><span class="row-text"><div class="row-name">Back up</div><div class="row-sub">Save a backup file to Downloads</div></span></button>
         <button class="row" data-act="import"><span class="menu-icon">${I.upload}</span><span class="row-text"><div class="row-name">Restore from backup</div><div class="row-sub">Replace lists with a backup file</div></span></button>
+        <button class="row" data-act="settings"><span class="menu-icon">${I.sliders}</span><span class="row-text"><div class="row-name">Settings</div><div class="row-sub">Wheel, Home screen, lists, backup</div></span></button>
       </div>
       <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>`;
   } else if (kind === "pick") {
@@ -6182,6 +6237,13 @@ function renderSheet(again) {
           ${on === v ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     body = `<h2 class="sheet-title">Sort lists</h2><div class="group">${rows}</div>`;
+  } else if (kind === "filter") {
+    const rows = ["", ...homeLabels()].map((s) => `
+        <button class="row compact" data-act="setFilter" data-v="${esc(s)}">
+          <span class="row-text">${s ? labelPill(s) : `<div class="row-name">All</div>`}</span>
+          ${(db.view.label || "") === s ? `<span class="check">${I.check}</span>` : ""}
+        </button>`).join("");
+    body = `<h2 class="sheet-title">Filter by label</h2><div class="group">${rows}</div>`;
   } else if (kind === "icon") {
     const list = currentList();
     if (!list) return noSheet();
@@ -6400,6 +6462,11 @@ const actions = {
     render();
   },
   openManage: () => go("/manage"),
+  settings: () => {
+    // Same for the Settings screen.
+    history.replaceState({ d: depth() }, "", "#/settings");
+    render();
+  },
   listActive: (el) => {
     // Hidden lists stay out of Home and its search; they're only here in Edit lists.
     const l = findList(el.dataset.id);
@@ -6440,6 +6507,12 @@ const actions = {
   sortSheet: () => openSheet("sort"),
   setSort: (el) => {
     db.view.sort = el.dataset.v;
+    save();
+    closeSheet();
+  },
+  filterSheet: () => openSheet("filter"),
+  setFilter: (el) => {
+    db.view.label = el.dataset.v || null;
     save();
     closeSheet();
   },
@@ -6552,13 +6625,14 @@ const actions = {
     closeSheet();
   },
 
+  // From the Menu (close it) or from Settings (stay there).
   export: () => {
-    closeSheet();
+    if (shownSheet) closeSheet();
     exportBackup();
   },
   import: () => {
     $("#file").click();
-    closeSheet();
+    if (shownSheet) closeSheet();
   },
 };
 
@@ -7079,8 +7153,8 @@ $("#file").addEventListener("change", async (e) => {
   const set = obj[SETTINGS_KEY];
   if (set && SORTS[set.sort]) db.view.sort = set.sort;
   save();
-  history.replaceState({ d: depth() }, "", "#/");
-  render();
+  if (route().view === "settings") back();
+  else { history.replaceState({ d: depth() }, "", "#/"); render(); }
   toast(`Restored ${names.length} lists`);
 });
 
