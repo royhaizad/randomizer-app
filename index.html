@@ -9,7 +9,7 @@
 <script>
 // The look, set before anything is drawn: a style, in Light or Dark. LOOK is how this version starts;
 // what you choose in Settings is saved on this device and always wins.
-const LOOK = { style: "og", theme: "auto", key: "randomizer." };
+const LOOK = { style: "pixel", theme: "light", key: "randomizer.adam." };
 // Each style: its name, a few words about it, the phone's top bar in Light and in Dark, and the fonts it opens with.
 const STYLES = {
   og: ["O.G.", "The original look", "#F3F5F7", "#07090C", "plus-jakarta-sans"],
@@ -24,7 +24,8 @@ const STYLES = {
 const STYLE_KEY = LOOK.key + "style", THEME_KEY = LOOK.key + "theme";
 const deviceDark = matchMedia("(prefers-color-scheme: dark)");
 let style = null, theme = null; // theme is "auto" (follows the device), "light" or "dark"
-try { style = localStorage.getItem(STYLE_KEY); theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+try { style = localStorage.getItem(STYLE_KEY); theme = localStorage.getItem(THEME_KEY) || (!localStorage.getItem("randomizer.v1") && localStorage.getItem("randomizer.theme")); } catch (e) {}
+// (A theme chosen before this version had its own settings still counts, unless Roy's version is on this device too.)
 if (!Object.hasOwn(STYLES, style)) style = LOOK.style;
 theme = theme || LOOK.theme;
 function applyLook() {
