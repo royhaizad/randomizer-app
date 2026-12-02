@@ -1030,6 +1030,147 @@ const gameIdeaMulti = () => ({
   id: uid(), name: GAME_IDEA.name, emoji: GAME_IDEA.emoji, description: GAME_IDEA.description, type: "multi", labels: [...GAME_IDEA.labels], created: Date.now(),
   cats: GAME_IDEA.cats.map((c) => ({ id: uid(), ...structuredClone(c) })),
 });
+// "Fictional Brand Generator" (main and roy only): something to design for a made-up brand, for a
+// portfolio. Each brand's description says where it's from and what to feature.
+const FB_BRANDS = {
+  "Hogwarts School": "Harry Potter: acceptance letters, the castle, Quidditch, the Hogwarts Express",
+  "Hogwarts Houses": "Harry Potter: Gryffindor, Ravenclaw, Hufflepuff or Slytherin, or all 4 as a set",
+  "Ollivanders": "Harry Potter: wands, wand boxes, wand woods and cores",
+  "ATLA Four Nations": "Avatar: The Last Airbender: Water Tribe, Earth Kingdom, Fire Nation or Air Nomads, or all 4 as a set",
+  "AOT Scouts": "Attack on Titan: ODM gear, Wings of Freedom, expeditions, recruitment",
+  "AOT Garrison": "Attack on Titan: the Walls, wall cannons, the roses crest",
+  "AOT Military Police": "Attack on Titan: the interior, the unicorn crest, serving the king",
+  "Monsters, Inc.": "Pixar film: scream energy, canisters, doors, the Scare Floor",
+  "Pelican Farm": "Stardew Valley: crops, animals, seasons, the shipping bin",
+  "Warung Azlee / Mazlan": "Food stall: the menu, the signboard, the regulars",
+  "Wayne Enterprises": "Batman: Gotham, Applied Sciences, the Wayne Foundation",
+  "Stark Industries": "Iron Man: arc reactor, armour, Stark Expo",
+  "Oscorp": "Spider-Man: genetics, the glider, lab experiments",
+  "Skynet": "Terminator: AI defence network, Terminators",
+  "Ichiraku Ramen": "Naruto: ramen bowls, the stall, narutomaki",
+  "Krusty Krab": "SpongeBob SquarePants: Krabby Patty, the secret formula, the menu board",
+  "Freddy Fazbear's Pizza": "Five Nights at Freddy's: animatronics, birthday parties, the night shift",
+  "JojaMart": "Stardew Valley: Joja Cola, memberships, the rival supermarket",
+  "Team Rocket": "Pokémon: the red R, hideouts, Jessie, James and Meowth",
+  "Wonka Chocolate": "Charlie and the Chocolate Factory: golden tickets, chocolate bars, factory tours",
+  "Gusteau's Restaurant": "Ratatouille: \"Anyone can cook\", ratatouille, fine dining in Paris",
+  "Ammu-Nation": "Grand Theft Auto: the gun shop chain, its catalogue and loud ads",
+  "Umbrella Corp": "Resident Evil: the red and white umbrella, medicine, secret labs",
+  "Daily Bugle": "Spider-Man: front pages, J. Jonah Jameson, photos of Spider-Man",
+  "Jurassic Park": "Film series: dinosaurs, the gates, jeep tours, park maps",
+  "Avengers": "Marvel: the team, Avengers Tower, the Quinjet",
+  "Justice League": "DC: the team, the Hall of Justice, the Watchtower",
+  "X-Men": "Marvel: mutants, Xavier's School, the Blackbird, Cerebro",
+  "Fantastic Four": "Marvel: the number 4, the Baxter Building, the Fantasticar",
+  "Akatsuki": "Naruto: red clouds, black cloaks, rings, ninja pairs",
+  "12 Moons": "Demon Slayer: the Twelve Kizuki, Upper and Lower ranks, the Infinity Castle",
+  "Demon Slayer Corps": "Demon Slayer: Hashira, Nichirin swords, breathing styles, Kasugai crows",
+  "Hero Association": "One Punch Man: hero ranks C to S, disaster levels, hero registration",
+  "Monster Association": "One Punch Man: Monster Cells, Orochi, the underground base",
+  "UA Hero School": "My Hero Academia: the hero course, costumes, the Sports Festival",
+  "Men in Black": "Film series: neuralyzers, black suits, alien registration",
+  "Ghostbusters": "Film series: proton packs, ghost traps, the Ecto-1, the firehouse",
+  "Adample's Magic Cafe": "Magic cafe: spells, potions, drinks, the menu",
+  "The Chomps": "Our own superhero team, me and my friends as kids: names, powers, costumes, the logo",
+};
+// Which brands each output goes with: the ones that could really ask for it.
+const FB_FIT = (() => {
+  const all = Object.keys(FB_BRANDS), but = (...no) => all.filter((b) => !no.includes(b));
+  const only = (...yes) => all.filter((b) => yes.includes(b));
+  const food = ["Warung Azlee / Mazlan", "Ichiraku Ramen", "Krusty Krab", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Gusteau's Restaurant", "Adample's Magic Cafe"];
+  const shops = ["Ollivanders", "JojaMart", "Ammu-Nation", "Pelican Farm"];
+  const corps = ["Monsters, Inc.", "Wayne Enterprises", "Stark Industries", "Oscorp", "Umbrella Corp"];
+  const heroes = ["Avengers", "Justice League", "X-Men", "Fantastic Four"];
+  const army = ["AOT Scouts", "AOT Garrison", "AOT Military Police"];
+  const shown = but("Men in Black", "12 Moons"); // the rest don't hide from the public
+  const landing = but("Men in Black", "12 Moons", "Skynet", "Monster Association");
+  const web = only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hero Association", "Ghostbusters");
+  const app = only(...food, ...shops, ...corps, ...heroes, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
+    "Hero Association", "Ghostbusters", "Demon Slayer Corps", "Men in Black", "The Chomps");
+  const gear = but("JojaMart", "Daily Bugle", "12 Moons", "Monster Association");
+  const people = but("Ollivanders", "Pelican Farm", "Warung Azlee / Mazlan", "Skynet", "Ichiraku Ramen", "Freddy Fazbear's Pizza", "JojaMart", "Ammu-Nation", "Adample's Magic Cafe");
+  return {
+    "Static posters": all,
+    "Social media posts": shown,
+    "Motion social media posts": shown,
+    "Logos": all,
+    "eBooks": but("JojaMart", "Skynet", "Freddy Fazbear's Pizza", "12 Moons", "Monster Association", "Akatsuki", "Team Rocket"),
+    "Printed books": but("JojaMart", "Skynet", "Freddy Fazbear's Pizza", "12 Moons", "Monster Association"),
+    "Wayfinders / signage": but("Akatsuki", "12 Moons", "Skynet", "The Chomps"),
+    "Web advertisements": only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hero Association", "Ghostbusters"),
+    "Webinar backgrounds": only(...corps, ...heroes, "JojaMart", "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
+      "Hero Association", "Men in Black", "Akatsuki", "The Chomps"),
+    "Packaging design": only(...food, ...shops, ...corps, ...heroes, "AOT Scouts", "Team Rocket", "Jurassic Park", "Men in Black", "Ghostbusters", "The Chomps"),
+    "Event photography and video footage": only(...corps, ...heroes, "Hogwarts School", "Hogwarts Houses", "ATLA Four Nations", "AOT Scouts", "AOT Military Police",
+      "Pelican Farm", "Krusty Krab", "Freddy Fazbear's Pizza", "JojaMart", "Wonka Chocolate", "Gusteau's Restaurant", "Daily Bugle", "Jurassic Park",
+      "Hero Association", "UA Hero School", "Ghostbusters", "Adample's Magic Cafe", "The Chomps"),
+    "Landing page": landing,
+    "Corporate website": only(...corps, "Skynet", "JojaMart", "Ammu-Nation", "Krusty Krab", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Gusteau's Restaurant",
+      "Daily Bugle", "Jurassic Park", "Hero Association", "Ghostbusters", "Fantastic Four"),
+    "Government website": only("ATLA Four Nations", ...army, "Hero Association"),
+    "Microsite": shown,
+    "Mobile app": app,
+    "Responsive mobile web": web,
+    "Operational dashboard": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Team Rocket",
+      "Daily Bugle", "Jurassic Park", "Akatsuki", "Demon Slayer Corps", "Hero Association", "Men in Black", "Ghostbusters"),
+    "Government e-service portal": only("ATLA Four Nations", "AOT Garrison", "AOT Military Police", "Hero Association", "Men in Black"),
+    "Enterprise system": only(...corps, "JojaMart", "Ammu-Nation", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Daily Bugle", "Jurassic Park", "Hero Association"),
+    "Fintech platform": only("Wayne Enterprises", "Stark Industries", "JojaMart", "Team Rocket", "Akatsuki"),
+    "Data and statistics system": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Hogwarts School", "ATLA Four Nations", "Daily Bugle",
+      "Jurassic Park", "Demon Slayer Corps", "Hero Association", "UA Hero School", "Men in Black"),
+    "Design system / Figma component library": only(...corps, ...heroes, "Skynet", "JojaMart", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Hogwarts School",
+      "ATLA Four Nations", "Daily Bugle", "Jurassic Park", "Hero Association", "UA Hero School", "Men in Black"),
+    "Clickable prototypes": app,
+    "Design documentation and guidelines": all,
+    "Website motion graphics": landing,
+    "Lottie UI animations": app,
+    "AI video": but("Skynet", "Team Rocket", "Akatsuki", "12 Moons", "Monster Association", "Men in Black"),
+    "Freehand illustration": all,
+    "Game artwork": all,
+    "Product design": gear,
+    "Furniture design": only(...food, ...heroes, "Hogwarts School", "Hogwarts Houses", "Ollivanders", "ATLA Four Nations", "Monsters, Inc.", "Pelican Farm",
+      "Wayne Enterprises", "Stark Industries", "Daily Bugle", "Jurassic Park", "Demon Slayer Corps", "UA Hero School", "Men in Black", "Ghostbusters", "The Chomps"),
+    "Automotive design": only(...heroes, "Hogwarts School", "ATLA Four Nations", "Pelican Farm", "Warung Azlee / Mazlan", "Wayne Enterprises", "Stark Industries", "Skynet",
+      "Krusty Krab", "JojaMart", "Team Rocket", "Wonka Chocolate", "Umbrella Corp", "Jurassic Park", "Hero Association", "Men in Black", "Ghostbusters", "The Chomps"),
+    "3D renders": all,
+    "Physical models": all,
+    "Product presentation boards": gear,
+    "Personal portfolio website": people,
+    "Resume": people,
+    // From here on: not labelled "Roy boleh buat".
+    "Fridge magnet": all,
+    "Mousepad": all,
+    "Phone / tablet / laptop case": all,
+    "TnG / debit / credit card": all,
+    "Tufting rug": all,
+    "Keycap": all,
+    "T-shirt": all,
+    "Socks": all,
+    "Light": all,
+    "Tissue holder": but(...army, "Oscorp", "Skynet", "Ammu-Nation", "Akatsuki", "12 Moons", "Monster Association", "Hero Association", "Men in Black"),
+    "Jar / bottle": but("Ollivanders", "Skynet", "Ammu-Nation", "Daily Bugle", "AOT Military Police", "12 Moons", "Monster Association", "Men in Black"),
+    "Bag": all,
+    "Hat / cap": all,
+  };
+})();
+const FB_OUTPUTS = Object.keys(FB_FIT);
+const FICTIONAL_BRAND = {
+  name: "Fictional Brand Generator", emoji: "🍥", labels: ["Fun"],
+  description: "Something to design, and a fictional brand to design it for",
+  cats: [
+    { name: "Output", items: FB_OUTPUTS,
+      notes: {
+        "Landing page": "Leads to a CTA", "Mobile app": "Such as IoT agriculture, ticketing or smart city", "Enterprise system": "Vendor management",
+        "AI video": "Digital greeting card", "Personal portfolio website": "For one of the brand's people", "Resume": "For one of the brand's people", "Bag": "Any kind",
+      },
+      badges: Object.fromEntries(FB_OUTPUTS.slice(0, FB_OUTPUTS.indexOf("Resume") + 1).map((o) => [o, ["Roy boleh buat"]])) },
+    { name: "Fictional brand", items: Object.keys(FB_BRANDS), notes: { ...FB_BRANDS }, fit: { Output: FB_FIT } },
+  ],
+};
+const fictionalBrandMulti = () => ({
+  id: uid(), name: FICTIONAL_BRAND.name, emoji: FICTIONAL_BRAND.emoji, description: FICTIONAL_BRAND.description, type: "multi", labels: [...FICTIONAL_BRAND.labels], created: Date.now(),
+  cats: FICTIONAL_BRAND.cats.map((c) => ({ id: uid(), ...structuredClone(c) })),
+});
 // Labels a new install starts with, by list name.
 const DEFAULT_LABELS = {
   "Pokémon Generator": ["Fun"], "Pal Picker": ["Fun"], "Random country": ["Fun"], "Dadu": ["Fun"],
@@ -4582,13 +4723,18 @@ function load() {
     });
   }
   d.gameIdeaLogic1 = true;
+  // Fictional Brand Generator, after Game Idea Generator. It comes back if deleted.
+  if (!d.lists.some((l) => l.name === FICTIONAL_BRAND.name)) {
+    const at = d.lists.findIndex((l) => l.name === GAME_IDEA.name);
+    d.lists.splice(at < 0 ? d.lists.length : at + 1, 0, fictionalBrandMulti());
+  }
   // Lists made before "Date created" existed count as created in their current order.
   const base = Date.now() - d.lists.length * 1000;
   d.lists.forEach((l, i) => { if (!l.created) l.created = base + i * 1000; });
   // Once (and on new installs): the lists in this order; lists you made go after them.
   // After that, dragging sets the order.
   if (!d.listOrder2) {
-    const ORDER_ALL = [POKEMON.name, PALWORLD.name, ULTIMATE.name, GAME_IDEA.name, MAMAK.name, "Masak apa", KLIA2_HALAL.name, COUNTRIES.name, "Dadu"];
+    const ORDER_ALL = [POKEMON.name, PALWORLD.name, ULTIMATE.name, GAME_IDEA.name, FICTIONAL_BRAND.name, MAMAK.name, "Masak apa", KLIA2_HALAL.name, COUNTRIES.name, "Dadu"];
     const at = (l) => { const i = ORDER_ALL.indexOf(l.name); return i < 0 ? ORDER_ALL.length : i; };
     d.lists.sort((a, b) => at(a) - at(b));
   }
