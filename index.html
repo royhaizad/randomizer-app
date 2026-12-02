@@ -158,6 +158,7 @@
   .chip i { width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--h) 75% 55%); }
   .chip.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
   .chip.on i { background: currentColor; }
+  .list-total { margin: 0 2px 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
   .no-match { text-align: center; padding: 24px 0; }
   .no-match .hint { margin-bottom: 12px; }
 
@@ -3708,7 +3709,12 @@ const ultimateMulti = () => {
 // - key: where its lists are saved. "randomizer.v1" is shared with the old link.
 // - lists: the starting lists it keeps (null: all of them).
 // - keepDeleted: a starting list someone deletes stays deleted, instead of coming back.
-const EDITION = { name: "roy", key: "randomizer.v1", lists: null, keepDeleted: false };
+// - labels (main and roy only): which starting lists /default and /adam have, shown as labels.
+//   Keep these matching those branches whenever a list is added there or taken away.
+const EDITION = { name: "roy", key: "randomizer.v1", lists: null, keepDeleted: false, labels: {
+  Default: ["Order mamak", "Masak apa", "Random country", "Dadu"],
+  Adam: ["Pokémon Generator", "Pal Picker", "Ultimate Poké/Pal Generator", "Game Idea Generator", "Order mamak", "Masak apa", "Random country", "Dadu"],
+} };
 const KEY = EDITION.key;
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clean = (items) => items.map((s) => String(s).trim()).filter(Boolean);
@@ -4565,7 +4571,20 @@ function load() {
   // Home: how lists are sorted, and which label they're filtered by.
   d.view = d.view || { sort: "custom", label: null };
   editionLists(d, hadIds);
+  versionLabels(d, hadIds);
   return d;
+}
+// The labels in EDITION.labels, put on or taken off only when that table changes (or the list is
+// new here), so one you add or remove yourself stays that way.
+function versionLabels(d, hadIds) {
+  if (!EDITION.labels) return;
+  const before = d.versionLabels || {};
+  Object.entries(EDITION.labels).forEach(([label, names]) => d.lists.forEach((l) => {
+    const now = names.includes(l.name), was = (before[label] || []).includes(l.name), has = (l.labels || []).includes(label);
+    if (now && !has && !(was && hadIds.has(l.id))) l.labels = [...(l.labels || []), label];
+    if (!now && was && has) l.labels = l.labels.filter((x) => x !== label);
+  }));
+  d.versionLabels = structuredClone(EDITION.labels);
 }
 // Lists the code just added (not saved before) go if this version doesn't start with them, or if
 // someone deleted them here before and deleted ones stay deleted.
@@ -5461,7 +5480,9 @@ const LABEL_PALETTE = [350, 210, 28, 145, 275, 52, 185, 310, 100, 245];
 function listLabelHue(s) {
   const m = db.labelHues || (db.labelHues = {});
   if (m[s] == null) {
-    const names = [...new Set([...allLabels(), s])];
+    // Version labels (Default, Adam) pick last, so the others keep the colours they had.
+    const version = (n) => (EDITION.labels && n in EDITION.labels ? 1 : 0);
+    const names = [...new Set([...allLabels(), s])].sort((a, b) => version(a) - version(b));
     names.forEach((n) => {
       if (m[n] != null) return;
       const used = new Set(names.filter((x) => x !== n && m[x] != null).map((x) => m[x]));
@@ -5569,8 +5590,11 @@ function fillHomeList() {
         ${sortable ? grip : ""}
       </button>`;
   }).join("");
+  // Hidden lists aren't counted. With a search or filter on: "3 of 9 lists".
+  const total = db.lists.filter((l) => !l.off).length;
+  const count = `<p class="list-total">${ls.length < total ? `${ls.length} of ` : ""}${plural(total, "list")}</p>`;
   box.innerHTML = ls.length
-    ? `<div class="group"${sortable ? ' data-sort="lists"' : ""}>${rows}</div>`
+    ? `${count}<div class="group"${sortable ? ' data-sort="lists"' : ""}>${rows}</div>`
     : db.lists.every((l) => l.off)
     ? `<div class="no-match"><p class="hint">All lists are hidden.</p><button class="pill" data-act="openManage">Edit lists</button></div>`
     : `<div class="no-match"><p class="hint">No lists match${homeQuery.trim() ? ` “${esc(homeQuery.trim())}”` : ""}.</p><button class="pill" data-act="clearFilters">Clear search and filter</button></div>`;
@@ -7047,6 +7071,7 @@ $("#file").addEventListener("change", async (e) => {
     if (byName[c.linkName]) c.link = byName[c.linkName];
     delete c.linkName;
   }));
+  versionLabels(db, new Set()); // a backup from before these labels gets them too
   const ids = new Set(db.lists.map((l) => l.id));
   for (const k of Object.keys(db.history)) if (!ids.has(k)) delete db.history[k];
   // The backup's home sort mode; older backups have none, so the current one stays.
