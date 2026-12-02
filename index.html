@@ -1171,6 +1171,51 @@ const fictionalBrandMulti = () => ({
   id: uid(), name: FICTIONAL_BRAND.name, emoji: FICTIONAL_BRAND.emoji, description: FICTIONAL_BRAND.description, type: "multi", labels: [...FICTIONAL_BRAND.labels], created: Date.now(),
   cats: FICTIONAL_BRAND.cats.map((c) => ({ id: uid(), ...structuredClone(c) })),
 });
+// "What to Watch": anime or an old movie, then a title. Each title is labelled with the services that
+// have it in Malaysia (JustWatch, December 2026). Blank: none was found for that season, or it is not out yet.
+const WATCH_ANIME = {
+  "BNHA S7": ["Netflix", "My Hero Academia: the final war against the villains begins"],
+  "Tokyo Revengers S2": ["Disney+", "Christmas Showdown: back in time to save the gang again"],
+  "Ranking of Kings S2": ["Crunchyroll", "Out as The Treasure Chest of Courage: new stories of Bojji and Kage"],
+  "Legend of Korra S3": ["", "Change: airbenders return, and so do four dangerous prisoners"],
+  "Spy X Family S3": ["", "More missions and family life with the Forgers"],
+  "One Punch Man S4": ["", "Not out yet. Season 3 part 2 comes first, in January 2027"],
+  "Zom100: Bucket List of the Dead S2": ["", "Not out yet, and not announced"],
+  "Frieren S3": ["", "Not out yet. Planned for October 2027"],
+  "Kaiju No.8 S2": ["", "Kafka trains with the Defense Force's best as stronger kaiju come"],
+  "Vinland Saga": ["Netflix", "A young Viking out for revenge learns what a true warrior is"],
+  "Violet Evergarden": ["Netflix", "A former soldier writes letters for others to understand love"],
+  "Pluto": ["Netflix", "A robot detective hunts whoever is destroying the world's greatest robots"],
+  "Dandadan": ["Netflix", "Ghosts, aliens and two classmates who won't stop arguing"],
+  "Delicious in Dungeon": ["Netflix", "A hungry party cooks the monsters it beats on the way down"],
+};
+const WATCH_MOVIES = {
+  "Guardians of the Galaxy": ["Disney+", "Vol. 1 (2014), Vol. 2 (2017), Vol. 3 (2023)"],
+  "The Hunger Games": ["Prime Video", "The Hunger Games (2012), Catching Fire (2013), Mockingjay 1 and 2 (2014, 2015), The Ballad of Songbirds & Snakes (2023), Sunrise on the Reaping (2026)"],
+  "Mat Kilau": ["Netflix", "Pahang's warriors rise up against the British (2022)"],
+  "Ola Bola": ["Disney+", "Malaysia's football team fights for a place at the 1980 Olympics (2016)"],
+  "Coco": ["Disney+", "A boy who loves music ends up in the Land of the Dead (2017)"],
+  "Train to Busan": ["Netflix", "A father and daughter on a train full of zombies (2016)"],
+  "Kung Fu Hustle": ["Netflix", "Stephen Chow against the Axe Gang (2004)"],
+  "Jumanji: Welcome to the Jungle": ["Netflix", "Four students get stuck inside a video game (2017)"],
+};
+const WATCH_ALL = { ...WATCH_ANIME, ...WATCH_MOVIES };
+const WATCH = {
+  name: "What to Watch", emoji: "🍿", labels: ["Fun"],
+  description: "Anime or an old movie, and where to watch it",
+  cats: [
+    { name: "Type", items: ["Anime", "Old movies"] },
+    { name: "Title", items: Object.keys(WATCH_ALL),
+      offItems: ["One Punch Man S4", "Zom100: Bucket List of the Dead S2", "Frieren S3"], // hidden until they're out
+      notes: Object.fromEntries(Object.entries(WATCH_ALL).map(([t, [, note]]) => [t, note])),
+      badges: Object.fromEntries(Object.entries(WATCH_ALL).filter(([, [on]]) => on).map(([t, [on]]) => [t, [on]])),
+      fit: { Type: { "Anime": Object.keys(WATCH_ANIME), "Old movies": Object.keys(WATCH_MOVIES) } } },
+  ],
+};
+const watchMulti = () => ({
+  id: uid(), name: WATCH.name, emoji: WATCH.emoji, description: WATCH.description, type: "multi", labels: [...WATCH.labels], created: Date.now(),
+  cats: WATCH.cats.map((c) => ({ id: uid(), ...structuredClone(c) })),
+});
 // Labels a new install starts with, by list name.
 const DEFAULT_LABELS = {
   "Pokémon Generator": ["Fun"], "Pal Picker": ["Fun"], "Random country": ["Fun"], "Dadu": ["Fun"],
@@ -4728,13 +4773,18 @@ function load() {
     const at = d.lists.findIndex((l) => l.name === GAME_IDEA.name);
     d.lists.splice(at < 0 ? d.lists.length : at + 1, 0, fictionalBrandMulti());
   }
+  // What to Watch, after Order mamak. It comes back if deleted.
+  if (!d.lists.some((l) => l.name === WATCH.name)) {
+    const at = d.lists.findIndex((l) => l.name === MAMAK.name);
+    d.lists.splice(at < 0 ? d.lists.length : at + 1, 0, watchMulti());
+  }
   // Lists made before "Date created" existed count as created in their current order.
   const base = Date.now() - d.lists.length * 1000;
   d.lists.forEach((l, i) => { if (!l.created) l.created = base + i * 1000; });
   // Once (and on new installs): the lists in this order; lists you made go after them.
   // After that, dragging sets the order.
   if (!d.listOrder2) {
-    const ORDER_ALL = [POKEMON.name, PALWORLD.name, ULTIMATE.name, GAME_IDEA.name, FICTIONAL_BRAND.name, MAMAK.name, "Masak apa", KLIA2_HALAL.name, COUNTRIES.name, "Dadu"];
+    const ORDER_ALL = [POKEMON.name, PALWORLD.name, ULTIMATE.name, GAME_IDEA.name, FICTIONAL_BRAND.name, MAMAK.name, WATCH.name, "Masak apa", KLIA2_HALAL.name, COUNTRIES.name, "Dadu"];
     const at = (l) => { const i = ORDER_ALL.indexOf(l.name); return i < 0 ? ORDER_ALL.length : i; };
     d.lists.sort((a, b) => at(a) - at(b));
   }
