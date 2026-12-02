@@ -3,7 +3,7 @@
 > Status: ideas only, kept for later (Dec 2026). To pick it back up, ask Claude to read `docs/list-ideas.md` and build the ideas you choose.
 
 ## Context
-Roy wants more lists, ideally multi lists, based on his own daily struggles and interests. He asked for **ideas only, no build** yet.
+More lists, ideally multi lists, based on roy's own daily struggles and interests. Ideas only for now; nothing built yet.
 
 Answers so far:
 - **Struggles:** what to wear, what to do or where to go, what to watch or play
