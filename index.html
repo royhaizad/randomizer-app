@@ -118,6 +118,14 @@ deviceDark.addEventListener("change", applyTheme);
   .tagline { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .head:has(.logo) > .iconbtn { margin-right: -6px; }
 
+  /* Home: the header, search and chips stay at the top while the lists scroll under them
+     (not on very short screens, where they'd cover most of it). */
+  .home-top {
+    margin: calc(-1 * env(safe-area-inset-top)) -16px 0;
+    padding: env(safe-area-inset-top) 16px 0;
+    background: radial-gradient(120% 50% at 50% -10%, var(--accent-soft), transparent 60%) fixed, var(--bg);
+  }
+  @media (min-height: 480px) { .home-top { position: sticky; top: 0; z-index: 4; } }
   /* Home: search + sort, then label filter chips. */
   .toolbar { display: flex; gap: 8px; margin: 0 0 10px; }
   .search {
@@ -5639,6 +5647,7 @@ function renderHome() {
 
   app.innerHTML = `
     <main class="view">
+      <div class="home-top">
       <header class="head">
         <span class="logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.3" cy="8.3" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.7" fill="currentColor"/></svg>
@@ -5658,8 +5667,9 @@ function renderHome() {
         <button class="pill sortbtn" data-act="sortSheet" aria-label="Sort: ${SORTS[db.view.sort || "custom"]}">${I.sort}${SORTS[db.view.sort || "custom"]}</button>
       </div>
       ${chips}
+      </div>
       <div id="homeList"></div>`
-        : `<p class="hint">No lists yet.</p><button class="btn ghost" data-act="newPick">+ New list</button>`}
+        : `</div><p class="hint">No lists yet.</p><button class="btn ghost" data-act="newPick">+ New list</button>`}
       <button class="fab" data-act="newPick" aria-label="New randomizer"><span class="fab-plus">${I.plus}</span><span class="fab-trash">${I.trash}</span></button>
     </main>`;
   fillHomeList();
@@ -6537,7 +6547,16 @@ const actions = {
     render();
     renderSheet(true);
   },
-  sortSheet: () => openSheet("sort"),
+  sortSheet: () => {
+    // On Home, a new order shows from the top, so the browser mustn't put the old scroll position back.
+    const was = db.view.sort;
+    history.scrollRestoration = "manual";
+    openSheet("sort");
+    addEventListener("popstate", () => {
+      history.scrollRestoration = "auto";
+      if (route().view === "home" && db.view.sort !== was) scrollTo(0, 0);
+    }, { once: true });
+  },
   setSort: (el) => {
     db.view.sort = el.dataset.v;
     save();
@@ -6560,6 +6579,7 @@ const actions = {
     db.view.label = el.dataset.v || null;
     save();
     render();
+    scrollTo(0, 0); // the chips stay in view while scrolling, so show the results from the top
   },
   clearFilters: () => {
     homeQuery = "";
@@ -6791,7 +6811,7 @@ function autoGrow(el) {
 }
 document.addEventListener("input", (e) => {
   if (e.target.classList.contains("desc-in")) autoGrow(e.target);
-  if (e.target.id === "search") { homeQuery = e.target.value; fillHomeList(); }
+  if (e.target.id === "search") { homeQuery = e.target.value; fillHomeList(); scrollTo(0, 0); }
 });
 
 document.addEventListener("keydown", (e) => {
@@ -6946,8 +6966,9 @@ function layoutDrag() {
 function autoScroll() {
   if (!drag) return;
   if (drag.trash) return requestAnimationFrame(autoScroll); // hold still over the trash
-  const edge = 90, y = drag.y;
-  const speed = y < edge ? -(edge - y) / 5 : y > innerHeight - edge ? (y - (innerHeight - edge)) / 5 : 0;
+  const bar = $(".home-top"), stuck = bar && getComputedStyle(bar).position === "sticky";
+  const edge = 90, y = drag.y - (stuck ? bar.offsetHeight : 0); // "top" is under Home's header
+  const speed = y < edge ? -(edge - y) / 5 : drag.y > innerHeight - edge ? (drag.y - (innerHeight - edge)) / 5 : 0;
   if (speed) { scrollBy(0, speed); layoutDrag(); }
   requestAnimationFrame(autoScroll);
 }
