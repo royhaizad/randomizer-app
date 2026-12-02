@@ -33,5 +33,6 @@ self.addEventListener('fetch', (e) => {
     return res;
   });
   e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((cached) => cached || fresh));
+  // Only this copy's own cache: the main link's can hold an old /roy, /adam or /default page.
+  e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((cached) => cached || fresh));
 });
