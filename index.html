@@ -477,6 +477,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     color: var(--muted); font-size: 14px; font-weight: 500;
   }
   .linkbtn:active { background: var(--surface-2); }
+  .linkbtn[data-act="copyCombo"] { margin-top: -20px; } /* right under the results */
 
   /* ---------- Multiple result: one row per category ---------- */
   .combo { width: 100%; text-align: left; }
@@ -1370,6 +1371,7 @@ const PIXEL = (() => {
     moon: art(`..###.... .##...... ##....... ##....... ##......# ###....## .#######. ..#####..`, 20),
     sliders: art(`.#...#...#. .#...#..### .#..###..#. ###..#...#. .#...#...#. .#...#...#. .#...#...#.`, 20),
     sort: art(`..#.....#.. .###....#.. #####...#.. ..#.....#.. ..#.....#.. ..#...##### ..#....###. ..#.....#..`, 18),
+    copy: art(`######... #....#... #....#... #..###### #..#....# ####....# ...#....# ...######`, 18),
     brush: art(`........## .......### ......###. .....###.. .##.###... ####.#.... ####...... .###...... ##........`, 20),
     tag: art(`#######... ##..####.. ##..#####. ########## #########. .#######.. ..#####... ...###.... ....#.....`, 18),
   };
@@ -6405,6 +6407,7 @@ I.image = ic("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1
 
 I.search = ic("M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z|M21 21l-4.35-4.35", 18);
 I.chevDown = ic("M6 9l6 6 6-6", 18, 2.4);
+I.copy = ic("M11 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z|M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1", 18);
 I.brush = ic("M14.6 17.9L3.9 15|M18.4 2.6a1 1 0 1 1 3 3l-4 4a.5.5 0 0 0 0 .7l.9 1a2.4 2.4 0 0 1 0 3.4l-.9.9a.5.5 0 0 1-.7 0L8.4 7.3a.5.5 0 0 1 0-.7l.9-.9a2.4 2.4 0 0 1 3.4 0l1 .9a.5.5 0 0 0 .7 0z|M9 8c-1.8 2.7-4 3.5-6.6 4a.5.5 0 0 0-.3.8l7.3 8.8a1 1 0 0 0 1.2.2C12.7 20.4 16 16.8 16 15", 20);
 I.moon = ic("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", 20);
 I.sliders = ic("M4 21v-7|M4 10V3|M12 21v-9|M12 8V3|M20 21v-5|M20 12V3|M1 14h6|M9 8h6|M17 16h6", 20);
@@ -6712,6 +6715,9 @@ function renderCombo(list) {
   };
 
   const rowCats = shown.filter((c) => !g || (c !== g.count && (!g.members.includes(c) || c === g.members[0])));
+  // What "Tap to copy results" copies: the rows on show, one per line.
+  const word = (c) => (isEmptyVal(c, cur.picks[c.id]) ? "None" : shownVal(cur, c, cur.picks[c.id]));
+  cur.copy = rowCats.map((c) => (g && c === g.members[0] ? `${g.name}: ${filled.map(word).join(", ") || "None"}` : `${c.name}: ${word(c)}`)).join("\n");
   const rows = rowCats.map((c, k) => {
     if (g && c === g.members[0]) return groupRow(k);
     const locked = cur.locks.has(c.id);
@@ -6765,6 +6771,7 @@ function renderCombo(list) {
       <section class="stage combo-stage${spinning ? " spin" : ""}" aria-live="polite">${stage}</section>
       ${live.length ? `
       <div class="actions">
+        ${shown.length ? `<button class="linkbtn" data-act="copyCombo" ${off}>${I.copy} Tap to copy results</button>` : ""}
         <p class="combo-hint">Tap a result to choose it yourself</p>
         <button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>
       </div>
@@ -7334,6 +7341,7 @@ const actions = {
   closeSheet,
 
   copyResult: () => copyText(cur.item),
+  copyCombo: () => copyText(cur.copy),
   reroll: () => {
     const list = currentList();
     if (isMulti(list)) {
