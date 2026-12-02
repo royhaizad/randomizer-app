@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Randomizer</title>
 <meta name="description" content="Tap a list, get an answer.">
-<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07090C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07090C">
+<script>
+// Theme, set before anything is drawn. "light" or "dark" is saved when you choose one in Settings;
+// nothing saved means Auto, which follows the device. All versions on this device share it.
+const THEME_KEY = "randomizer.theme";
+const deviceDark = matchMedia("(prefers-color-scheme: dark)");
+let theme = null;
+try { theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+function applyTheme() {
+  const dark = theme ? theme === "dark" : deviceDark.matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#07090C" : "#F3F5F7";
+}
+applyTheme();
+deviceDark.addEventListener("change", applyTheme);
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,28 +55,27 @@
     --radius: 18px;
     --gold: #A86F00;
     --gold-hi: #E0A100;
-    color-scheme: light dark;
+    color-scheme: light;
   }
   /* ---------- Design tokens (dark) ---------- */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #07090C;
-      --surface: #0F1318;
-      --surface-2: #181D24;
-      --line: rgba(255, 255, 255, 0.07);
-      --text: #E9EEF3;
-      --muted: #8994A0;
-      --accent: #22D3EE;
-      --accent-ink: #03161B;
-      --accent-soft: rgba(34, 211, 238, 0.12);
-      --glow: 0 0 28px rgba(34, 211, 238, 0.35);
-      --text-glow: 0 0 32px rgba(34, 211, 238, 0.35);
-      --danger: #F87171;
-      --shadow: none;
-      --lift: 0 12px 32px rgba(0, 0, 0, 0.6);
-      --gold: #FFC933;
-      --gold-hi: #FFF3B8;
-    }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #07090C;
+    --surface: #0F1318;
+    --surface-2: #181D24;
+    --line: rgba(255, 255, 255, 0.07);
+    --text: #E9EEF3;
+    --muted: #8994A0;
+    --accent: #22D3EE;
+    --accent-ink: #03161B;
+    --accent-soft: rgba(34, 211, 238, 0.12);
+    --glow: 0 0 28px rgba(34, 211, 238, 0.35);
+    --text-glow: 0 0 32px rgba(34, 211, 238, 0.35);
+    --danger: #F87171;
+    --shadow: none;
+    --lift: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --gold: #FFC933;
+    --gold-hi: #FFF3B8;
   }
 
   * { box-sizing: border-box; }
@@ -169,7 +182,7 @@
     font-size: 12px; font-weight: 600; line-height: 18px;
     background: hsl(var(--h) var(--s, 80%) 50% / 0.14); color: hsl(var(--h) var(--s, 65%) 36%);
   }
-  @media (prefers-color-scheme: dark) { .pill-label { color: hsl(var(--h) var(--s, 85%) 72%); } }
+  :where([data-theme="dark"]) .pill-label { color: hsl(var(--h) var(--s, 85%) 72%); }
   .row .row-text > .pill-label { font-size: 14px; line-height: 24px; padding: 1px 10px; }
   .labels-in {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0;
@@ -480,7 +493,7 @@
     content: ""; display: block; height: 1px; margin: 0 0 9px;
     background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
   }
-  @media (prefers-color-scheme: dark) { .combo-sub + .combo-sub::before { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 5px, transparent 5px 9px); } }
+  :where([data-theme="dark"]) .combo-sub + .combo-sub::before { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 5px, transparent 5px 9px); }
   .combo-val.sub { font-size: clamp(17px, 4.6vw, 19px); }
   .sub-lock { display: inline-block; margin-left: 6px; vertical-align: -1px; color: var(--accent); }
   .sub-lock svg { width: 15px; height: 15px; }
@@ -670,7 +683,7 @@
     animation: up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .handle { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
-  @media (prefers-color-scheme: dark) { .handle { background: rgba(255, 255, 255, 0.18); } }
+  :where([data-theme="dark"]) .handle { background: rgba(255, 255, 255, 0.18); }
   .sheet-title { margin: 0 4px 14px; padding-right: 44px; font-size: 18px; font-weight: 700; }
   /* Close button: top right, beside the title, and stays put while a long sheet scrolls. */
   .sheet-x-wrap { position: sticky; top: 0; z-index: 2; height: 0; display: flex; justify-content: flex-end; }
@@ -5472,6 +5485,7 @@ I.image = ic("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1
 
 I.search = ic("M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z|M21 21l-4.35-4.35", 18);
 I.chevDown = ic("M6 9l6 6 6-6", 18, 2.4);
+I.moon = ic("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", 20);
 I.sliders = ic("M4 21v-7|M4 10V3|M12 21v-9|M12 8V3|M20 21v-5|M20 12V3|M1 14h6|M9 8h6|M17 16h6", 20);
 I.sort = ic("M7 4v16|M3 8l4-4 4 4|M17 20V4|M13 16l4 4 4-4", 18);
 
@@ -6055,8 +6069,11 @@ function renderManage() {
     </main>`;
 }
 
-// Every app-wide setting in one place, the ones you'd change most often first. Each can also be
-// changed where it's used (result screen, Home, Menu). A list's own settings are in Edit lists.
+const THEMES = { "": "Auto", light: "Light", dark: "Dark" };
+deviceDark.addEventListener("change", () => route().view === "settings" && render()); // "Auto (Dark)"
+
+// Every app-wide setting in one place, the ones you'd change most often first. All but the theme can
+// also be changed where they're used (result screen, Home, Menu). A list's own are in Edit lists.
 function renderSettings() {
   const hidden = db.lists.filter((l) => l.off).length;
   const row = (act, ico, name, sub, value) => `
@@ -6071,13 +6088,14 @@ function renderSettings() {
         <h1>Settings</h1>
         <button class="pill" data-act="done">Done</button>
       </header>
-      <div class="label">Picking</div>
+      <div class="label">General</div>
       <div class="group">
         <button class="row toggle" data-act="wheel" role="switch" aria-checked="${!!db.wheel}">
           <span class="menu-icon">${I.reroll}</span>
           <span class="row-text"><div class="row-name">Wheel and Reels</div><div class="row-sub">Spin before showing the answer</div></span>
           <span class="switch" aria-hidden="true"></span>
         </button>
+        ${row("themeSheet", I.moon, "Theme", "How the app looks", theme ? THEMES[theme] : `Auto (${THEMES[document.documentElement.dataset.theme]})`)}
       </div>
       <div class="label">Home screen</div>
       <div class="group">
@@ -6146,7 +6164,7 @@ function renderSheet(again) {
       </div>
       <div class="label">App</div>
       <div class="group">
-        <button class="row" data-act="settings"><span class="menu-icon">${I.sliders}</span><span class="row-text"><div class="row-name">Settings</div><div class="row-sub">Wheel, Home screen, lists, backup</div></span></button>
+        <button class="row" data-act="settings"><span class="menu-icon">${I.sliders}</span><span class="row-text"><div class="row-name">Settings</div><div class="row-sub">Wheel, theme, Home screen, backup</div></span></button>
       </div>
       <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>`;
   } else if (kind === "pick") {
@@ -6245,6 +6263,13 @@ function renderSheet(again) {
           ${on === v ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     body = `<h2 class="sheet-title">Sort lists</h2><div class="group">${rows}</div>`;
+  } else if (kind === "theme") {
+    const rows = Object.entries(THEMES).map(([v, name]) => `
+        <button class="row compact" data-act="setTheme" data-v="${v}">
+          <span class="row-text"><div class="row-name">${name}</div>${v ? "" : `<div class="row-sub">Same as this device</div>`}</span>
+          ${(theme || "") === v ? `<span class="check">${I.check}</span>` : ""}
+        </button>`).join("");
+    body = `<h2 class="sheet-title">Theme</h2><div class="group">${rows}</div>`;
   } else if (kind === "filter") {
     const rows = ["", ...homeLabels()].map((s) => `
         <button class="row compact" data-act="setFilter" data-v="${esc(s)}">
@@ -6516,6 +6541,13 @@ const actions = {
   setSort: (el) => {
     db.view.sort = el.dataset.v;
     save();
+    closeSheet();
+  },
+  themeSheet: () => openSheet("theme"),
+  setTheme: (el) => {
+    theme = el.dataset.v || null;
+    try { theme ? localStorage.setItem(THEME_KEY, theme) : localStorage.removeItem(THEME_KEY); } catch (e) {}
+    applyTheme();
     closeSheet();
   },
   filterSheet: () => openSheet("filter"),
