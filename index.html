@@ -4658,7 +4658,10 @@ const ultimateMulti = () => {
 // - key: where its lists are saved. "randomizer.v1" is shared with the old link.
 // - lists: the starting lists it keeps (null: all of them).
 // - keepDeleted: a starting list someone deletes stays deleted, instead of coming back.
-const EDITION = { name: "adam", key: "randomizer.adam.v1", lists: null, keepDeleted: true };
+// - dropped: starting lists it used to have, taken off phones that already saved them.
+const EDITION = { name: "adam", key: "randomizer.adam.v1", keepDeleted: true,
+  lists: ["Pokémon Generator", "Pal Picker", "Order mamak", "Masak apa", "Random country", "Dadu"],
+  dropped: ["Ultimate Poké/Pal Generator", "Game Idea Generator"] };
 const KEY = EDITION.key;
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clean = (items) => items.map((s) => String(s).trim()).filter(Boolean);
@@ -5517,6 +5520,17 @@ function editionLists(d, hadIds) {
   d.lists = d.lists.filter((l) => hadIds.has(l.id)
     || ((!EDITION.lists || EDITION.lists.includes(l.name)) && !(EDITION.keepDeleted && seen.includes(l.name))));
   d.lists.forEach((l) => { if (!seen.includes(l.name)) seen.push(l.name); });
+  // Once: the dropped lists go. One whose options were changed here is only hidden, so no work is lost.
+  if (!d.droppedLists) {
+    const made = { [ULTIMATE.name]: ultimateMulti, [GAME_IDEA.name]: gameIdeaMulti };
+    const options = (l) => JSON.stringify((l.cats || []).map((c) => [c.name, [...c.items].sort()]).sort());
+    d.lists = d.lists.filter((l) => {
+      if (!EDITION.dropped.includes(l.name)) return true;
+      l.off = true;
+      return options(l) !== options(made[l.name]());
+    });
+    d.droppedLists = true;
+  }
 }
 
 let db = load();
