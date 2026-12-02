@@ -311,6 +311,7 @@
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
+  .menu-title ~ .group + .label { margin-top: 18px; }
   /* Eye: is this category visible? */
   .eyebtn { flex: none; display: grid; place-items: center; color: var(--accent); }
   .eyebtn.is-off { color: var(--muted); }
@@ -6132,12 +6133,19 @@ function renderSheet(again) {
   let body = "";
   if (kind === "menu") {
     body = `
-      <h2 class="sheet-title">Menu</h2>
+      <h2 class="sheet-title menu-title">Menu</h2>
+      <div class="label">Lists</div>
       <div class="group">
         <button class="row" data-act="menuNew"><span class="menu-icon">${I.plus}</span><span class="row-text"><div class="row-name">Add a list</div><div class="row-sub">New list or Multiple</div></span></button>
         <button class="row" data-act="manage"><span class="menu-icon">${I.lists}</span><span class="row-text"><div class="row-name">Edit lists</div><div class="row-sub">Add, rename, reorder, hide, delete</div></span></button>
+      </div>
+      <div class="label">Backup</div>
+      <div class="group">
         <button class="row" data-act="export"><span class="menu-icon">${I.download}</span><span class="row-text"><div class="row-name">Back up</div><div class="row-sub">Save a backup file to Downloads</div></span></button>
         <button class="row" data-act="import"><span class="menu-icon">${I.upload}</span><span class="row-text"><div class="row-name">Restore from backup</div><div class="row-sub">Replace lists with a backup file</div></span></button>
+      </div>
+      <div class="label">App</div>
+      <div class="group">
         <button class="row" data-act="settings"><span class="menu-icon">${I.sliders}</span><span class="row-text"><div class="row-name">Settings</div><div class="row-sub">Wheel, Home screen, lists, backup</div></span></button>
       </div>
       <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>`;
