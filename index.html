@@ -5480,9 +5480,7 @@ const LABEL_PALETTE = [350, 210, 28, 145, 275, 52, 185, 310, 100, 245];
 function listLabelHue(s) {
   const m = db.labelHues || (db.labelHues = {});
   if (m[s] == null) {
-    // Version labels (Default, Adam) pick last, so the others keep the colours they had.
-    const version = (n) => (EDITION.labels && n in EDITION.labels ? 1 : 0);
-    const names = [...new Set([...allLabels(), s])].sort((a, b) => version(a) - version(b));
+    const names = [...new Set([...allLabels(), s])];
     names.forEach((n) => {
       if (m[n] != null) return;
       const used = new Set(names.filter((x) => x !== n && m[x] != null).map((x) => m[x]));
@@ -5492,7 +5490,10 @@ function listLabelHue(s) {
   return m[s];
 }
 const labelPill = (s) => `<span class="pill-label" style="--h:${listLabelHue(s)}">${esc(s)}</span>`;
-const allLabels = (lists = db.lists) => [...new Set(lists.flatMap((l) => l.labels || []))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+// A–Z, with the version labels (Adam, Default) last.
+const isVersionLabel = (s) => Object.hasOwn(EDITION.labels || {}, s);
+const allLabels = (lists = db.lists) => [...new Set(lists.flatMap((l) => l.labels || []))]
+  .sort((a, b) => isVersionLabel(a) - isVersionLabel(b) || a.localeCompare(b, undefined, { sensitivity: "base" }));
 const labelsField = (l) => `
   <div class="label">Labels</div>
   <button class="input labels-in" data-act="labelSheet" aria-label="Edit labels">
