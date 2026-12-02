@@ -5505,6 +5505,16 @@ function load() {
     d.lists.sort((a, b) => at(a) - at(b));
   }
   d.listOrder2 = true;
+  // Once (and on new installs): the generators get a Generator label, after Fun.
+  if (!d.generatorLabel) {
+    ["Pokémon Generator", "Ultimate Poké/Pal Generator", "Game Idea Generator", "Fictional Brand Generator"].forEach((name) => {
+      const l = d.lists.find((x) => x.name === name);
+      if (!l || (l.labels || []).includes("Generator")) return;
+      l.labels = [...(l.labels || [])];
+      l.labels.splice(l.labels.indexOf("Fun") + 1, 0, "Generator");
+    });
+    d.generatorLabel = true;
+  }
   // Home: how lists are sorted, and which label they're filtered by.
   d.view = d.view || { sort: "custom", label: null };
   editionLists(d, hadIds);
