@@ -6553,11 +6553,11 @@ const sfxStop = () => tone(320, 0, 0.09, "square", 0.07, 140); // reel "clunk"
 function placeBulbs(el) {
   const w = el.offsetWidth, h = el.offsetHeight, m = 7, gap = 22;
   const nx = Math.max(2, Math.round((w - 2 * m) / gap)), ny = Math.max(2, Math.round((h - 2 * m) / gap));
-  const pts = [];
-  for (let i = 0; i < nx; i++) pts.push([m + ((w - 2 * m) * i) / nx, m]);
-  for (let i = 0; i < ny; i++) pts.push([w - m, m + ((h - 2 * m) * i) / ny]);
-  for (let i = 0; i < nx; i++) pts.push([w - m - ((w - 2 * m) * i) / nx, h - m]);
-  for (let i = 0; i < ny; i++) pts.push([m, h - m - ((h - 2 * m) * i) / ny]);
+  const pts = []; // none in the four corners: they'd stick out of the rounded frame
+  for (let i = 1; i < nx; i++) pts.push([m + ((w - 2 * m) * i) / nx, m]);
+  for (let i = 1; i < ny; i++) pts.push([w - m, m + ((h - 2 * m) * i) / ny]);
+  for (let i = 1; i < nx; i++) pts.push([w - m - ((w - 2 * m) * i) / nx, h - m]);
+  for (let i = 1; i < ny; i++) pts.push([m, h - m - ((h - 2 * m) * i) / ny]);
   el.innerHTML = pts.map(([x, y]) => `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></i>`).join("");
 }
 
