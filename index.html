@@ -403,6 +403,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
      Circus marquee: bright slices, a gold rim of chasing bulbs, light rays
      and a color-cycling glow behind. Same colors in light and dark mode. */
   .stage.spin { overflow: hidden; }
+  .stage > .linkbtn { margin-top: -14px; } /* close under the results */
   .wheel { position: relative; width: min(84vw, 340px, 50vh); aspect-ratio: 1; animation: wheel-in 0.55s cubic-bezier(0.3, 1.5, 0.5, 1); }
   @keyframes wheel-in { from { transform: scale(0.3) rotate(-40deg); opacity: 0; } }
   .wheel > * { position: absolute; }
@@ -1209,6 +1210,7 @@ html[data-style="synth"][data-style] {
   .sheet-title { font-size: 26px; font-weight: 400; letter-spacing: 0; color: var(--neon); }
   .label, .combo-cat, .list-total { color: var(--neon-2); }
   .linkbtn, .hint, .foot, .label, .list-total { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg); } /* keeps text clear of the grid lines */
+  .stage .linkbtn { border: 5px solid transparent; background: color-mix(in srgb, var(--bg) 75%, transparent) padding-box; } /* …and the sun */
   .logo { border-radius: 8px; background: var(--surface); color: var(--neon-2); box-shadow: var(--tube); }
   .search, .input, .filter-btn { border-color: transparent; border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); } .search:focus-within, .input:focus { border-color: transparent; box-shadow: var(--tube); }
   .pill { border-radius: 6px; background: var(--surface); color: var(--neon); box-shadow: var(--tube-p); }
@@ -6753,6 +6755,7 @@ function renderCombo(list) {
     stage = spinning
       ? `<div class="slots"><div class="slots-glow"></div><div class="slots-frame"><div class="bulbs"></div>${combo}</div></div>`
       : combo;
+    stage += `<button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>`;
     cur.reveal = false;
   }
 
@@ -6765,9 +6768,6 @@ function renderCombo(list) {
       </div>
       <section class="stage combo-stage${spinning ? " spin" : ""}" aria-live="polite">${stage}</section>
       ${live.length ? `
-      <div class="actions">
-        <button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>
-      </div>
       <div class="btn-row rollbar">
         <button class="btn" data-act="resultSheet" ${shown.length ? off : 'aria-disabled="true"'}>${I.copy} Copy Result</button>
         <button class="btn primary" data-act="reroll" ${off}>${I.reroll} Reroll</button>
@@ -7103,8 +7103,8 @@ function renderSheet(again) {
     body = `
       <h2 class="sheet-title">Copy Result</h2>
       <div class="group">
-        <button class="row" data-act="copySheet"><span class="menu-icon">${I.copy}</span><span class="row-text"><div class="row-name">Copy result</div><div class="row-sub">As text, to paste anywhere</div></span></button>
-        <button class="row" data-act="shotResult"><span class="menu-icon">${I.image}</span><span class="row-text"><div class="row-name">Save as image</div><div class="row-sub">A picture to keep or share</div></span></button>
+        <button class="row" data-act="copySheet"><span class="menu-icon">${I.copy}</span><span class="row-text"><div class="row-name">Copy result as text</div></span></button>
+        <button class="row" data-act="shotResult"><span class="menu-icon">${I.image}</span><span class="row-text"><div class="row-name">Save as image</div></span></button>
       </div>`;
   } else if (kind === "shot") {
     if (!shot) return noSheet();
