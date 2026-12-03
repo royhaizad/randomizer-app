@@ -735,6 +735,17 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
     animation: up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  /* Picking an option: the title and filter stay put, only the options (.sheet-list) scroll
+     (not on very short screens, where that would leave them no room). */
+  @media (min-height: 480px) {
+    .panel:has(> .sheet-list) { display: flex; flex-direction: column; padding-bottom: 0; }
+    .panel:has(> .sheet-list) > * { flex: none; }
+    .panel > .sheet-list {
+      flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      margin: -8px -16px 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+      -webkit-mask: linear-gradient(transparent, #000 5px); mask: linear-gradient(transparent, #000 5px);
+    }
+  }
   .handle { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
   :where([data-theme="dark"]) .handle { background: rgba(255, 255, 255, 0.18); }
   .sheet-title { margin: 0 4px 14px; padding-right: 44px; font-size: 18px; font-weight: 700; }
@@ -7115,6 +7126,7 @@ function answer(yes) {
 }
 
 let shownSheet = null;
+const sheetScrollers = () => [...document.querySelectorAll("#sheet .panel, #sheet .sheet-list")];
 // `again`: redraw the sheet that is already open (no slide-up, same scroll).
 function renderSheet(again) {
   const kind = history.state && history.state.sheet;
@@ -7123,7 +7135,7 @@ function renderSheet(again) {
   const noSheet = () => { el.hidden = true; el.innerHTML = ""; shownSheet = null; document.body.style.overflow = ""; };
   if (asking && kind !== "confirm" && shownSheet === "confirm") { asking.resolve(false); asking = null; }
   if (kind === shownSheet && !again) return;
-  const keepScroll = again && el.querySelector(".panel") ? el.querySelector(".panel").scrollTop : 0;
+  const keepScroll = again ? sheetScrollers().map((x) => x.scrollTop) : [];
   shownSheet = kind || null;
   document.body.style.overflow = kind ? "hidden" : "";
   if (!kind) { el.hidden = true; el.innerHTML = ""; return; }
@@ -7137,7 +7149,7 @@ function renderSheet(again) {
           <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(badgesOf(list, it))}${optionNote(list, it)}</span>
           ${it === cur.item ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
-    body = `<h2 class="sheet-title">${icon(list)} Pick by hand</h2><div class="group">${rows}</div>`;
+    body = `<h2 class="sheet-title">${icon(list)} Pick by hand</h2><div class="sheet-list"><div class="group">${rows}</div></div>`;
   } else if (kind === "result") {
     if (!cur) return noSheet();
     body = `
@@ -7312,7 +7324,7 @@ function renderSheet(again) {
           ${it === cur.picks[c.id] ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     const note = shown.length < o.length ? " Only options that go with your locked results are shown." : "";
-    body = `<h2 class="sheet-title">${esc(c.name)}</h2><p class="hint">Your choice stays locked when you reroll.${note}</p>${chips}${rows.trim() ? `<div class="group">${rows}</div>` : `<p class="hint filter-none">No option has all of these labels.</p>`}`;
+    body = `<h2 class="sheet-title">${esc(c.name)}</h2><p class="hint">Your choice stays locked when you reroll.${note}</p>${chips}<div class="sheet-list">${rows.trim() ? `<div class="group">${rows}</div>` : `<p class="hint filter-none">No option has all of these labels.</p>`}</div>`;
   } else if (kind === "follow") {
     const list = currentList(), c = currentCat();
     if (!c) return noSheet();
@@ -7344,7 +7356,7 @@ function renderSheet(again) {
       ${body}
     </div>`;
   el.hidden = false;
-  if (again) el.querySelector(".panel").scrollTop = keepScroll;
+  sheetScrollers().forEach((x, i) => { x.scrollTop = keepScroll[i] || 0; });
 }
 
 /* =========================================================
@@ -7474,8 +7486,7 @@ const actions = {
     cur.pickLabels = [...document.querySelectorAll(".filter-menu input:checked")].map((x) => x.value);
     cur.pickOpen = false;
     renderSheet(true);
-    const p = $("#sheet .panel");
-    if (p) p.scrollTop = 0;
+    sheetScrollers().forEach((x) => { x.scrollTop = 0; });
   },
   chooseCat: (el) => {
     const list = findList(cur.id), c = list.cats.find((x) => x.id === cur.pickCat);
