@@ -580,7 +580,6 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .answer-note { margin: -4px 0 0; max-width: 34ch; text-align: center; font-size: 15px; color: var(--muted); }
   .item-main .opt-note { margin: 0 0 11px; }
   .item-main .badges:has(+ .opt-note) { margin-bottom: 5px; }
-  .combo-hint { margin: 0; min-height: 28px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); }
 
   /* Slot machine (Reels toggle on): a gold marquee frame with chasing bulbs,
      a color stripe per category and a reel window that spins. */
@@ -983,7 +982,7 @@ html[data-style="pixel"][data-style] {
   .sheet-title { font-size: calc(8 * var(--p2)); font-weight: 400; letter-spacing: 0; }
   .tagline, .list-total, .label, .foot, .hint, .top-title, .linkbtn, .iconbtn { color: var(--on-page); }
   .panel :is(.label, .foot, .hint, .iconbtn:not(.sheet-x)) { color: var(--text); }
-  .tagline, .list-total, .top-title, .foot, .hint, .linkbtn, .combo-hint, .label { text-shadow: 1px 0 var(--bg), -1px 0 var(--bg), 0 1px var(--bg), 0 -1px var(--bg); } /* stays clear of hills and clouds */
+  .tagline, .list-total, .top-title, .foot, .hint, .linkbtn, .label { text-shadow: 1px 0 var(--bg), -1px 0 var(--bg), 0 1px var(--bg), 0 -1px var(--bg); } /* stays clear of hills and clouds */
   .panel :is(.label, .foot, .hint) { text-shadow: none; }
   .logo { border-radius: 0; background: var(--accent); color: var(--accent-ink); box-shadow: var(--step), inset -3px -3px 0 var(--accent-lo); }
   .search, .input, .filter-btn, .filter-menu { border-color: transparent; border-radius: 0; background: var(--surface); box-shadow: var(--step), inset 3px 3px 0 var(--shade); }
@@ -1019,7 +1018,7 @@ html[data-style="pixel"][data-style] {
   .view { overflow-x: clip; } /* the drawings are an even number of pixels wide, so 1 more than some screens */
   .px-art { position: absolute; image-rendering: pixelated; pointer-events: none; }
   .stage { position: relative; isolation: isolate; }
-  .answer-px { z-index: -1; } .copy-hint, .answer-note, .combo-hint { color: var(--on-page); }
+  .answer-px { z-index: -1; } .copy-hint, .answer-note { color: var(--on-page); }
   /* The answer, like the title of a game: three hard bands of gold, a full outline and a solid shadow, all in the letters' own squares. */
   .answer, .answer.s { --a: var(--p3); } .answer.m, .answer.l { --a: var(--p2); }
   .answer, .answer.s, .answer.m, .answer.l {
@@ -1211,7 +1210,7 @@ html[data-style="synth"][data-style] {
   &[data-theme="dark"] .head h1 { color: #FFD9EC; text-shadow: 0 0 5px #FF2E97, 0 0 14px #FF2E97, 0 0 32px #FF2E97; }
   .sheet-title { font-size: 26px; font-weight: 400; letter-spacing: 0; color: var(--neon); }
   .label, .combo-cat, .list-total { color: var(--neon-2); }
-  .linkbtn, .combo-hint, .hint, .foot, .copy-hint, .label, .list-total { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg); } /* keeps text clear of the grid lines */
+  .linkbtn, .hint, .foot, .copy-hint, .label, .list-total { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg); } /* keeps text clear of the grid lines */
   .logo { border-radius: 8px; background: var(--surface); color: var(--neon-2); box-shadow: var(--tube); }
   .search, .input, .filter-btn { border-color: transparent; border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); } .search:focus-within, .input:focus { border-color: transparent; box-shadow: var(--tube); }
   .pill { border-radius: 6px; background: var(--surface); color: var(--neon); box-shadow: var(--tube-p); }
@@ -6788,7 +6787,6 @@ function renderCombo(list) {
           <button class="linkbtn" data-act="copyCombo" ${off}>${I.copy} Tap to copy results</button>
           <button class="linkbtn" data-act="shotCombo" ${off}>${I.image} Save as image</button>
         </div>` : ""}
-        <p class="combo-hint">Tap a result to choose it yourself</p>
         <button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>
       </div>
       <div class="btn-row rollbar">
