@@ -220,6 +220,8 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0;
     height: auto; min-height: 50px; padding: 10px 14px; margin-bottom: 22px; text-align: left;
   }
+  /* Between a list's own details and what's in it. */
+  .divider { height: 0; margin: 2px 0 22px; border: 0; border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
   .labels-in:active { background: var(--surface-2); }
   .labels-add { font-size: 15px; color: var(--accent); font-weight: 600; }
 
@@ -876,7 +878,7 @@ html[data-style="neu"][data-style] {
   .chip i { box-shadow: 1px 1px 2px var(--lo), -1px -1px 2px var(--hi); }
   .chip.on i { background: currentColor; }
   .group { background: linear-gradient(145deg, color-mix(in srgb, var(--hi) 35%, var(--bg)), var(--bg)); border-color: transparent; border-radius: 24px; box-shadow: var(--up); }
-  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top-color: color-mix(in srgb, var(--lo) 55%, transparent); box-shadow: inset 0 1px 0 var(--hi); }
+  .row + .row, .combo-row + .combo-row, .item-row + .item-row, .divider { border-top-color: color-mix(in srgb, var(--lo) 55%, transparent); box-shadow: inset 0 1px 0 var(--hi); }
   .row:active { background: transparent; box-shadow: var(--in); }
   .emoji { background: var(--bg); box-shadow: var(--in-s); border-radius: 14px; }
   .badge { border-color: var(--bg); background: var(--hot); color: #FFFFFF; }
@@ -962,7 +964,7 @@ html[data-style="neo"][data-style] {
   .list-total { transform: translateY(4px); }
   #homeList:not(:has(.list-total)) { padding-top: 14px; }
   .group { border: 3px solid var(--ink); border-radius: 0; box-shadow: 6px 6px 0 var(--sh); }
-  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 3px solid var(--ink); }
+  .row + .row, .combo-row + .combo-row, .item-row + .item-row, .divider { border-top: 3px solid var(--ink); }
   .row-name, .combo-val { font-weight: 800; }
   .row:active { background: var(--accent); color: #111111; }
   .emoji, .menu-icon { border-radius: 0; color: #111111; background: var(--t, var(--w2)); box-shadow: inset 0 0 0 3px #111111; }
@@ -1051,7 +1053,7 @@ html[data-style="pixel"][data-style] {
   .home-top .chips-row { --fade: linear-gradient(90deg, rgba(0, 0, 0, 0) calc(0px * var(--l, 0)) calc(16px * var(--l, 0)), rgba(0, 0, 0, 0.2) calc(16px * var(--l, 0)) calc(28px * var(--l, 0)), rgba(0, 0, 0, 0.4) calc(28px * var(--l, 0)) calc(40px * var(--l, 0)), rgba(0, 0, 0, 0.6) calc(40px * var(--l, 0)) calc(52px * var(--l, 0)), rgba(0, 0, 0, 0.8) calc(52px * var(--l, 0)) calc(64px * var(--l, 0)), #000 calc(64px * var(--l, 0)) calc(100% - 64px * var(--r, 0)), rgba(0, 0, 0, 0.8) calc(100% - 64px * var(--r, 0)) calc(100% - 52px * var(--r, 0)), rgba(0, 0, 0, 0.6) calc(100% - 52px * var(--r, 0)) calc(100% - 40px * var(--r, 0)), rgba(0, 0, 0, 0.4) calc(100% - 40px * var(--r, 0)) calc(100% - 28px * var(--r, 0)), rgba(0, 0, 0, 0.2) calc(100% - 28px * var(--r, 0)) calc(100% - 16px * var(--r, 0)), rgba(0, 0, 0, 0) calc(100% - 16px * var(--r, 0)) calc(100% - 0px * var(--r, 0))); } /* in steps, not a blur */
   .pill:active, .btn:active, .fab:active { transform: translateY(3px); opacity: 1; }
   .group { border-color: transparent; border-radius: 0; margin-inline: 3px; box-shadow: var(--step), 0 9px 0 rgba(0, 0, 0, 0.28); }
-  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 2px dotted var(--line); }
+  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 2px dotted var(--line); } .divider { border-top: 2px dotted var(--text); }
   .row:active { background: var(--surface-2); }
   .row-name { font-weight: 500; }
   .emoji { border-radius: 0; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -1337,7 +1339,7 @@ html[data-style="paper"][data-style] {
   /* The chosen chip is scribbled in. */
   .chip.on { border-color: var(--accent); color: var(--accent); background: repeating-linear-gradient(-52deg, color-mix(in srgb, var(--accent) 32%, transparent) 0 2px, transparent 2px 5px), var(--surface); } .chip.on i { background: currentColor; }
   .group { border: 2px solid var(--ink); border-radius: 14px 22px 12px 26px / 24px 12px 22px 14px; box-shadow: 4px 5px 0 -1px rgba(43, 47, 62, 0.12); } &[data-theme="dark"] .group { box-shadow: none; }
-  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 1.5px dashed var(--line); }
+  .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 1.5px dashed var(--line); } .divider { border-top: 1.5px dashed var(--muted); }
   .row:active { background: var(--surface-2); }
   .emoji, .menu-icon { background: none; border-radius: var(--wob); box-shadow: inset 0 0 0 1.5px var(--ink); transform: rotate(-2deg); } .row:nth-child(even) :is(.emoji, .menu-icon) { border-radius: var(--wob-2); transform: rotate(2deg); } .menu-icon { color: var(--accent); }
   .pill-label { border-radius: 3px 9px 4px 8px; background: linear-gradient(178deg, transparent 8%, hsl(var(--h) 95% 62% / 0.38) 10% 88%, transparent 92%); color: var(--text); font-weight: 400; }
@@ -6374,7 +6376,7 @@ const activeItems = (list) => list.items.filter((it) => !isOffItem(list, it));
 function roll(list) {
   const p = activeItems(list);
   cur.item = p.length ? weighted(p, (it) => weightOf([list], it)) : null;
-  cur.spin = !!db.wheel;
+  cur.spin = animates(list);
   record(list);
 }
 
@@ -6421,7 +6423,7 @@ function rollCombo(list, keepValid) {
   cur.before = before;
   cur.picks = picks;
   rollLevels(list, !keepValid);
-  cur.spin = !keepValid && !!db.wheel;
+  cur.spin = !keepValid && animates(list);
   record(list);
 }
 // Categories in play: switched on (`off` is set in Edit) and with something to pick.
@@ -7087,6 +7089,16 @@ function listLabelHue(s) {
 }
 const labelPill = (s) => `<span class="pill-label" style="--h:${listLabelHue(s)}">${esc(s)}</span>`;
 const allLabels = (lists = db.lists) => [...new Set(lists.flatMap((l) => l.labels || []))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+// Whether a list's rolls are animated: its own switch in Edit, or else the one in Settings.
+const animates = (l) => (typeof l.wheel === "boolean" ? l.wheel : !!db.wheel);
+const wheelField = (l) => `
+      <div class="group stack">
+        <button class="row toggle" data-act="listWheel" role="switch" aria-checked="${animates(l)}">
+          <span class="menu-icon">${I.reroll}</span>
+          <span class="row-text"><div class="row-name">Animation when rolling</div></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>`;
 const labelsField = (l) => `
   <div class="label">Labels</div>
   <button class="input labels-in" data-act="labelSheet" aria-label="Edit labels">
@@ -7477,9 +7489,11 @@ ${undoBtns()}
       </div>
       <textarea class="input desc-in" data-field="description" rows="1" placeholder="Add a description…" aria-label="Description">${esc(list.description || "")}</textarea>
       ${labelsField(list)}
+      <hr class="divider">
       <div class="label">Items · <span id="itemCount">${list.items.length}</span>${f.on ? ` · ${f.n} shown` : ""}</div>
       ${f.html}
       ${list.items.length ? (f.n ? `<div class="group"${f.on ? "" : ' data-sort="items"'}>${items}</div>` : `<p class="hint filter-none">No item has all of these labels.</p>`) : `<p class="hint">No items yet. Add your first one below.</p>`}
+${wheelField(list)}
       <button class="dangerbtn" data-act="deleteList">Delete this list</button>
       <form class="addbar" data-form="add">
         <input class="input" id="addInput" placeholder="Add an item…" enterkeyhint="send" autocomplete="off">
@@ -7570,11 +7584,13 @@ ${undoBtns()}
       </div>
       <textarea class="input desc-in" data-field="description" rows="1" placeholder="Add a description…" aria-label="Description">${esc(list.description || "")}</textarea>
       ${labelsField(list)}
+      <hr class="divider">
       <div class="label">Categories · ${list.cats.length}</div>
       ${list.cats.length
         ? `<div class="group" data-sort="cats">${rows}</div>`
         : `<p class="hint">No categories yet. Each category gives one result per roll.</p>`}
       ${list.cats.length ? `<p class="hint group-hint">Tap the eye to hide a category and leave it out of the roll.</p>` : ""}
+${wheelField(list)}
       <button class="btn ghost" data-act="addCat">+ Add category</button>
       <button class="dangerbtn" data-act="deleteList">Delete this multiple</button>
     </main>`;
@@ -8130,6 +8146,14 @@ const actions = {
     save();
     el.setAttribute("aria-checked", db.wheel);
     $("[data-act=discardSettings]").setAttribute("aria-disabled", !settingsChanges().length);
+  },
+  // Back to the same as Settings, the list follows Settings again.
+  listWheel: (el) => {
+    const list = currentList(), on = !animates(list);
+    if (on === !!db.wheel) delete list.wheel;
+    else list.wheel = on;
+    save();
+    el.setAttribute("aria-checked", on);
   },
   discardSettings: async () => {
     if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep", swap: true }))) return;
@@ -8746,6 +8770,7 @@ function exportBackup() {
     const extra = {
       ...(l.emoji && { emoji: l.emoji }), // the icon (an uploaded image goes in `image`)
       ...(l.off && { off: true }),
+      ...(typeof l.wheel === "boolean" && { wheel: l.wheel }),
       ...(l.description && { description: l.description }),
       ...(l.labels && { labels: l.labels }),
       ...(l.badges && { badges: l.badges }),
@@ -8838,6 +8863,7 @@ $("#file").addEventListener("change", async (e) => {
     if (!multi && !Array.isArray(v) && cleanWeights(v.weights)) list.weights = cleanWeights(v.weights);
     if (!multi && !Array.isArray(v) && Array.isArray(v.offItems) && v.offItems.length) list.offItems = clean(v.offItems);
     if (Array.isArray(v) ? prev && prev.off : v.off === true) list.off = true;
+    if (!Array.isArray(v) && typeof v.wheel === "boolean") list.wheel = v.wheel;
     list.created = prev ? prev.created : Date.now() + i; // keeps the backup's order for "Date created"
     return list;
   });
