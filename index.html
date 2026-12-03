@@ -393,6 +393,14 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     padding: calc(8px + env(safe-area-inset-top)) 10px 0;
     background: radial-gradient(120% 50% at 50% -10%, var(--accent-soft), transparent 60%) fixed, var(--bg);
   }
+  /* Results fade out under the bar, as they do above the buttons at the bottom (Glass has its own blur;
+     Pixel Art has no fades). The bar reaches 18px further down for that; taps on that part go through to the rows. */
+  html:not([data-style="glass"], [data-style="pixel"]) .topbar:has(+ .stage) {
+    height: calc(82px + env(safe-area-inset-top)); margin-bottom: -18px; padding-bottom: 18px; pointer-events: none;
+    -webkit-mask: linear-gradient(#000 calc(100% - 18px), transparent); mask: linear-gradient(#000 calc(100% - 18px), transparent);
+  }
+  html:not([data-style="glass"], [data-style="pixel"]) .topbar:has(+ .stage)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 18px; pointer-events: auto; }
+  .topbar:has(+ .stage) > * { pointer-events: auto; }
   .top-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
 
   /* ---------- Result screen ---------- */
