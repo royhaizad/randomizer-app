@@ -2662,23 +2662,25 @@ const FB_BRANDS = {
   "Ghostbusters": "Film series: proton packs, ghost traps, the Ecto-1, the firehouse",
   "Adample's Magic Cafe": "Magic cafe: spells, potions, drinks, the menu",
   "The Chomps": "Our own superhero team, me and my friends as kids: names, powers, costumes, the logo",
+  "Pokémon Centre": "Pokémon: the red roof, Nurse Joy, the healing machine, free healing for every trainer",
+  "Poké Mart": "Pokémon: the blue roof, Poké Balls, Potions and everything else a trainer needs",
 };
 // Which brands each output goes with: the ones that could really ask for it.
 const FB_FIT = (() => {
   const all = Object.keys(FB_BRANDS), but = (...no) => all.filter((b) => !no.includes(b));
   const only = (...yes) => all.filter((b) => yes.includes(b));
   const food = ["Warung Azlee / Mazlan", "Ichiraku Ramen", "Krusty Krab", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Gusteau's Restaurant", "Adample's Magic Cafe"];
-  const shops = ["Ollivanders", "JojaMart", "Ammu-Nation", "Pelican Farm"];
+  const shops = ["Ollivanders", "JojaMart", "Ammu-Nation", "Pelican Farm", "Poké Mart"];
   const corps = ["Monsters, Inc.", "Wayne Enterprises", "Stark Industries", "Oscorp", "Umbrella Corp"];
   const heroes = ["Avengers", "Justice League", "X-Men", "Fantastic Four"];
   const army = ["AOT Scouts", "AOT Garrison", "AOT Military Police"];
   const shown = but("Men in Black", "12 Moons"); // the rest don't hide from the public
   const landing = but("Men in Black", "12 Moons", "Skynet", "Monster Association");
-  const web = only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hero Association", "Ghostbusters");
+  const web = only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hero Association", "Ghostbusters", "Pokémon Centre");
   const app = only(...food, ...shops, ...corps, ...heroes, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
-    "Hero Association", "Ghostbusters", "Demon Slayer Corps", "Men in Black", "The Chomps");
+    "Hero Association", "Ghostbusters", "Demon Slayer Corps", "Men in Black", "The Chomps", "Pokémon Centre");
   const gear = but("JojaMart", "Daily Bugle", "12 Moons", "Monster Association");
-  const people = but("Ollivanders", "Pelican Farm", "Warung Azlee / Mazlan", "Skynet", "Ichiraku Ramen", "Freddy Fazbear's Pizza", "JojaMart", "Ammu-Nation", "Adample's Magic Cafe");
+  const people = but("Ollivanders", "Pelican Farm", "Warung Azlee / Mazlan", "Skynet", "Ichiraku Ramen", "Freddy Fazbear's Pizza", "JojaMart", "Ammu-Nation", "Adample's Magic Cafe", "Poké Mart");
   return {
     "Static posters": all,
     "Social media posts": shown,
@@ -2687,29 +2689,29 @@ const FB_FIT = (() => {
     "eBooks": but("JojaMart", "Skynet", "Freddy Fazbear's Pizza", "12 Moons", "Monster Association", "Akatsuki", "Team Rocket"),
     "Printed books": but("JojaMart", "Skynet", "Freddy Fazbear's Pizza", "12 Moons", "Monster Association"),
     "Wayfinders / signage": but("Akatsuki", "12 Moons", "Skynet", "The Chomps"),
-    "Web advertisements": only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hero Association", "Ghostbusters"),
+    "Web advertisements": only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hero Association", "Ghostbusters", "Pokémon Centre"),
     "Webinar backgrounds": only(...corps, ...heroes, "JojaMart", "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
-      "Hero Association", "Men in Black", "Akatsuki", "The Chomps"),
-    "Packaging design": only(...food, ...shops, ...corps, ...heroes, "AOT Scouts", "Team Rocket", "Jurassic Park", "Men in Black", "Ghostbusters", "The Chomps"),
+      "Hero Association", "Men in Black", "Akatsuki", "The Chomps", "Pokémon Centre", "Poké Mart"),
+    "Packaging design": only(...food, ...shops, ...corps, ...heroes, "AOT Scouts", "Team Rocket", "Jurassic Park", "Men in Black", "Ghostbusters", "The Chomps", "Pokémon Centre"),
     "Event photography and video footage": only(...corps, ...heroes, "Hogwarts School", "Hogwarts Houses", "ATLA Four Nations", "AOT Scouts", "AOT Military Police",
       "Pelican Farm", "Krusty Krab", "Freddy Fazbear's Pizza", "JojaMart", "Wonka Chocolate", "Gusteau's Restaurant", "Daily Bugle", "Jurassic Park",
-      "Hero Association", "UA Hero School", "Ghostbusters", "Adample's Magic Cafe", "The Chomps"),
+      "Hero Association", "UA Hero School", "Ghostbusters", "Adample's Magic Cafe", "The Chomps", "Pokémon Centre", "Poké Mart"),
     "Landing page": landing,
     "Corporate website": only(...corps, "Skynet", "JojaMart", "Ammu-Nation", "Krusty Krab", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Gusteau's Restaurant",
-      "Daily Bugle", "Jurassic Park", "Hero Association", "Ghostbusters", "Fantastic Four"),
-    "Government website": only("ATLA Four Nations", ...army, "Hero Association"),
+      "Daily Bugle", "Jurassic Park", "Hero Association", "Ghostbusters", "Fantastic Four", "Pokémon Centre", "Poké Mart"),
+    "Government website": only("ATLA Four Nations", ...army, "Hero Association", "Pokémon Centre"),
     "Microsite": shown,
     "Mobile app": app,
     "Responsive mobile web": web,
     "Operational dashboard": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Team Rocket",
-      "Daily Bugle", "Jurassic Park", "Akatsuki", "Demon Slayer Corps", "Hero Association", "Men in Black", "Ghostbusters"),
-    "Government e-service portal": only("ATLA Four Nations", "AOT Garrison", "AOT Military Police", "Hero Association", "Men in Black"),
-    "Enterprise system": only(...corps, "JojaMart", "Ammu-Nation", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Daily Bugle", "Jurassic Park", "Hero Association"),
-    "Fintech platform": only("Wayne Enterprises", "Stark Industries", "JojaMart", "Team Rocket", "Akatsuki"),
+      "Daily Bugle", "Jurassic Park", "Akatsuki", "Demon Slayer Corps", "Hero Association", "Men in Black", "Ghostbusters", "Pokémon Centre", "Poké Mart"),
+    "Government e-service portal": only("ATLA Four Nations", "AOT Garrison", "AOT Military Police", "Hero Association", "Men in Black", "Pokémon Centre"),
+    "Enterprise system": only(...corps, "JojaMart", "Ammu-Nation", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Daily Bugle", "Jurassic Park", "Hero Association", "Pokémon Centre", "Poké Mart"),
+    "Fintech platform": only("Wayne Enterprises", "Stark Industries", "JojaMart", "Team Rocket", "Akatsuki", "Poké Mart"),
     "Data and statistics system": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Hogwarts School", "ATLA Four Nations", "Daily Bugle",
-      "Jurassic Park", "Demon Slayer Corps", "Hero Association", "UA Hero School", "Men in Black"),
+      "Jurassic Park", "Demon Slayer Corps", "Hero Association", "UA Hero School", "Men in Black", "Pokémon Centre", "Poké Mart"),
     "Design system / Figma component library": only(...corps, ...heroes, "Skynet", "JojaMart", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Hogwarts School",
-      "ATLA Four Nations", "Daily Bugle", "Jurassic Park", "Hero Association", "UA Hero School", "Men in Black"),
+      "ATLA Four Nations", "Daily Bugle", "Jurassic Park", "Hero Association", "UA Hero School", "Men in Black", "Pokémon Centre", "Poké Mart"),
     "Clickable prototypes": app,
     "Design documentation and guidelines": all,
     "Website motion graphics": landing,
@@ -2719,9 +2721,9 @@ const FB_FIT = (() => {
     "Game artwork": all,
     "Product design": gear,
     "Furniture design": only(...food, ...heroes, "Hogwarts School", "Hogwarts Houses", "Ollivanders", "ATLA Four Nations", "Monsters, Inc.", "Pelican Farm",
-      "Wayne Enterprises", "Stark Industries", "Daily Bugle", "Jurassic Park", "Demon Slayer Corps", "UA Hero School", "Men in Black", "Ghostbusters", "The Chomps"),
+      "Wayne Enterprises", "Stark Industries", "Daily Bugle", "Jurassic Park", "Demon Slayer Corps", "UA Hero School", "Men in Black", "Ghostbusters", "The Chomps", "Pokémon Centre", "Poké Mart"),
     "Automotive design": only(...heroes, "Hogwarts School", "ATLA Four Nations", "Pelican Farm", "Warung Azlee / Mazlan", "Wayne Enterprises", "Stark Industries", "Skynet",
-      "Krusty Krab", "JojaMart", "Team Rocket", "Wonka Chocolate", "Umbrella Corp", "Jurassic Park", "Hero Association", "Men in Black", "Ghostbusters", "The Chomps"),
+      "Krusty Krab", "JojaMart", "Team Rocket", "Wonka Chocolate", "Umbrella Corp", "Jurassic Park", "Hero Association", "Men in Black", "Ghostbusters", "The Chomps", "Pokémon Centre", "Poké Mart"),
     "3D renders": all,
     "Physical models": all,
     "Product presentation boards": gear,
@@ -6391,6 +6393,17 @@ function load() {
     const at = d.lists.findIndex((l) => l.name === GAME_IDEA.name);
     d.lists.splice(at < 0 ? d.lists.length : at + 1, 0, fictionalBrandMulti());
   }
+  // Once: Pokémon Centre and Poké Mart join the brands, with the outputs each goes with.
+  if (!d.brandsPokemon) {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), c = l.cats && l.cats.find((x) => x.name === "Fictional brand");
+    if (c) ["Pokémon Centre", "Poké Mart"].forEach((b) => {
+      if (c.items.includes(b)) return;
+      c.items.push(b);
+      c.notes = { ...(c.notes || {}), [b]: FB_BRANDS[b] };
+      Object.entries((c.fit && c.fit.Output) || {}).forEach(([o, r]) => { if (FB_FIT[o] && FB_FIT[o].includes(b)) r.push(b); });
+    });
+  }
+  d.brandsPokemon = true;
   // What to Watch, after Order mamak. It comes back if deleted.
   if (!d.lists.some((l) => l.name === WATCH.name)) {
     const at = d.lists.findIndex((l) => l.name === MAMAK.name);
