@@ -242,7 +242,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .sheet-label { margin-top: 18px; }
   .still { animation: none !important; }
 
-  /* Floating "+ Add a List" on Home: bottom right, inside the app's column on wide screens. */
+  /* Floating button, "+ Add a List" on Home and "Done" in Settings: bottom right, inside the app's column on wide screens. */
   .fab {
     position: fixed; z-index: 5;
     right: max(16px, calc((100vw - 560px) / 2 + 16px));
@@ -359,6 +359,9 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
+  /* The note at the bottom of the screen, beside the floating Done. */
+  .settings.view { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .settings .foot { display: flex; align-items: center; min-height: 60px; margin-top: auto; padding: 0 128px 0 4px; text-align: left; }
   .settings .row-name { white-space: normal; } /* a long name wraps on the smallest phones */
   /* Rows only as tall as what's in them, with smaller icons (Pixel Art's can't shrink and stay sharp). */
   .settings .row { min-height: 0; padding-block: 10px; }
@@ -7033,7 +7036,6 @@ function renderSettings() {
       <header class="head">
         <button class="iconbtn" data-act="done" aria-label="Back">${I.back}</button>
         <h1>Settings</h1>
-        <button class="pill" data-act="done">Done</button>
       </header>
       <div class="label">General</div>
       <div class="group">
@@ -7055,7 +7057,8 @@ function renderSettings() {
         ${row("export", I.download, "Back up", "Save a backup file to Downloads")}
         ${row("import", I.upload, "Restore from backup", "Replace lists with a backup file")}
       </div>
-      <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>
+      <p class="foot"><span>Your lists are saved on this phone only.<br>Back up now and then.</span></p>
+      <button class="fab" data-act="done"><span>${I.check} Done</span></button>
     </main>`;
 }
 
