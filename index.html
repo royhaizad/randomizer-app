@@ -6639,8 +6639,8 @@ function renderResult(list) {
         <button class="linkbtn" data-act="pick" ${spinning ? 'aria-disabled="true"' : ""}>${I.hand} Pick by hand</button>
       </div>
       <div class="btn-row rollbar">
-        <button class="btn" data-act="resultSheet" ${spinning ? 'aria-disabled="true"' : ""}>${I.copy} Copy Result</button>
-        <button class="btn primary" data-act="reroll" ${spinning ? 'aria-disabled="true"' : ""}>${I.reroll} Reroll</button>
+        <button class="btn" data-act="reroll" ${spinning ? 'aria-disabled="true"' : ""}>${I.reroll} Reroll</button>
+        <button class="btn primary" data-act="resultSheet" ${spinning ? 'aria-disabled="true"' : ""}>${I.copy} Copy Result</button>
       </div>` : ""}
     </main>`;
   if (spinning) spin(list);
@@ -6780,8 +6780,8 @@ function renderCombo(list) {
       <section class="stage combo-stage${spinning ? " spin" : ""}" aria-live="polite">${stage}</section>
       ${live.length ? `
       <div class="btn-row rollbar">
-        <button class="btn" data-act="resultSheet" ${shown.length ? off : 'aria-disabled="true"'}>${I.copy} Copy Result</button>
-        <button class="btn primary" data-act="reroll" ${off}>${I.reroll} Reroll</button>
+        <button class="btn" data-act="reroll" ${off}>${I.reroll} Reroll</button>
+        <button class="btn primary" data-act="resultSheet" ${shown.length ? off : 'aria-disabled="true"'}>${I.copy} Copy Result</button>
       </div>` : ""}
       ${gold.length ? `<div class="gold-glow"></div>` : ""}
     </main>`;
