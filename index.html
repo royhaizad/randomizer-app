@@ -165,6 +165,11 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     margin: 0 -16px 12px; padding: 2px 16px;
   }
   .chips-row::-webkit-scrollbar { display: none; }
+  /* Home: the row fades out on a side with more labels to scroll to (--l and --r, 0 to 1, from fadeChips). */
+  .home-top .chips-row {
+    --fade: linear-gradient(90deg, transparent calc(16px * var(--l, 0)), #000 calc(64px * var(--l, 0)), #000 calc(100% - 64px * var(--r, 0)), transparent calc(100% - 16px * var(--r, 0)));
+    -webkit-mask: var(--fade); mask: var(--fade);
+  }
   /* Option picker: filter by label, a dropdown with checkboxes and Apply. */
   .pick-filter { position: relative; margin: -4px 0 12px; }
   .filter-btn {
@@ -996,6 +1001,7 @@ html[data-style="pixel"][data-style] {
   .pill { border-radius: 0; background: #FFEC27; color: #1D2B53; box-shadow: 0 -3px 0 #1D2B53, 0 3px 0 #1D2B53, -3px 0 0 #1D2B53, 3px 0 0 #1D2B53, inset -3px -3px 0 #FFA300; }
   .chip { border-color: transparent; border-radius: 0; background: var(--surface); background-clip: border-box; color: var(--text); box-shadow: var(--step2), inset -2px -2px 0 var(--shade); i { border-radius: 0; } }
   .chip.on { background: var(--accent); color: var(--accent-ink); box-shadow: var(--step2), inset 3px 3px 0 var(--accent-lo); }
+  .home-top .chips-row { --fade: linear-gradient(90deg, rgba(0, 0, 0, 0) calc(0px * var(--l, 0)) calc(16px * var(--l, 0)), rgba(0, 0, 0, 0.2) calc(16px * var(--l, 0)) calc(28px * var(--l, 0)), rgba(0, 0, 0, 0.4) calc(28px * var(--l, 0)) calc(40px * var(--l, 0)), rgba(0, 0, 0, 0.6) calc(40px * var(--l, 0)) calc(52px * var(--l, 0)), rgba(0, 0, 0, 0.8) calc(52px * var(--l, 0)) calc(64px * var(--l, 0)), #000 calc(64px * var(--l, 0)) calc(100% - 64px * var(--r, 0)), rgba(0, 0, 0, 0.8) calc(100% - 64px * var(--r, 0)) calc(100% - 52px * var(--r, 0)), rgba(0, 0, 0, 0.6) calc(100% - 52px * var(--r, 0)) calc(100% - 40px * var(--r, 0)), rgba(0, 0, 0, 0.4) calc(100% - 40px * var(--r, 0)) calc(100% - 28px * var(--r, 0)), rgba(0, 0, 0, 0.2) calc(100% - 28px * var(--r, 0)) calc(100% - 16px * var(--r, 0)), rgba(0, 0, 0, 0) calc(100% - 16px * var(--r, 0)) calc(100% - 0px * var(--r, 0))); } /* in steps, not a blur */
   .pill:active, .btn:active, .fab:active { transform: translateY(3px); opacity: 1; }
   .group { border-color: transparent; border-radius: 0; margin-inline: 3px; box-shadow: var(--step), 0 9px 0 rgba(0, 0, 0, 0.28); }
   .row + .row, .combo-row + .combo-row, .item-row + .item-row { border-top: 2px dotted var(--line); }
@@ -6592,7 +6598,20 @@ function renderHome() {
       <button class="fab" data-act="newPick"><span class="fab-plus">${I.plus}Add a List</span><span class="fab-trash">${I.trash}</span></button>
     </main>`;
   fillHomeList();
+  fadeChips();
 }
+
+// How much the label row fades at each end: not at all where there's nothing more to scroll to.
+function fadeChips() {
+  const row = $(".home-top .chips-row");
+  if (!row) return;
+  const x = row.scrollLeft, rest = row.scrollWidth - row.clientWidth - x;
+  row.style.setProperty("--l", x < 1 ? 0 : Math.min(1, x / 8));
+  row.style.setProperty("--r", rest < 1 ? 0 : Math.min(1, rest / 8));
+}
+document.addEventListener("scroll", (e) => e.target !== document && fadeChips(), true);
+addEventListener("resize", fadeChips);
+document.fonts.addEventListener("loadingdone", fadeChips); // the labels' widths change with the font
 
 function renderResult(list) {
   if (!cur || cur.id !== list.id) {
@@ -7522,9 +7541,12 @@ const actions = {
     closeSheet();
   },
   filterLabel: (el) => {
+    const x = el.parentElement.scrollLeft;
     db.view.label = el.dataset.v || null;
     save();
     render();
+    $(".home-top .chips-row").scrollLeft = x; // the label you tapped stays in view
+    fadeChips();
     scrollTo(0, 0); // the chips stay in view while scrolling, so show the results from the top
   },
   clearFilters: () => {
