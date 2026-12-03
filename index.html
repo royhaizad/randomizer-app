@@ -7407,9 +7407,9 @@ function renderSheet(again) {
     if (!cur) return noSheet();
     body = `
       <h2 class="sheet-title">Copy Result</h2>
-      <div class="group">
-        <button class="row" data-act="copySheet"><span class="menu-icon">${I.copy}</span><span class="row-text"><div class="row-name">Copy result as text</div></span></button>
-        <button class="row" data-act="shotResult"><span class="menu-icon">${I.image}</span><span class="row-text"><div class="row-name">Save as image</div></span></button>
+      <div class="btn-row">
+        <button class="btn" data-act="copySheet">${I.copy} Copy as text</button>
+        <button class="btn" data-act="shotResult">${I.image} Save as image</button>
       </div>`;
   } else if (kind === "shot") {
     if (!shot) return noSheet();
