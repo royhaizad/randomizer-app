@@ -476,7 +476,10 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     color: var(--muted); font-size: 14px; font-weight: 500;
   }
   .linkbtn:active { background: var(--surface-2); }
-  .linkbtn[data-act="copyCombo"] { margin-top: -20px; } /* right under the results */
+  .combo-share { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -20px; } /* right under the results */
+  .shot-box { display: grid; place-items: center; height: min(56dvh, 520px); margin-bottom: 16px; }
+  .shot-box img { max-width: 100%; max-height: min(56dvh, 520px); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.25); }
+  .shot-box .hint { margin: 0; }
 
   /* ---------- Multiple result: one row per category ---------- */
   .combo { width: 100%; text-align: left; }
@@ -6766,7 +6769,10 @@ function renderCombo(list) {
       <section class="stage combo-stage${spinning ? " spin" : ""}" aria-live="polite">${stage}</section>
       ${live.length ? `
       <div class="actions">
-        ${shown.length ? `<button class="linkbtn" data-act="copyCombo" ${off}>${I.copy} Tap to copy results</button>` : ""}
+        ${shown.length ? `<div class="combo-share">
+          <button class="linkbtn" data-act="copyCombo" ${off}>${I.copy} Tap to copy results</button>
+          <button class="linkbtn" data-act="shotCombo" ${off}>${I.image} Save as image</button>
+        </div>` : ""}
         <p class="combo-hint">Tap a result to choose it yourself</p>
         <button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>
       </div>
@@ -7100,6 +7106,16 @@ function renderSheet(again) {
           ${it === cur.item ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     body = `<h2 class="sheet-title">${icon(list)} Pick by hand</h2><div class="group">${rows}</div>`;
+  } else if (kind === "shot") {
+    if (!shot) return noSheet();
+    const canShare = !!(shot.file && navigator.canShare && navigator.canShare({ files: [shot.file] })), wait = shot.url ? "" : 'aria-disabled="true"';
+    body = `
+      <h2 class="sheet-title">Save as image</h2>
+      <div class="shot-box">${shot.url ? `<img src="${shot.url}" alt="Your results as an image">` : `<p class="hint">Making the image…</p>`}</div>
+      <div class="btn-row">
+        <button class="btn${canShare ? "" : " primary"}" data-act="shotSave" ${wait}>${I.download} Save</button>
+        ${canShare ? `<button class="btn primary" data-act="shotShare">${I.upload} Share</button>` : ""}
+      </div>`;
   } else if (kind === "confirm") {
     if (!asking) return noSheet();
     body = `
@@ -7337,6 +7353,31 @@ const actions = {
 
   copyResult: () => copyText(cur.item),
   copyCombo: () => copyText(cur.copy),
+  shotCombo: async () => {
+    const list = currentList();
+    if (shot) URL.revokeObjectURL(shot.url);
+    const mine = (shot = { url: "", file: null });
+    openSheet("shot");
+    try {
+      mine.file = new File([await comboImage(list)], `${list.name.replace(/[\\/:*?"<>|]+/g, "-")}.png`, { type: "image/png" });
+    } catch (e) {
+      if (shot === mine && shownSheet === "shot") { closeSheet(); toast("Couldn't make the image"); }
+      return;
+    }
+    if (shot !== mine) return;
+    mine.url = URL.createObjectURL(mine.file);
+    if (shownSheet === "shot") renderSheet(true);
+  },
+  shotSave: () => {
+    if (!shot.file) return;
+    const a = Object.assign(document.createElement("a"), { href: shot.url, download: shot.file.name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    closeSheet();
+    toast("Image saved");
+  },
+  shotShare: () => navigator.share({ files: [shot.file] }).catch((e) => e.name !== "AbortError" && toast("Couldn't share, try Save")),
   reroll: () => {
     const list = currentList();
     if (isMulti(list)) {
@@ -8151,6 +8192,69 @@ $("#file").addEventListener("change", async (e) => {
 /* =========================================================
    8. Little helpers + start
    ========================================================= */
+// "Save as image": the results on show, without the buttons, as a PNG in the current style. The page's
+// own HTML and CSS are drawn (through an SVG), so it looks the same as on screen.
+let shot = null; // { file, url } of the image in the open sheet
+const asDataUrl = async (url) => {
+  const blob = await (await fetch(url)).blob();
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+};
+async function comboImage(list) {
+  const W = 420, root = document.documentElement;
+  const rows = $(".combo").cloneNode(true);
+  rows.classList.remove("reveal");
+  rows.querySelectorAll(".combo-count, .lockbtn, .grip, .combo-add, .sub-lock").forEach((el) => el.remove());
+  rows.querySelectorAll(".locked").forEach((el) => el.classList.remove("locked"));
+
+  // An image can't load files, so the fonts this style uses go inside it.
+  const fonts = getComputedStyle(document.body).fontFamily + getComputedStyle(root).getPropertyValue("--f-display");
+  let css = [...document.querySelectorAll("head style")].map((s) => s.textContent).join(" ").replace(/:root/g, "html");
+  for (const face of css.match(/@font-face\s*{[^}]*}/g)) {
+    const url = face.match(/url\("([^"]+)"\)/)[1], used = fonts.includes(face.match(/font-family:\s*"([^"]+)"/)[1]);
+    css = css.replace(face, used ? face.replace(url, await asDataUrl(url)) : "");
+  }
+  css += `
+    html, body { width: ${W}px; min-height: 0; margin: 0; overflow: hidden; }
+    body { position: relative; background-attachment: scroll !important; }
+    body::after { position: absolute !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .view { min-height: 0; padding: 6px 20px 28px; }
+    .head { justify-content: flex-start; gap: 12px; }
+    .shot-icon { flex: none; font-size: 30px; line-height: 1; } .shot-icon .icon-img { width: 36px; height: 36px; }
+    .combo-main { padding-right: 18px; }`;
+
+  const doc = document.implementation.createHTMLDocument("");
+  for (const a of root.attributes) doc.documentElement.setAttribute(a.name, a.value);
+  [1, 2, 3].forEach((n) => doc.documentElement.style.setProperty("--p" + n, n + "px")); // Pixel Art: sharp in the image, whatever this screen is
+  doc.head.append(Object.assign(doc.createElement("style"), { textContent: css }));
+  doc.body.innerHTML = `<main class="view"><div class="head"><span class="shot-icon">${icon(list)}</span><h1>${esc(list.name)}</h1></div></main>`;
+  doc.body.firstChild.append(rows);
+
+  // Laid out once off screen to learn its height.
+  const frame = Object.assign(document.createElement("iframe"), { srcdoc: "<!doctype html>" + doc.documentElement.outerHTML });
+  frame.style.cssText = `position:fixed;left:-9999px;top:0;width:${W}px;height:800px;border:0;visibility:hidden`;
+  let H;
+  try {
+    await new Promise((ok) => { frame.onload = ok; document.body.append(frame); });
+    await frame.contentDocument.fonts.ready;
+    H = Math.ceil(frame.contentDocument.querySelector(".view").getBoundingClientRect().height);
+  } finally { frame.remove(); }
+
+  const html = new XMLSerializer().serializeToString(doc.documentElement);
+  const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="${W}" height="${H}">${html}</foreignObject></svg>`);
+  const scale = Math.min(3, Math.sqrt(16e6 / (W * H))); // iPhones can't draw more than about 16 million pixels
+  const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(W * scale), height: Math.round(H * scale) });
+  const g = canvas.getContext("2d");
+  // iPhones and Safari draw the first time before the fonts are ready, so there it's drawn again.
+  for (let n = window.GestureEvent ? 3 : 1; n; n--) {
+    const img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = src; });
+    g.drawImage(img, 0, 0, canvas.width, canvas.height);
+    if (n > 1) await new Promise((r) => setTimeout(r, 150));
+  }
+  return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("No image"))), "image/png"));
+}
+
 async function copyText(s) {
   try {
     await navigator.clipboard.writeText(s);
