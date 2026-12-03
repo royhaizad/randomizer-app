@@ -1908,7 +1908,7 @@ const GAME_IDEA = {
     { name: "Camera angle", items: Object.keys(GI_LOOP_BY_CAM),
       notes: { "Top-down": "2D", "2D side-scrolling": "2D", "3D side-scrolling": "3D", "Third person": "3D", "UI only": "2D" } },
     // Each art style goes with its own game's camera angle (the style itself says 2D or 3D).
-    { name: "Art style", follow: "Camera angle", items: [...GI_ART], badges: Object.fromEntries(GI_ART.map((a) => [a, giArtAngles(a)])) },
+    { name: "Art style", follow: "Camera angle", hideBadges: true, items: [...GI_ART], badges: Object.fromEntries(GI_ART.map((a) => [a, giArtAngles(a)])) },
     // Each loop goes with the camera angles its own games use.
     { name: "Gameplay loop", items: Object.keys(GI_LOOPS), notes: { ...GI_LOOPS }, fit: { "Camera angle": GI_LOOP_BY_CAM } },
     // Up to 3 twists: Twist 2 and 3 are often "None" (about 60% of rolls get 1 twist, 30% get 2,
@@ -5770,6 +5770,8 @@ function load() {
     });
   }
   d.gameIdeaLogic1 = true;
+  // Art style's badges only repeat the camera angles it goes with, so results don't show them.
+  if (gameIdea && gameIdea.type === "multi") gameIdea.cats.filter((c) => c.name === "Art style").forEach((c) => (c.hideBadges = true));
   // Fictional Brand Generator, after Game Idea Generator. It comes back if deleted.
   if (!d.lists.some((l) => l.name === FICTIONAL_BRAND.name)) {
     const at = d.lists.findIndex((l) => l.name === GAME_IDEA.name);
@@ -6277,6 +6279,7 @@ const emptyOr = (c, v) => (isEmptyVal(c, v) ? "-" : v);
 const shownVal = (me, c, v) => emptyOr(c, c.levels && me.levels && me.levels[c.id] && me.picks[c.id] === v ? me.levels[c.id].text : v);
 // `shine`: options that light the row up, { gold: [...], silver: [...] } (IV 100% is gold).
 const shineOf = (c, v) => (c.shine && c.shine.gold && c.shine.gold.includes(v) ? "gold" : c.shine && c.shine.silver && c.shine.silver.includes(v) ? "silver" : "");
+// `hideBadges`: its options' badges still decide what it rolls with, but results don't show them.
 // `pills`: the pick as pills, one per part ("Fire · Flying"), colored by type where it is one.
 // Palworld and Pokémon types; a second value is a lower saturation (the grey-ish ones).
 const TYPE_HUES = {
@@ -6999,7 +7002,7 @@ function renderCombo(list) {
       const lockMark = some && !allLocked && cur.locks.has(c.id) ? `<span class="sub-lock" aria-label="Locked">${I.lock}</span>` : "";
       const body = spinning && gReels.includes(c)
         ? reelOf(c)
-        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
+        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
       return `<button class="combo-sub" data-act="pickCat" data-cat="${c.id}" aria-label="${esc(c.name)}" ${off}>${body}</button>`;
     }).join("");
     const firstEmpty = g.members.find((c) => !fills(c));
@@ -7028,7 +7031,7 @@ function renderCombo(list) {
     const locked = cur.locks.has(c.id);
     const val = spinning && reels.includes(c)
       ? `<span class="combo-val reel" data-cat="${c.id}"><span class="strip"><span>${esc(shownVal(cur, c, cur.picks[c.id]))}</span></span></span>`
-      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${badgePills(optionBadges(list, c, cur.picks[c.id]))}${optionNote(c, cur.picks[c.id])}`;
+      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${optionNote(c, cur.picks[c.id])}`;
     const shine = spinning && reels.includes(c) ? "" : gold.includes(c) ? "gold" : shineOf(c, cur.picks[c.id]);
     return `
       <div class="combo-row${locked ? " locked" : ""}${shine ? ` ${shine}` : ""}" data-cat="${c.id}" style="--k:${k};--c:${WHEEL_COLORS[k % WHEEL_COLORS.length]}">
@@ -8386,7 +8389,7 @@ function exportBackup() {
         type: "multi", ...extra,
         categories: l.cats.map((c) => {
           const k = linkedList(c);
-          return { name: c.name, ...(c.off && { off: true }), ...(k && { link: k.name }), items: c.items, ...(c.badges && { badges: c.badges }), ...(c.rare && { rare: c.rare }), ...(c.fit && { fit: c.fit }), ...(c.notes && { notes: c.notes }), ...(c.unique && { unique: c.unique }), ...(c.starts && { starts: c.starts }), ...(c.grow && { grow: c.grow }), ...(c.levels && { levels: c.levels }), ...(c.shine && { shine: c.shine }), ...(c.pills && { pills: true }), ...(c.follow && { follow: c.follow }), ...(c.often && { often: c.often }), ...(c.weights && { weights: c.weights }), ...(c.offItems && { offItems: c.offItems }) };
+          return { name: c.name, ...(c.off && { off: true }), ...(k && { link: k.name }), items: c.items, ...(c.badges && { badges: c.badges }), ...(c.rare && { rare: c.rare }), ...(c.fit && { fit: c.fit }), ...(c.notes && { notes: c.notes }), ...(c.unique && { unique: c.unique }), ...(c.starts && { starts: c.starts }), ...(c.grow && { grow: c.grow }), ...(c.levels && { levels: c.levels }), ...(c.shine && { shine: c.shine }), ...(c.pills && { pills: true }), ...(c.hideBadges && { hideBadges: true }), ...(c.follow && { follow: c.follow }), ...(c.often && { often: c.often }), ...(c.weights && { weights: c.weights }), ...(c.offItems && { offItems: c.offItems }) };
         }),
       };
     } else {
@@ -8436,6 +8439,7 @@ $("#file").addEventListener("change", async (e) => {
         ...(cleanLevels(c.levels) && { levels: cleanLevels(c.levels) }),
         ...(cleanShine(c.shine) && { shine: cleanShine(c.shine) }),
         ...(c.pills === true && { pills: true }),
+        ...(c.hideBadges === true && { hideBadges: true }),
         ...(typeof c.follow === "string" && c.follow.trim() && { follow: c.follow.trim() }),
         ...(Array.isArray(c.follow) && clean(c.follow).length && { follow: clean(c.follow) }),
         ...(c.often && typeof c.often.item === "string" && c.often.share > 0 && c.often.share < 1 && { often: { item: c.often.item, share: +c.often.share } }),
