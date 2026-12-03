@@ -316,7 +316,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .row-name, .row-sub, .ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row-name { font-size: 16px; font-weight: 600; }
   .row-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
-  /* Home: labels, then the item count, which moves to a second line when it doesn't fit. */
+  /* Home: labels that don't fit move to a second line. */
   .home-sub { display: flex; flex-wrap: wrap; align-items: center; row-gap: 3px; }
   .home-sub .pill-label { overflow: hidden; text-overflow: ellipsis; }
   /* Long description is cut with … but the item count after it stays visible. */
@@ -6540,7 +6540,7 @@ function fillHomeList() {
         ${emojiBox(l)}
         <span class="row-text">
           <div class="row-name">${esc(l.name)}</div>
-          <div class="row-sub home-sub">${pills}<span>${plural(isMulti(l) ? l.cats.length : l.items.length, "item")}</span></div>
+          ${pills ? `<div class="row-sub home-sub">${pills}</div>` : ""}
         </span>
         ${sortable ? grip() : ""}
       </button>`;
