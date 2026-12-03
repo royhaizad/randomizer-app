@@ -2676,7 +2676,6 @@ const FB_FIT = (() => {
   const army = ["AOT Scouts", "AOT Garrison", "AOT Military Police"];
   const shown = but("Men in Black", "12 Moons"); // the rest don't hide from the public
   const landing = but("Men in Black", "12 Moons", "Skynet", "Monster Association");
-  const web = only(...food, ...shops, ...corps, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hero Association", "Ghostbusters", "Pokémon Centre");
   const app = only(...food, ...shops, ...corps, ...heroes, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
     "Hero Association", "Ghostbusters", "Demon Slayer Corps", "Men in Black", "The Chomps", "Pokémon Centre");
   const gear = but("JojaMart", "Daily Bugle", "12 Moons", "Monster Association");
@@ -2702,7 +2701,6 @@ const FB_FIT = (() => {
     "Government website": only("ATLA Four Nations", ...army, "Hero Association", "Pokémon Centre"),
     "Microsite": shown,
     "Mobile app": app,
-    "Responsive mobile web": web,
     "Operational dashboard": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Team Rocket",
       "Daily Bugle", "Jurassic Park", "Akatsuki", "Demon Slayer Corps", "Hero Association", "Men in Black", "Ghostbusters", "Pokémon Centre", "Poké Mart"),
     "Government e-service portal": only("ATLA Four Nations", "AOT Garrison", "AOT Military Police", "Hero Association", "Men in Black", "Pokémon Centre"),
@@ -6404,6 +6402,20 @@ function load() {
     });
   }
   d.brandsPokemon = true;
+  // Once: "Responsive mobile web" is gone from its outputs.
+  if (!d.noMobileWeb) {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), v = "Responsive mobile web";
+    const c = l.cats && l.cats.find((x) => x.name === "Output"), i = c ? c.items.indexOf(v) : -1;
+    if (i >= 0 && c.items.length > 1) {
+      c.items.splice(i, 1);
+      setOffItem(c, v, false);
+      setBadges(c, v, []);
+      if (c.notes) delete c.notes[v];
+      if (c.weights) delete c.weights[v];
+      l.cats.forEach((b) => { if (b.fit && b.fit.Output) delete b.fit.Output[v]; });
+    }
+  }
+  d.noMobileWeb = true;
   // What to Watch, after Order mamak. It comes back if deleted.
   if (!d.lists.some((l) => l.name === WATCH.name)) {
     const at = d.lists.findIndex((l) => l.name === MAMAK.name);
