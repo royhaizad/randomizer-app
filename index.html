@@ -257,6 +257,14 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     transition: transform 0.08s ease;
   }
   .fab:active { transform: scale(0.94); }
+  /* Two side by side (Settings: Discard and Done). */
+  .fabs {
+    position: fixed; z-index: 5; display: flex; gap: 12px;
+    right: max(16px, calc((100vw - 560px) / 2 + 16px));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .fabs .fab { position: static; }
+  .fabs .btn { flex: none; height: 60px; padding: 0 20px 0 16px; border-radius: 20px; white-space: nowrap; }
   .view:has(> .fab) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } /* last row can scroll clear of it */
   /* While a list is lifted, it becomes a trash can: drop the list on it to delete. */
   .fab > span { display: flex; align-items: center; gap: 8px; }
@@ -360,9 +368,12 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
-  /* The note at the bottom of the screen, beside the floating Done. */
+  /* The note at the bottom of the screen: above the floating buttons, or beside them where there's room. */
   .settings.view { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-  .settings .foot { display: flex; align-items: center; min-height: 60px; margin-top: auto; padding: 0 128px 0 4px; text-align: left; }
+  .settings .foot { margin: auto 0 76px; }
+  @media (min-width: 560px) {
+    .settings .foot { display: flex; align-items: center; min-height: 60px; margin-bottom: 0; padding: 0 264px 0 4px; text-align: left; }
+  }
   .settings .row-name { white-space: normal; } /* a long name wraps on the smallest phones */
   /* Rows only as tall as what's in them, with smaller icons (Pixel Art's can't shrink and stay sharp). */
   .settings .row { min-height: 0; padding-block: 10px; }
@@ -850,6 +861,7 @@ html[data-style="neu"][data-style] {
   .iconbtn:active { background: none; box-shadow: var(--in); }
   .fab { background: var(--hot); border-radius: 30px; box-shadow: 0 0 0 7px var(--bg), 10px 10px 20px 3px var(--lo), -8px -8px 18px 5px var(--hi), inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -3px 5px rgba(110, 15, 0, 0.35); }
   .btn { background: var(--bg); border-color: transparent; box-shadow: var(--up); }
+  .fabs .btn { border-radius: 30px; }
   .btn:active { transform: none; box-shadow: var(--in); }
   .btn.primary { background: var(--hot); box-shadow: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi), inset 2px 2px 3px rgba(255, 255, 255, 0.35), inset -2px -3px 5px rgba(110, 15, 0, 0.3); }
   .btn.primary:active { box-shadow: inset 4px 4px 9px rgba(110, 15, 0, 0.5); }
@@ -6526,6 +6538,7 @@ function render() {
   } else if (r.view === "settings") {
     renderSettings();
   } else {
+    settingsStart = null;
     renderHome();
   }
   renderSheet();
@@ -7039,6 +7052,7 @@ deviceDark.addEventListener("change", () => route().view === "settings" && rende
 // The app-wide settings, the ones you'd change most often first. Sorting and filtering are on Home;
 // a list's own settings are in Edit lists.
 function renderSettings() {
+  settingsStart = settingsStart || settingsNow();
   const hidden = db.lists.filter((l) => l.off).length;
   const row = (act, ico, name, sub, value) => `
         <button class="row" data-act="${act}">
@@ -7073,8 +7087,24 @@ function renderSettings() {
         ${row("import", I.upload, "Restore from backup", "Replace lists with a backup file")}
       </div>
       <p class="foot"><span>Your lists are saved on this phone only.<br>Back up now and then.</span></p>
-      <button class="fab" data-act="done"><span>${I.check} Done</span></button>
+      <div class="fabs">
+        <button class="btn danger-text" data-act="discardSettings" aria-disabled="${!settingsChanges().length}">${I.undo} Discard</button>
+        <button class="fab" data-act="done"><span>${I.check} Done</span></button>
+      </div>
     </main>`;
+}
+
+// What Discard puts back: the settings as they were when you came from Home.
+let settingsStart = null;
+const settingsNow = () => ({ wheel: !!db.wheel, theme, style, saved: [THEME_KEY, STYLE_KEY].map((k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }) });
+function settingsChanges() {
+  const a = settingsStart, b = settingsNow(), onOff = (v) => (v ? "On" : "Off");
+  if (!a) return [];
+  return [
+    a.wheel !== b.wheel && `Animation when rolling: ${onOff(a.wheel)} → ${onOff(b.wheel)}`,
+    a.theme !== b.theme && `Theme: ${THEMES[a.theme]} → ${THEMES[b.theme]}`,
+    a.style !== b.style && `Style: ${STYLES[a.style][0]} → ${STYLES[b.style][0]}`,
+  ].filter(Boolean);
 }
 
 // Our own "Are you sure?" sheet. The browser's confirm() box doesn't show
@@ -7473,6 +7503,19 @@ const actions = {
     db.wheel = !db.wheel;
     save();
     el.setAttribute("aria-checked", db.wheel);
+    $("[data-act=discardSettings]").setAttribute("aria-disabled", !settingsChanges().length);
+  },
+  discardSettings: async () => {
+    if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep" }))) return;
+    const was = settingsStart;
+    db.wheel = was.wheel;
+    save();
+    ({ theme, style } = was);
+    [THEME_KEY, STYLE_KEY].forEach((k, i) => { try { was.saved[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, was.saved[i]); } catch (e) {} });
+    applyLook();
+    dressIcons();
+    toast("Changes discarded");
+    back("/");
   },
   pick: () => openSheet("pick"),
   choose: (el) => {
@@ -7698,7 +7741,7 @@ async function removeList(list) {
 
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-act]");
-  if (el && !el.disabled && actions[el.dataset.act]) actions[el.dataset.act](el, e);
+  if (el && !el.disabled && el.getAttribute("aria-disabled") !== "true" && actions[el.dataset.act]) actions[el.dataset.act](el, e);
 });
 
 // While the wheel spins, a tap anywhere outside it skips straight to the answer.
