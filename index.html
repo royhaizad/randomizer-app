@@ -6554,15 +6554,9 @@ function fillHomeList() {
     : `<div class="no-match"><p class="hint">No lists match${homeQuery.trim() ? ` “${esc(homeQuery.trim())}”` : ""}.</p><button class="pill" data-act="clearFilters">Clear search and filter</button></div>`;
 }
 
-// The labels Home can be filtered by.
-function homeLabels() {
+function renderHome() {
   const labels = allLabels(db.lists.filter((l) => !l.off));
   if (db.view.label && !labels.includes(db.view.label)) db.view.label = null; // that label is gone
-  return labels;
-}
-
-function renderHome() {
-  const labels = homeLabels();
   const chips = labels.length ? `
     <div class="chips-row" role="toolbar" aria-label="Filter by label">
       <button class="chip${db.view.label ? "" : " on"}" data-act="filterLabel" data-v="">All</button>
@@ -7010,8 +7004,8 @@ const dressIcons = () => Object.assign(I, LINE_ICONS, PIXEL.isOn() && PIXEL.icon
 dressIcons();
 deviceDark.addEventListener("change", () => route().view === "settings" && render()); // "Auto (Dark)"
 
-// Every app-wide setting in one place, the ones you'd change most often first. All but the look can
-// also be changed where they're used (Home). A list's own are in Edit lists.
+// The app-wide settings, the ones you'd change most often first. Sorting and filtering are on Home;
+// a list's own settings are in Edit lists.
 function renderSettings() {
   const hidden = db.lists.filter((l) => l.off).length;
   const row = (act, ico, name, sub, value) => `
@@ -7036,11 +7030,6 @@ function renderSettings() {
         </button>
         ${row("themeSheet", I.moon, "Theme", "Light or dark", theme === "auto" ? `Auto (${THEMES[document.documentElement.dataset.theme]})` : THEMES[theme])}
         ${row("styleSheet", I.brush, "Style", "How the app looks", STYLES[style][0])}
-      </div>
-      <div class="label">Home screen</div>
-      <div class="group">
-        ${row("sortSheet", I.sort, "Sort lists", "The order lists show in", SORTS[db.view.sort || "custom"])}
-        ${homeLabels().length ? row("filterSheet", I.tag, "Filter by label", "Which lists show", db.view.label || "All") : ""}
       </div>
       <div class="label">Lists</div>
       <div class="group">
@@ -7218,13 +7207,6 @@ function renderSheet(again) {
           ${style === v ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     body = `<h2 class="sheet-title">Style</h2><div class="group">${rows}</div>`;
-  } else if (kind === "filter") {
-    const rows = ["", ...homeLabels()].map((s) => `
-        <button class="row compact" data-act="setFilter" data-v="${esc(s)}">
-          <span class="row-text">${s ? labelPill(s) : `<div class="row-name">All</div>`}</span>
-          ${(db.view.label || "") === s ? `<span class="check">${I.check}</span>` : ""}
-        </button>`).join("");
-    body = `<h2 class="sheet-title">Filter by label</h2><div class="group">${rows}</div>`;
   } else if (kind === "icon") {
     const list = currentList();
     if (!list) return noSheet();
@@ -7509,13 +7491,13 @@ const actions = {
     renderSheet(true);
   },
   sortSheet: () => {
-    // On Home, a new order shows from the top, so the browser mustn't put the old scroll position back.
+    // A new order shows from the top, so the browser mustn't put the old scroll position back.
     const was = db.view.sort;
     history.scrollRestoration = "manual";
     openSheet("sort");
     addEventListener("popstate", () => {
       history.scrollRestoration = "auto";
-      if (route().view === "home" && db.view.sort !== was) scrollTo(0, 0);
+      if (db.view.sort !== was) scrollTo(0, 0);
     }, { once: true });
   },
   setSort: (el) => {
@@ -7536,12 +7518,6 @@ const actions = {
     try { localStorage.setItem(STYLE_KEY, style); } catch (e) {}
     applyLook();
     dressIcons();
-    closeSheet();
-  },
-  filterSheet: () => openSheet("filter"),
-  setFilter: (el) => {
-    db.view.label = el.dataset.v || null;
-    save();
     closeSheet();
   },
   filterLabel: (el) => {
