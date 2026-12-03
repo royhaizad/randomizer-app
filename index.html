@@ -393,7 +393,6 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     transition: opacity 0.12s ease;
   }
   .answer:active { opacity: 0.6; }
-  .copy-hint { margin: -12px 0 0; font-size: 13px; color: var(--muted); }
   .answer.s { font-size: clamp(42px, 13vw, 68px); }
   .answer.m { font-size: clamp(32px, 10vw, 50px); }
   .answer.l { font-size: clamp(26px, 7.5vw, 38px); }
@@ -477,7 +476,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     color: var(--muted); font-size: 14px; font-weight: 500;
   }
   .linkbtn:active { background: var(--surface-2); }
-  .combo-share { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -20px; } /* right under the results */
+  .share-row { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -20px; } /* right under the results */
   .shot-box { display: grid; place-items: center; height: min(56dvh, 520px); margin-bottom: 16px; }
   .shot-box img { max-width: 100%; max-height: min(56dvh, 520px); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.25); }
   .shot-box .hint { margin: 0; }
@@ -971,7 +970,7 @@ html[data-style="pixel"][data-style] {
   --t1: calc(18.667 * var(--p1)); --t2: calc(18.667 * var(--p2)); --t3: calc(18.667 * var(--p3));
   body { font-synthesis: none; -webkit-font-smoothing: none; }
   body, body *:not(svg, svg *) { font-size: var(--t1); letter-spacing: 0; }
-  .tagline, .list-total, .row-sub, .count, .label, .combo-count, .copy-hint, .foot, .hint, .note-in { line-height: 17px; }
+  .tagline, .list-total, .row-sub, .count, .label, .combo-count, .foot, .hint, .note-in { line-height: 17px; }
   .pill-label, .combo-cat { line-height: 16px; }
   .combo-val { line-height: 23px; }
   .px-e { width: calc(16 * var(--p1)); height: calc(16 * var(--p1)); image-rendering: pixelated; vertical-align: -2px; }
@@ -1018,7 +1017,7 @@ html[data-style="pixel"][data-style] {
   .view { overflow-x: clip; } /* the drawings are an even number of pixels wide, so 1 more than some screens */
   .px-art { position: absolute; image-rendering: pixelated; pointer-events: none; }
   .stage { position: relative; isolation: isolate; }
-  .answer-px { z-index: -1; } .copy-hint, .answer-note { color: var(--on-page); }
+  .answer-px { z-index: -1; } .answer-note { color: var(--on-page); }
   /* The answer, like the title of a game: three hard bands of gold, a full outline and a solid shadow, all in the letters' own squares. */
   .answer, .answer.s { --a: var(--p3); } .answer.m, .answer.l { --a: var(--p2); }
   .answer, .answer.s, .answer.m, .answer.l {
@@ -1210,7 +1209,8 @@ html[data-style="synth"][data-style] {
   &[data-theme="dark"] .head h1 { color: #FFD9EC; text-shadow: 0 0 5px #FF2E97, 0 0 14px #FF2E97, 0 0 32px #FF2E97; }
   .sheet-title { font-size: 26px; font-weight: 400; letter-spacing: 0; color: var(--neon); }
   .label, .combo-cat, .list-total { color: var(--neon-2); }
-  .linkbtn, .hint, .foot, .copy-hint, .label, .list-total { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg); } /* keeps text clear of the grid lines */
+  .linkbtn, .hint, .foot, .label, .list-total { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg); } /* keeps text clear of the grid lines */
+  .stage .linkbtn { border: 5px solid transparent; background: color-mix(in srgb, var(--bg) 75%, transparent) padding-box; } /* …and the sun */
   .logo { border-radius: 8px; background: var(--surface); color: var(--neon-2); box-shadow: var(--tube); }
   .search, .input, .filter-btn { border-color: transparent; border-radius: 6px; box-shadow: 0 0 0 1.5px var(--line); } .search:focus-within, .input:focus { border-color: transparent; box-shadow: var(--tube); }
   .pill { border-radius: 6px; background: var(--surface); color: var(--neon); box-shadow: var(--tube-p); }
@@ -6626,7 +6626,10 @@ function renderResult(list) {
     stage = `<button class="answer ${size(cur.item)}${cur.reveal ? " reveal" : ""}" data-act="copyResult">${esc(cur.item)}</button>` +
       badgePills(badgesOf(list, cur.item), `answer-badges${cur.reveal ? " reveal" : ""}`) +
       (list.notes && list.notes[cur.item] ? `<p class="answer-note">${esc(list.notes[cur.item])}</p>` : "") +
-      `<p class="copy-hint">Tap to copy</p>`;
+      `<div class="share-row">
+        <button class="linkbtn" data-act="copyResult">${I.copy} Tap to copy</button>
+        <button class="linkbtn" data-act="shotResult">${I.image} Save as image</button>
+      </div>`;
     cur.reveal = false;
   }
 
@@ -6783,9 +6786,9 @@ function renderCombo(list) {
       <section class="stage combo-stage${spinning ? " spin" : ""}" aria-live="polite">${stage}</section>
       ${live.length ? `
       <div class="actions">
-        ${shown.length ? `<div class="combo-share">
+        ${shown.length ? `<div class="share-row">
           <button class="linkbtn" data-act="copyCombo" ${off}>${I.copy} Tap to copy results</button>
-          <button class="linkbtn" data-act="shotCombo" ${off}>${I.image} Save as image</button>
+          <button class="linkbtn" data-act="shotResult" ${off}>${I.image} Save as image</button>
         </div>` : ""}
         <button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>
       </div>
@@ -7366,13 +7369,13 @@ const actions = {
 
   copyResult: () => copyText(cur.item),
   copyCombo: () => copyText(cur.copy),
-  shotCombo: async () => {
+  shotResult: async () => {
     const list = currentList();
     if (shot) URL.revokeObjectURL(shot.url);
     const mine = (shot = { url: "", file: null });
     openSheet("shot");
     try {
-      mine.file = new File([await comboImage(list)], `${list.name.replace(/[\\/:*?"<>|]+/g, "-")}.png`, { type: "image/png" });
+      mine.file = new File([await resultImage(list)], `${list.name.replace(/[\\/:*?"<>|]+/g, "-")}.png`, { type: "image/png" });
     } catch (e) {
       if (shot === mine && shownSheet === "shot") { closeSheet(); toast("Couldn't make the image"); }
       return;
@@ -8212,16 +8215,18 @@ const asDataUrl = async (url) => {
   const blob = await (await fetch(url)).blob();
   return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
 };
-async function comboImage(list) {
+async function resultImage(list) {
   const W = 420, root = document.documentElement;
-  const rows = $(".combo").cloneNode(true);
-  rows.classList.remove("reveal");
-  rows.querySelectorAll(".combo-count, .lockbtn, .grip, .combo-add, .sub-lock").forEach((el) => el.remove());
-  rows.querySelectorAll(".locked").forEach((el) => el.classList.remove("locked"));
+  const result = $(isMulti(list) ? ".combo" : ".stage").cloneNode(true);
+  result.querySelectorAll(".share-row, .combo-count, .lockbtn, .grip, .combo-add, .sub-lock").forEach((el) => el.remove());
+  result.querySelectorAll(".locked").forEach((el) => el.classList.remove("locked"));
+  // Pixel Art's rays are a canvas, and a copied canvas is blank.
+  const rays = result.querySelector("canvas");
+  if (rays) rays.replaceWith(Object.assign(new Image(), { src: $(".stage canvas").toDataURL(), className: "shot-rays" }));
 
   // An image can't load files, so the fonts this style uses go inside it.
   const fonts = getComputedStyle(document.body).fontFamily + getComputedStyle(root).getPropertyValue("--f-display");
-  let css = [...document.querySelectorAll("head style")].map((s) => s.textContent).join(" ").replace(/:root/g, "html");
+  let css = [...document.querySelectorAll("head style")].map((s) => s.textContent).join(" ").replace(/:root/g, "html").replace(/([d.]+)vw/g, (_, n) => (n * W) / 100 + "px");
   for (const face of css.match(/@font-face\s*{[^}]*}/g)) {
     const url = face.match(/url\("([^"]+)"\)/)[1], used = fonts.includes(face.match(/font-family:\s*"([^"]+)"/)[1]);
     css = css.replace(face, used ? face.replace(url, await asDataUrl(url)) : "");
@@ -8234,14 +8239,19 @@ async function comboImage(list) {
     .view { min-height: 0; padding: 6px 20px 28px; }
     .head { justify-content: flex-start; gap: 12px; }
     .shot-icon { flex: none; font-size: 30px; line-height: 1; } .shot-icon .icon-img { width: 36px; height: 36px; }
-    .combo-main { padding-right: 18px; }`;
+    .combo-main { padding-right: 18px; }
+    .view:has(.stage) { height: auto; min-height: ${W}px; }
+    .stage { position: relative; padding: 24px 8px 48px; }
+    html[data-style="synth"] body:has(.stage) { background-position: 50% calc(100% + 110px), 0 0, 0 0 !important; } /* the sun sets below the answer */
+    html[data-style="synth"] .stage { padding-bottom: 290px; }
+    .shot-rays { position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -50%; image-rendering: pixelated; }`;
 
   const doc = document.implementation.createHTMLDocument("");
   for (const a of root.attributes) doc.documentElement.setAttribute(a.name, a.value);
   [1, 2, 3].forEach((n) => doc.documentElement.style.setProperty("--p" + n, n + "px")); // Pixel Art: sharp in the image, whatever this screen is
   doc.head.append(Object.assign(doc.createElement("style"), { textContent: css }));
   doc.body.innerHTML = `<main class="view"><div class="head"><span class="shot-icon">${icon(list)}</span><h1>${esc(list.name)}</h1></div></main>`;
-  doc.body.firstChild.append(rows);
+  doc.body.firstChild.append(result);
 
   // Laid out once off screen to learn its height.
   const frame = Object.assign(document.createElement("iframe"), { srcdoc: "<!doctype html>" + doc.documentElement.outerHTML });
