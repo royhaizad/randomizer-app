@@ -238,26 +238,27 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .sheet-label { margin-top: 18px; }
   .still { animation: none !important; }
 
-  /* Floating "+" on Home: bottom right, inside the app's column on wide screens. */
+  /* Floating "+ Add a List" on Home: bottom right, inside the app's column on wide screens. */
   .fab {
     position: fixed; z-index: 5;
     right: max(16px, calc((100vw - 560px) / 2 + 16px));
     bottom: calc(20px + env(safe-area-inset-bottom));
-    width: 60px; height: 60px;
+    min-width: 60px; height: 60px; padding: 0 22px 0 18px;
     display: grid; place-items: center;
     border: 0; border-radius: 20px;
     background: var(--accent); color: var(--accent-ink);
+    font-size: 16px; font-weight: 600; white-space: nowrap;
     box-shadow: var(--glow), var(--lift);
     transition: transform 0.08s ease;
   }
   .fab:active { transform: scale(0.94); }
   .view:has(> .fab) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } /* last row can scroll clear of it */
-  /* While a list is lifted, + becomes a trash can: drop the list on it to delete. */
-  .fab > span { display: grid; }
+  /* While a list is lifted, it becomes a trash can: drop the list on it to delete. */
+  .fab > span { display: flex; align-items: center; gap: 8px; }
   .fab-trash { display: none !important; }
-  body.is-dragging .fab { background: var(--danger); color: #FFFFFF; box-shadow: var(--lift); transition: transform 0.15s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  body.is-dragging .fab { padding: 0; background: var(--danger); color: #FFFFFF; box-shadow: var(--lift); transition: transform 0.15s cubic-bezier(0.3, 1.5, 0.5, 1); }
   body.is-dragging .fab-plus { display: none; }
-  body.is-dragging .fab-trash { display: grid !important; }
+  body.is-dragging .fab-trash { display: flex !important; }
   body.is-dragging .fab.armed { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.25), var(--lift); }
   [data-sort] > .dragging.to-trash { opacity: 0.6; }
 
@@ -832,7 +833,7 @@ html[data-style="neu"][data-style] {
   .menu-icon { background: var(--bg); box-shadow: var(--up-s); color: var(--muted); border-radius: 14px; }
   .pill-label { background: transparent; box-shadow: var(--in-s); }
   .iconbtn:active { background: none; box-shadow: var(--in); }
-  .fab { background: var(--hot); border-radius: 50%; box-shadow: 0 0 0 7px var(--bg), 10px 10px 20px 3px var(--lo), -8px -8px 18px 5px var(--hi), inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -3px 5px rgba(110, 15, 0, 0.35); }
+  .fab { background: var(--hot); border-radius: 30px; box-shadow: 0 0 0 7px var(--bg), 10px 10px 20px 3px var(--lo), -8px -8px 18px 5px var(--hi), inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -3px 5px rgba(110, 15, 0, 0.35); }
   .btn { background: var(--bg); border-color: transparent; box-shadow: var(--up); }
   .btn:active { transform: none; box-shadow: var(--in); }
   .btn.primary { background: var(--hot); box-shadow: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi), inset 2px 2px 3px rgba(255, 255, 255, 0.35), inset -2px -3px 5px rgba(110, 15, 0, 0.3); }
@@ -916,7 +917,7 @@ html[data-style="neo"][data-style] {
   .row:nth-child(5n+2) { --t: #FF90E8; } .row:nth-child(5n+3) { --t: #90A8ED; } .row:nth-child(5n+4) { --t: #23C5A5; } .row:nth-child(5n) { --t: #FF7A52; }
   .badge { border-radius: 0; background: #111111; color: #FFFFFF; border-color: #111111; }
   .pill-label { border-radius: 0; background: hsl(var(--h) 90% 76%); color: #111111; font-weight: 800; box-shadow: inset 0 0 0 1.5px #111111; }
-  .fab { border-radius: 0; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--sh); svg { stroke-width: 3.4; } }
+  .fab { border-radius: 0; border: 3px solid var(--ink); font-weight: 900; box-shadow: 6px 6px 0 var(--sh); svg { stroke-width: 3.4; } }
   .fab:active { transform: translate(6px, 6px); box-shadow: none; }
   .btn, .btn.primary { border: 3px solid var(--ink); border-radius: 0; font-weight: 900; box-shadow: 5px 5px 0 var(--sh); }
   .btn:active, .btn.primary:active { transform: translate(5px, 5px); box-shadow: none; }
@@ -1106,7 +1107,7 @@ html[data-style="glass"][data-style] {
   .pill-label { background: hsl(var(--h) 85% 60% / 0.24); color: color-mix(in srgb, hsl(var(--h) 80% 26%) 80%, var(--text)); box-shadow: inset 0 0 0 1px hsl(var(--h) 80% 70% / 0.35); font-weight: 500; }
   &[data-theme="dark"] .pill-label { color: hsl(var(--h) 100% 88%); }
   .fab, .btn.primary { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 78%, #FFFFFF), color-mix(in srgb, var(--accent) 90%, transparent)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -8px 16px rgba(255, 255, 255, 0.14), 0 14px 30px color-mix(in srgb, var(--accent) 34%, transparent); }
-  .fab { border-radius: 50%; } .btn { border-radius: 28px; }
+  .fab { border-radius: 30px; } .btn { border-radius: 28px; }
   .btn.ghost { background: none; box-shadow: none; border-color: var(--muted); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .switch { background: var(--surface-2); border-color: transparent; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25); } .switch::after { background: #FFFFFF; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25); }
   .toggle[aria-checked="true"] .switch { background: #1FA565; } .toggle[aria-checked="true"] .switch::after { background: #FFFFFF; }
@@ -1168,7 +1169,7 @@ html[data-style="clay"][data-style] {
   .row:nth-child(6n+2) { --t: #FFC2D6; } .row:nth-child(6n+3) { --t: #BFE3FF; } .row:nth-child(6n+4) { --t: #D6C8FF; } .row:nth-child(6n+5) { --t: #B9EBCF; } .row:nth-child(6n) { --t: #FFCDB8; }
   .badge { border-color: var(--surface); }
   .pill-label { background: hsl(var(--h) 85% 84%); color: hsl(var(--h) 55% 26%); font-weight: 500; box-shadow: inset -1px -2px 3px hsl(var(--h) 60% 45% / 0.25), inset 1px 1px 2px rgba(255, 255, 255, 0.8); }
-  .fab { border-radius: 50%; box-shadow: 10px 14px 24px var(--cast), inset -6px -8px 12px rgba(160, 30, 10, 0.35), inset 6px 6px 10px rgba(255, 255, 255, 0.5); svg { stroke-width: 3.4; } }
+  .fab { border-radius: 30px; font-weight: 500; box-shadow: 10px 14px 24px var(--cast), inset -6px -8px 12px rgba(160, 30, 10, 0.35), inset 6px 6px 10px rgba(255, 255, 255, 0.5); svg { stroke-width: 3.4; } }
   .btn { border-color: transparent; border-radius: 28px; font-weight: 500; box-shadow: var(--puff); }
   .btn.primary { box-shadow: 10px 14px 24px var(--cast), inset -5px -7px 12px rgba(160, 30, 10, 0.32), inset 5px 6px 10px rgba(255, 255, 255, 0.48); }
   .btn.ghost { border-color: currentColor; box-shadow: none; color: var(--on-page); }
@@ -1227,7 +1228,7 @@ html[data-style="synth"][data-style] {
   .emoji, .menu-icon { border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .menu-icon { color: var(--neon-2); }
   .badge { border-radius: 4px; }
   .pill-label { border-radius: 3px; background: hsl(var(--h) 100% 55% / 0.1); box-shadow: inset 0 0 0 1px hsl(var(--h) 90% 55% / 0.6); }
-  .fab { border-radius: 12px; background: linear-gradient(160deg, #FFD319, #FF901F 38%, #FF2E88 75%); color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 26px var(--halo); }
+  .fab { border-radius: 12px; background: linear-gradient(90deg, #F0197D, #F0701F); color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 26px var(--halo); }
   .btn { border-color: transparent; border-radius: 8px; box-shadow: var(--tube); } .btn.primary { background: linear-gradient(90deg, #F0197D, #F0701F); box-shadow: 0 0 22px var(--halo), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
   .btn[aria-disabled="true"] { opacity: 1; background: var(--surface-2); color: var(--muted); box-shadow: 0 0 0 1.5px var(--line); }
   .btn.ghost { box-shadow: none; border-color: var(--neon); color: var(--neon); }
@@ -1285,7 +1286,7 @@ html[data-style="paper"][data-style] {
   .row:active { background: var(--surface-2); }
   .emoji, .menu-icon { background: none; border-radius: var(--wob); box-shadow: inset 0 0 0 1.5px var(--ink); transform: rotate(-2deg); } .row:nth-child(even) :is(.emoji, .menu-icon) { border-radius: var(--wob-2); transform: rotate(2deg); } .menu-icon { color: var(--accent); }
   .pill-label { border-radius: 3px 9px 4px 8px; background: linear-gradient(178deg, transparent 8%, hsl(var(--h) 95% 62% / 0.38) 10% 88%, transparent 92%); color: var(--text); font-weight: 400; }
-  .fab { border-radius: 48% 52% 55% 45% / 52% 47% 53% 48%; border: 2.5px solid #2B2F3E; background: #FFDD57; color: #2B2F3E; box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.18); }
+  .fab { border-radius: 28px 34px 26px 32px / 32px 27px 33px 28px; font-weight: 400; border: 2.5px solid #2B2F3E; background: #FFDD57; color: #2B2F3E; box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.18); }
   .btn { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--wob); } .btn.primary { border-color: #2B2F3E; border-radius: var(--wob-2); background: #FFDD57; color: #2B2F3E; } .btn:active, .fab:active { transform: rotate(-1.5deg) scale(0.97); }
   .btn.ghost { border: 2px dashed var(--accent); background: none; }
   .switch { --pen: #2E9E4F; background: none; border: 2px solid var(--ink); border-radius: 14px 11px 15px 10px; } .switch::after, .toggle[aria-checked="true"] .switch::after { top: 1px; left: 1px; background: var(--surface); border-radius: 55% 45% 50% 50%; box-shadow: inset 0 0 0 2px var(--ink); }
@@ -6588,7 +6589,7 @@ function renderHome() {
       </div>
       <div id="homeList"></div>`
         : `</div><p class="hint">No lists yet.</p><button class="btn ghost" data-act="newPick">+ New list</button>`}
-      <button class="fab" data-act="newPick" aria-label="New randomizer"><span class="fab-plus">${I.plus}</span><span class="fab-trash">${I.trash}</span></button>
+      <button class="fab" data-act="newPick"><span class="fab-plus">${I.plus}Add a List</span><span class="fab-trash">${I.trash}</span></button>
     </main>`;
   fillHomeList();
 }
@@ -7860,7 +7861,7 @@ function startDrag(row, pointerId, x, y) {
   requestAnimationFrame(autoScroll);
 }
 
-// On Home the "+" button turns into a trash can while a list is lifted:
+// On Home the "Add a List" button turns into a trash can while a list is lifted:
 // is the finger over it (with a little extra room around it)?
 function overTrash() {
   const f = drag.group.dataset.sort === "lists" && $(".fab");
