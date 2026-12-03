@@ -315,10 +315,12 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .row-name, .row-sub, .ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row-name { font-size: 16px; font-weight: 600; }
   .row-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  /* Home: labels, then the item count, which moves to a second line when it doesn't fit. */
+  .home-sub { display: flex; flex-wrap: wrap; align-items: center; row-gap: 3px; }
+  .home-sub .pill-label { overflow: hidden; text-overflow: ellipsis; }
   /* Long description is cut with … but the item count after it stays visible. */
   .sub-split { display: flex; }
   .sub-split > span:last-child { flex: none; }
-  .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .chev { color: var(--muted); opacity: 0.6; display: grid; }
   .check { color: var(--accent); display: grid; flex: none; }
 
@@ -970,7 +972,7 @@ html[data-style="pixel"][data-style] {
   --t1: calc(18.667 * var(--p1)); --t2: calc(18.667 * var(--p2)); --t3: calc(18.667 * var(--p3));
   body { font-synthesis: none; -webkit-font-smoothing: none; }
   body, body *:not(svg, svg *) { font-size: var(--t1); letter-spacing: 0; }
-  .tagline, .list-total, .row-sub, .count, .label, .combo-count, .foot, .hint, .note-in { line-height: 17px; }
+  .tagline, .list-total, .row-sub, .label, .combo-count, .foot, .hint, .note-in { line-height: 17px; }
   .pill-label, .combo-cat { line-height: 16px; }
   .combo-val { line-height: 23px; }
   .px-e { width: calc(16 * var(--p1)); height: calc(16 * var(--p1)); image-rendering: pixelated; vertical-align: -2px; }
@@ -6523,9 +6525,8 @@ function fillHomeList() {
         ${emojiBox(l)}
         <span class="row-text">
           <div class="row-name">${esc(l.name)}</div>
-          ${pills || l.description ? `<div class="row-sub">${pills}${esc(l.description || "")}</div>` : ""}
+          <div class="row-sub home-sub">${pills}<span>${plural(isMulti(l) ? l.cats.length : l.items.length, "item")}</span></div>
         </span>
-        <span class="count">${isMulti(l) ? l.cats.length : l.items.length}</span>
         ${sortable ? grip() : ""}
       </button>`;
   }).join("");
