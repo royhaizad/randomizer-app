@@ -257,6 +257,14 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     transition: transform 0.08s ease;
   }
   .fab:active { transform: scale(0.94); }
+  /* Two side by side (Settings: Discard and Done). */
+  .fabs {
+    position: fixed; z-index: 5; display: flex; gap: 12px;
+    right: max(16px, calc((100vw - 560px) / 2 + 16px));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .fabs .fab { position: static; }
+  .fabs .btn { flex: none; height: 60px; padding: 0 20px 0 16px; border-radius: 20px; white-space: nowrap; }
   .view:has(> .fab) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } /* last row can scroll clear of it */
   /* While a list is lifted, it becomes a trash can: drop the list on it to delete. */
   .fab > span { display: flex; align-items: center; gap: 8px; }
@@ -360,9 +368,12 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
-  /* The note at the bottom of the screen, beside the floating Done. */
+  /* The note at the bottom of the screen: above the floating buttons, or beside them where there's room. */
   .settings.view { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-  .settings .foot { display: flex; align-items: center; min-height: 60px; margin-top: auto; padding: 0 128px 0 4px; text-align: left; }
+  .settings .foot { margin: auto 0 76px; }
+  @media (min-width: 560px) {
+    .settings .foot { display: flex; align-items: center; min-height: 60px; margin-bottom: 0; padding: 0 264px 0 4px; text-align: left; }
+  }
   .settings .row-name { white-space: normal; } /* a long name wraps on the smallest phones */
   /* Rows only as tall as what's in them, with smaller icons (Pixel Art's can't shrink and stay sharp). */
   .settings .row { min-height: 0; padding-block: 10px; }
@@ -725,6 +736,17 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
     animation: up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  /* Picking an option: the title and filter stay put, only the options (.sheet-list) scroll
+     (not on very short screens, where that would leave them no room). */
+  @media (min-height: 480px) {
+    .panel:has(> .sheet-list) { display: flex; flex-direction: column; padding-bottom: 0; }
+    .panel:has(> .sheet-list) > * { flex: none; }
+    .panel > .sheet-list {
+      flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      margin: -8px -16px 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+      -webkit-mask: linear-gradient(transparent, #000 5px); mask: linear-gradient(transparent, #000 5px);
+    }
+  }
   .handle { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
   :where([data-theme="dark"]) .handle { background: rgba(255, 255, 255, 0.18); }
   .sheet-title { margin: 0 4px 14px; padding-right: 44px; font-size: 18px; font-weight: 700; }
@@ -850,6 +872,7 @@ html[data-style="neu"][data-style] {
   .iconbtn:active { background: none; box-shadow: var(--in); }
   .fab { background: var(--hot); border-radius: 30px; box-shadow: 0 0 0 7px var(--bg), 10px 10px 20px 3px var(--lo), -8px -8px 18px 5px var(--hi), inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -3px 5px rgba(110, 15, 0, 0.35); }
   .btn { background: var(--bg); border-color: transparent; box-shadow: var(--up); }
+  .fabs .btn { border-radius: 30px; }
   .btn:active { transform: none; box-shadow: var(--in); }
   .btn.primary { background: var(--hot); box-shadow: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi), inset 2px 2px 3px rgba(255, 255, 255, 0.35), inset -2px -3px 5px rgba(110, 15, 0, 0.3); }
   .btn.primary:active { box-shadow: inset 4px 4px 9px rgba(110, 15, 0, 0.5); }
@@ -1896,7 +1919,7 @@ const GAME_IDEA = {
     { name: "Camera angle", items: Object.keys(GI_LOOP_BY_CAM),
       notes: { "Top-down": "2D", "2D side-scrolling": "2D", "3D side-scrolling": "3D", "Third person": "3D", "UI only": "2D" } },
     // Each art style goes with its own game's camera angle (the style itself says 2D or 3D).
-    { name: "Art style", follow: "Camera angle", items: [...GI_ART], badges: Object.fromEntries(GI_ART.map((a) => [a, giArtAngles(a)])) },
+    { name: "Art style", follow: "Camera angle", hideBadges: true, items: [...GI_ART], badges: Object.fromEntries(GI_ART.map((a) => [a, giArtAngles(a)])) },
     // Each loop goes with the camera angles its own games use.
     { name: "Gameplay loop", items: Object.keys(GI_LOOPS), notes: { ...GI_LOOPS }, fit: { "Camera angle": GI_LOOP_BY_CAM } },
     // Up to 3 twists: Twist 2 and 3 are often "None" (about 60% of rolls get 1 twist, 30% get 2,
@@ -5758,6 +5781,8 @@ function load() {
     });
   }
   d.gameIdeaLogic1 = true;
+  // Art style's badges only repeat the camera angles it goes with, so results don't show them.
+  if (gameIdea && gameIdea.type === "multi") gameIdea.cats.filter((c) => c.name === "Art style").forEach((c) => (c.hideBadges = true));
   // Fictional Brand Generator, after Game Idea Generator. It comes back if deleted.
   if (!d.lists.some((l) => l.name === FICTIONAL_BRAND.name)) {
     const at = d.lists.findIndex((l) => l.name === GAME_IDEA.name);
@@ -6265,6 +6290,7 @@ const emptyOr = (c, v) => (isEmptyVal(c, v) ? "-" : v);
 const shownVal = (me, c, v) => emptyOr(c, c.levels && me.levels && me.levels[c.id] && me.picks[c.id] === v ? me.levels[c.id].text : v);
 // `shine`: options that light the row up, { gold: [...], silver: [...] } (IV 100% is gold).
 const shineOf = (c, v) => (c.shine && c.shine.gold && c.shine.gold.includes(v) ? "gold" : c.shine && c.shine.silver && c.shine.silver.includes(v) ? "silver" : "");
+// `hideBadges`: its options' badges still decide what it rolls with, but results don't show them.
 // `pills`: the pick as pills, one per part ("Fire · Flying"), colored by type where it is one.
 // Palworld and Pokémon types; a second value is a lower saturation (the grey-ish ones).
 const TYPE_HUES = {
@@ -6527,11 +6553,11 @@ const sfxStop = () => tone(320, 0, 0.09, "square", 0.07, 140); // reel "clunk"
 function placeBulbs(el) {
   const w = el.offsetWidth, h = el.offsetHeight, m = 7, gap = 22;
   const nx = Math.max(2, Math.round((w - 2 * m) / gap)), ny = Math.max(2, Math.round((h - 2 * m) / gap));
-  const pts = [];
-  for (let i = 0; i < nx; i++) pts.push([m + ((w - 2 * m) * i) / nx, m]);
-  for (let i = 0; i < ny; i++) pts.push([w - m, m + ((h - 2 * m) * i) / ny]);
-  for (let i = 0; i < nx; i++) pts.push([w - m - ((w - 2 * m) * i) / nx, h - m]);
-  for (let i = 0; i < ny; i++) pts.push([m, h - m - ((h - 2 * m) * i) / ny]);
+  const pts = []; // none in the four corners: they'd stick out of the rounded frame
+  for (let i = 1; i < nx; i++) pts.push([m + ((w - 2 * m) * i) / nx, m]);
+  for (let i = 1; i < ny; i++) pts.push([w - m, m + ((h - 2 * m) * i) / ny]);
+  for (let i = 1; i < nx; i++) pts.push([w - m - ((w - 2 * m) * i) / nx, h - m]);
+  for (let i = 1; i < ny; i++) pts.push([m, h - m - ((h - 2 * m) * i) / ny]);
   el.innerHTML = pts.map(([x, y]) => `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></i>`).join("");
 }
 
@@ -6776,6 +6802,7 @@ function render() {
   } else if (r.view === "settings") {
     renderSettings();
   } else {
+    settingsStart = null;
     renderHome();
   }
   renderSheet();
@@ -6986,7 +7013,7 @@ function renderCombo(list) {
       const lockMark = some && !allLocked && cur.locks.has(c.id) ? `<span class="sub-lock" aria-label="Locked">${I.lock}</span>` : "";
       const body = spinning && gReels.includes(c)
         ? reelOf(c)
-        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
+        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
       return `<button class="combo-sub" data-act="pickCat" data-cat="${c.id}" aria-label="${esc(c.name)}" ${off}>${body}</button>`;
     }).join("");
     const firstEmpty = g.members.find((c) => !fills(c));
@@ -7015,7 +7042,7 @@ function renderCombo(list) {
     const locked = cur.locks.has(c.id);
     const val = spinning && reels.includes(c)
       ? `<span class="combo-val reel" data-cat="${c.id}"><span class="strip"><span>${esc(shownVal(cur, c, cur.picks[c.id]))}</span></span></span>`
-      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${badgePills(optionBadges(list, c, cur.picks[c.id]))}${optionNote(c, cur.picks[c.id])}`;
+      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${optionNote(c, cur.picks[c.id])}`;
     const shine = spinning && reels.includes(c) ? "" : gold.includes(c) ? "gold" : shineOf(c, cur.picks[c.id]);
     return `
       <div class="combo-row${locked ? " locked" : ""}${shine ? ` ${shine}` : ""}" data-cat="${c.id}" style="--k:${k};--c:${WHEEL_COLORS[k % WHEEL_COLORS.length]}">
@@ -7292,6 +7319,7 @@ deviceDark.addEventListener("change", () => route().view === "settings" && rende
 // The app-wide settings, the ones you'd change most often first. Sorting and filtering are on Home;
 // a list's own settings are in Edit lists.
 function renderSettings() {
+  settingsStart = settingsStart || settingsNow();
   const hidden = db.lists.filter((l) => l.off).length;
   const row = (act, ico, name, sub, value) => `
         <button class="row" data-act="${act}">
@@ -7326,8 +7354,24 @@ function renderSettings() {
         ${row("import", I.upload, "Restore from backup", "Replace lists with a backup file")}
       </div>
       <p class="foot"><span>Your lists are saved on this phone only.<br>Back up now and then.</span></p>
-      <button class="fab" data-act="done"><span>${I.check} Done</span></button>
+      <div class="fabs">
+        <button class="btn danger-text" data-act="discardSettings" aria-disabled="${!settingsChanges().length}">${I.undo} Discard</button>
+        <button class="fab" data-act="done"><span>${I.check} Done</span></button>
+      </div>
     </main>`;
+}
+
+// What Discard puts back: the settings as they were when you came from Home.
+let settingsStart = null;
+const settingsNow = () => ({ wheel: !!db.wheel, theme, style, saved: [THEME_KEY, STYLE_KEY].map((k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }) });
+function settingsChanges() {
+  const a = settingsStart, b = settingsNow(), onOff = (v) => (v ? "On" : "Off");
+  if (!a) return [];
+  return [
+    a.wheel !== b.wheel && `Animation when rolling: ${onOff(a.wheel)} → ${onOff(b.wheel)}`,
+    a.theme !== b.theme && `Theme: ${THEMES[a.theme]} → ${THEMES[b.theme]}`,
+    a.style !== b.style && `Style: ${STYLES[a.style][0]} → ${STYLES[b.style][0]}`,
+  ].filter(Boolean);
 }
 
 // Our own "Are you sure?" sheet. The browser's confirm() box doesn't show
@@ -7335,7 +7379,7 @@ function renderSettings() {
 // Resolves true for the main button; false for Cancel, a backdrop tap or Back.
 let asking = null;
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
-// `more`: { lines: [...] shown as a list, alt: "a third choice" (resolves "alt"), primary: true }.
+// `more`: { lines: [...] shown as a list, alt: "a third choice" (resolves "alt"), primary: true, swap: true (main button on the left) }.
 function ask(title, text, ok, more = {}) {
   return new Promise((resolve) => {
     asking = { title, text, ok, resolve, ...more };
@@ -7350,6 +7394,7 @@ function answer(yes) {
 }
 
 let shownSheet = null;
+const sheetScrollers = () => [...document.querySelectorAll("#sheet .panel, #sheet .sheet-list")];
 // `again`: redraw the sheet that is already open (no slide-up, same scroll).
 function renderSheet(again) {
   const kind = history.state && history.state.sheet;
@@ -7358,7 +7403,7 @@ function renderSheet(again) {
   const noSheet = () => { el.hidden = true; el.innerHTML = ""; shownSheet = null; document.body.style.overflow = ""; };
   if (asking && kind !== "confirm" && shownSheet === "confirm") { asking.resolve(false); asking = null; }
   if (kind === shownSheet && !again) return;
-  const keepScroll = again && el.querySelector(".panel") ? el.querySelector(".panel").scrollTop : 0;
+  const keepScroll = again ? sheetScrollers().map((x) => x.scrollTop) : [];
   shownSheet = kind || null;
   document.body.style.overflow = kind ? "hidden" : "";
   if (!kind) { el.hidden = true; el.innerHTML = ""; return; }
@@ -7372,14 +7417,14 @@ function renderSheet(again) {
           <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(badgesOf(list, it))}${optionNote(list, it)}</span>
           ${it === cur.item ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
-    body = `<h2 class="sheet-title">${icon(list)} Pick by hand</h2><div class="group">${rows}</div>`;
+    body = `<h2 class="sheet-title">${icon(list)} Pick by hand</h2><div class="sheet-list"><div class="group">${rows}</div></div>`;
   } else if (kind === "result") {
     if (!cur) return noSheet();
     body = `
       <h2 class="sheet-title">Copy Result</h2>
-      <div class="group">
-        <button class="row" data-act="copySheet"><span class="menu-icon">${I.copy}</span><span class="row-text"><div class="row-name">Copy result as text</div></span></button>
-        <button class="row" data-act="shotResult"><span class="menu-icon">${I.image}</span><span class="row-text"><div class="row-name">Save as image</div></span></button>
+      <div class="btn-row">
+        <button class="btn" data-act="copySheet">${I.copy} Copy as text</button>
+        <button class="btn" data-act="shotResult">${I.image} Save as image</button>
       </div>`;
   } else if (kind === "shot") {
     if (!shot) return noSheet();
@@ -7398,9 +7443,11 @@ function renderSheet(again) {
       ${asking.text ? `<p class="hint ask-text">${esc(asking.text)}</p>` : ""}
       ${asking.lines ? `<ul class="change-list">${asking.lines.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join("")}${asking.lines.length > 8 ? `<li class="more">+${asking.lines.length - 8} more changes</li>` : ""}</ul>` : ""}
       <div class="btn-row">
-        <button class="btn" data-act="askNo">${esc(asking.no || "Cancel")}</button>
-        ${asking.alt ? `<button class="btn danger-text" data-act="askAlt">${esc(asking.alt)}</button>` : ""}
-        <button class="btn ${asking.primary ? "primary" : "danger"}" data-act="askYes">${esc(asking.ok)}</button>
+        ${((b) => (asking.swap ? b.reverse() : b).join(""))([
+          `<button class="btn" data-act="askNo">${esc(asking.no || "Cancel")}</button>`,
+          asking.alt ? `<button class="btn danger-text" data-act="askAlt">${esc(asking.alt)}</button>` : "",
+          `<button class="btn ${asking.primary ? "primary" : "danger"}" data-act="askYes">${esc(asking.ok)}</button>`,
+        ])}
       </div>`;
   } else if (kind === "labels") {
     const list = currentList();
@@ -7547,7 +7594,7 @@ function renderSheet(again) {
           ${it === cur.picks[c.id] ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     const note = shown.length < o.length ? " Only options that go with your locked results are shown." : "";
-    body = `<h2 class="sheet-title">${esc(c.name)}</h2><p class="hint">Your choice stays locked when you reroll.${note}</p>${chips}${rows.trim() ? `<div class="group">${rows}</div>` : `<p class="hint filter-none">No option has all of these labels.</p>`}`;
+    body = `<h2 class="sheet-title">${esc(c.name)}</h2><p class="hint">Your choice stays locked when you reroll.${note}</p>${chips}<div class="sheet-list">${rows.trim() ? `<div class="group">${rows}</div>` : `<p class="hint filter-none">No option has all of these labels.</p>`}</div>`;
   } else if (kind === "follow") {
     const list = currentList(), c = currentCat();
     if (!c) return noSheet();
@@ -7579,7 +7626,7 @@ function renderSheet(again) {
       ${body}
     </div>`;
   el.hidden = false;
-  if (again) el.querySelector(".panel").scrollTop = keepScroll;
+  sheetScrollers().forEach((x, i) => { x.scrollTop = keepScroll[i] || 0; });
 }
 
 /* =========================================================
@@ -7709,8 +7756,7 @@ const actions = {
     cur.pickLabels = [...document.querySelectorAll(".filter-menu input:checked")].map((x) => x.value);
     cur.pickOpen = false;
     renderSheet(true);
-    const p = $("#sheet .panel");
-    if (p) p.scrollTop = 0;
+    sheetScrollers().forEach((x) => { x.scrollTop = 0; });
   },
   chooseCat: (el) => {
     const list = findList(cur.id), c = list.cats.find((x) => x.id === cur.pickCat);
@@ -7726,6 +7772,19 @@ const actions = {
     db.wheel = !db.wheel;
     save();
     el.setAttribute("aria-checked", db.wheel);
+    $("[data-act=discardSettings]").setAttribute("aria-disabled", !settingsChanges().length);
+  },
+  discardSettings: async () => {
+    if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep", swap: true }))) return;
+    const was = settingsStart;
+    db.wheel = was.wheel;
+    save();
+    ({ theme, style } = was);
+    [THEME_KEY, STYLE_KEY].forEach((k, i) => { try { was.saved[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, was.saved[i]); } catch (e) {} });
+    applyLook();
+    dressIcons();
+    toast("Changes discarded");
+    back("/");
   },
   pick: () => openSheet("pick"),
   choose: (el) => {
@@ -7951,7 +8010,7 @@ async function removeList(list) {
 
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-act]");
-  if (el && !el.disabled && actions[el.dataset.act]) actions[el.dataset.act](el, e);
+  if (el && !el.disabled && el.getAttribute("aria-disabled") !== "true" && actions[el.dataset.act]) actions[el.dataset.act](el, e);
 });
 
 // While the wheel spins, a tap anywhere outside it skips straight to the answer.
@@ -8343,7 +8402,7 @@ function exportBackup() {
         type: "multi", ...extra,
         categories: l.cats.map((c) => {
           const k = linkedList(c);
-          return { name: c.name, ...(c.off && { off: true }), ...(k && { link: k.name }), items: c.items, ...(c.badges && { badges: c.badges }), ...(c.rare && { rare: c.rare }), ...(c.fit && { fit: c.fit }), ...(c.notes && { notes: c.notes }), ...(c.unique && { unique: c.unique }), ...(c.starts && { starts: c.starts }), ...(c.grow && { grow: c.grow }), ...(c.levels && { levels: c.levels }), ...(c.shine && { shine: c.shine }), ...(c.pills && { pills: true }), ...(c.follow && { follow: c.follow }), ...(c.often && { often: c.often }), ...(c.weights && { weights: c.weights }), ...(c.offItems && { offItems: c.offItems }) };
+          return { name: c.name, ...(c.off && { off: true }), ...(k && { link: k.name }), items: c.items, ...(c.badges && { badges: c.badges }), ...(c.rare && { rare: c.rare }), ...(c.fit && { fit: c.fit }), ...(c.notes && { notes: c.notes }), ...(c.unique && { unique: c.unique }), ...(c.starts && { starts: c.starts }), ...(c.grow && { grow: c.grow }), ...(c.levels && { levels: c.levels }), ...(c.shine && { shine: c.shine }), ...(c.pills && { pills: true }), ...(c.hideBadges && { hideBadges: true }), ...(c.follow && { follow: c.follow }), ...(c.often && { often: c.often }), ...(c.weights && { weights: c.weights }), ...(c.offItems && { offItems: c.offItems }) };
         }),
       };
     } else {
@@ -8393,6 +8452,7 @@ $("#file").addEventListener("change", async (e) => {
         ...(cleanLevels(c.levels) && { levels: cleanLevels(c.levels) }),
         ...(cleanShine(c.shine) && { shine: cleanShine(c.shine) }),
         ...(c.pills === true && { pills: true }),
+        ...(c.hideBadges === true && { hideBadges: true }),
         ...(typeof c.follow === "string" && c.follow.trim() && { follow: c.follow.trim() }),
         ...(Array.isArray(c.follow) && clean(c.follow).length && { follow: clean(c.follow) }),
         ...(c.often && typeof c.often.item === "string" && c.often.share > 0 && c.often.share < 1 && { often: { item: c.often.item, share: +c.often.share } }),
