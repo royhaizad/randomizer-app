@@ -1849,7 +1849,7 @@ const GI_HOW = {
   },
   "Artillery turns": {
     "Bouncing bullets + 1-hit KO": "shots bounce off walls and one hit takes a player out, so a bad angle can hit you",
-    "Element magic": "mix elements into each turn's shot: soak a group, then shock them all",
+    "Element magic": "mix elements into your shots, like soaking a group and then shocking them all",
     "Friendly-fire chaos": "every blast hurts your own team too, so aim around them",
     "Destructible terrain": "shots blow holes in the ground; raise a wall or tunnel in to hide before the next turn",
     "Stack and evolve items": "grab a crate on your turn; copies of a weapon merge into a stronger one",
@@ -1858,7 +1858,7 @@ const GI_HOW = {
     "Catch and raise allies": "spend a turn summoning a creature that fights and evolves over the match",
   },
   "Survivors-like": {
-    "Element magic": "your weapons mix elements: oil then fire burns the whole horde",
+    "Element magic": "your weapons mix elements, so oil and then fire burns the whole horde",
     "Friendly-fire chaos": "in co-op your weapons hit friends too, so spread out as the horde closes in",
     "Destructible terrain": "raise walls or dig trenches to slow the horde, or tunnel under it and burst out",
     "Stack and evolve items": "every level-up stacks an item, until effects chain and weapons evolve",
@@ -1875,7 +1875,7 @@ const GI_HOW = {
   "Arena duel": {
     "Bouncing bullets + 1-hit KO": "shots bounce around the maze and one hit ends the round, even your own shot",
     "Possess objects": "take over a wall, barrel or turret to ambush your rival",
-    "Element magic": "mix elements into shots that change the maze: icy floors, burning corridors, electric puddles",
+    "Element magic": "mix elements into shots that leave icy floors, burning corridors and electric puddles",
     "Friendly-fire chaos": "in 2v2, every shot can hit your own partner",
     "Destructible terrain": "shoot holes in the maze's walls to open a new line of fire",
     "Stack and evolve items": "each round's loser picks an item, and items stack until the match ends",
@@ -1886,7 +1886,7 @@ const GI_HOW = {
   },
   "Metroidvania": {
     "Possess objects": "take over creatures and objects to get where your own body can't",
-    "Element magic": "each element you find opens new paths: burn vines, freeze water, power doors",
+    "Element magic": "each element you find opens new paths, like burning vines, freezing water or powering doors",
     "Destructible terrain": "dig and smash through the map to find hidden rooms and make shortcuts",
     "Stack and evolve items": "items you find exploring stack into a build, and copies merge into a stronger one",
     "Dangerous arena": "saws, spikes and falling blocks guard the rooms; lure enemies into them",
@@ -1903,11 +1903,11 @@ const GI_HOW = {
   "Platform fighter": {
     "Bouncing bullets + 1-hit KO": "shots bounce off platforms and one hit knocks you out, so rounds last seconds",
     "Possess objects": "once knocked out, take over objects on the stage and keep hitting the others",
-    "Element magic": "mix elements mid-fight: soak a rival, then shock them",
+    "Element magic": "mix elements mid-fight, like soaking a rival and then shocking them",
     "Friendly-fire chaos": "in team fights, every punch and shot hits your teammates too",
     "Destructible terrain": "the stage breaks as you fight, leaving less and less to stand on",
     "Stack and evolve items": "pick an item after each round, and items stack until the match ends",
-    "Kill combos unlock weapons": "chain hits without getting hit to unlock the next weapon",
+    "Kill combos unlock weapons": "chain knockouts without going down to unlock the next weapon",
     "Dangerous arena": "knock rivals into saws and spikes, or barricade yourself when the barrels blow",
     "Evolve body parts": "each round evolves a part, like long arms, wings or a tail, with its own move",
     "Bash off enemies and their shots": "launch off rivals and their shots to get back on the stage",
@@ -1919,13 +1919,13 @@ const GI_HOW = {
     "Catch and raise allies": "bring a creature that fights beside you and evolves as you land hits",
   },
   "Tower defence": {
-    "Element magic": "towers side by side mix elements: water next to lightning shocks a whole lane",
+    "Element magic": "towers side by side mix elements, so water next to lightning shocks a whole lane",
     "Friendly-fire chaos": "towers can hit each other, so where you place and aim them matters",
     "Destructible terrain": "dig or raise the ground to change the path enemies take",
     "Stack and evolve items": "merge copies of a tower into a stronger one, and stack items on it",
-    "Dangerous arena": "traps are towers too: barrels, saws and falling blocks on the path, and barricades to hold enemies there",
-    "Evolve body parts": "your towers are creatures; spend coins to grow them claws, eyes or wings",
-    "Steer a partner": "fly a partner around the map yourself to catch what the towers miss",
+    "Dangerous arena": "place barrels, saws and falling blocks on the path, and barricades to hold enemies there",
+    "Evolve body parts": "your towers are alive; spend coins to grow them claws, eyes or wings",
+    "Steer a partner": "steer a partner around the map yourself to catch what the towers miss",
     "Level editor": "players build and share their own maps and waves",
     "Catch and raise allies": "weaken enemies, catch them and place them as towers that level up and evolve",
     "Friends damage a shared boss": "friends defend their own maps, and every wave beaten hurts the same boss",
@@ -1943,12 +1943,12 @@ const GI_HOW = {
   },
   "Eat-to-grow": {
     "Destructible terrain": "tunnel through the ground, then burst out to eat what's above",
-    "Evolve body parts": "what you eat decides what you grow: jaws, fins or spikes",
-    "Catch and raise allies": "small creatures you spare follow you, help you hunt and evolve",
+    "Evolve body parts": "what you eat decides if you grow jaws, fins or spikes",
+    "Catch and raise allies": "touch a smaller creature to eat it, or circle it to keep it; allies help you hunt, and evolve as you feed them",
     "Limited oxygen, darker the deeper": "the best food is deep in the dark, and you have to come back up for air",
   },
   "Habit RPG": {
-    "Catch and raise allies": "finish habits to hatch a creature, and keep your streak to level it up and evolve it",
+    "Catch and raise allies": "finish habits to win an ally over, and keep your streak to level it up and evolve it",
     "Friends damage a shared boss": "every habit your group finishes hurts the boss; a missed one hurts the group",
   },
   "Point-and-click": {
@@ -1961,8 +1961,10 @@ const GI_HOW = {
 // Twist 3 by Twist 2: none after "None"; after a twist, anything. Every twist is named, since a
 // rule leaves an option it never names free to go with anything.
 const giTwist3Fit = () => ({ None: ["None"], ...giTwistPairs(true) });
-// Twists that never come together: bouncing bullets already make your own shots hit you.
-const GI_TWIST_CLASH = [["Bouncing bullets + 1-hit KO", "Friendly-fire chaos"]];
+// Twists that never come together: bouncing bullets already make your own shots hit you, and one hit leaves no
+// time for limbs to come off; the other pairs do the same job twice or pull opposite ways (up and down).
+const GI_TWIST_CLASH = [["Bouncing bullets + 1-hit KO", "Friendly-fire chaos"], ["Bouncing bullets + 1-hit KO", "Ragdoll physics"],
+  ["Stack and evolve items", "Evolve body parts"], ["Steer a partner", "Catch and raise allies"], ["Jetpacks", "Limited oxygen, darker the deeper"]];
 const giClash = (a, b) => GI_TWIST_CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 // What another twist can be, by this one (with "None" when that one can be empty).
 const giTwistPairs = (none) => Object.fromEntries(Object.keys(GI_MECH).map((t) =>
@@ -2049,23 +2051,444 @@ const GI_WORLDS = {
   "Shrek": "Every fairy-tale creature is real and lives side by side: ogres, dragons, fairies, talking animals. Magic comes from potions, wands and curses.",
   "Real world": "No superpowers: here, power comes from money. People differ by wealth, skills, jobs and background."
 };
-// Maps by world: Kanto and Hoenn only with Pokémon; San Andreas, Bullworth and Real world only
-// with the real world; the rest with any world. Every map is named in each table, since a rule
-// leaves an option it never names free to go with anything.
-const GI_MAP_OWN = { "Pokémon": ["Kanto", "Hoenn"], "Real world": ["San Andreas", "Bullworth", "Real world"] };
-const giMapByWorld = () => {
-  const own = Object.values(GI_MAP_OWN).flat(), any = Object.keys(GI_MAPS).filter((m) => !own.includes(m));
-  return Object.fromEntries(Object.keys(GI_WORLDS).map((w) => [w, [...any, ...(GI_MAP_OWN[w] || [])]]));
+// Who you are in each world, by gameplay loop. Results say this instead of the world's own description. No line
+// names a place, since any of them can come with a map.
+const GI_ROLE = {
+  "Avatar: The Last Airbender": {
+    "Endless runner": "you're a young bender on the run, and each stretch needs another element to get through",
+    "Artillery turns": "2 teams of benders take turns: lob rocks, arc water or call down lightning",
+    "Survivors-like": "you're one bender holding off an army",
+    "Arena duel": "a bending duel, each with their own fighting style",
+    "Metroidvania": "you're the young Avatar, and each element you master opens more of the map",
+    "Platform fighter": "benders knock each other off the stage, each with their element's own fighting style",
+    "Tower defence": "place benders along the path: earth blocks, water slows, fire burns, air pushes back",
+    "Platform race": "benders race with their element: ice to slide, air to jump, fire for a boost",
+    "Eat-to-grow": "you're a small hybrid animal, eating until you're as big as a lion turtle",
+    "Habit RPG": "each habit trains one element, until you've mastered all 4",
+    "Point-and-click": "you're the Avatar, settling people and spirits with the right element",
+  },
+  "My Hero Academia": {
+    "Endless runner": "you're a hero student rushing to an emergency, using your quirk to clear the way",
+    "Artillery turns": "heroes and villains take turns, each with a quirk as their shot",
+    "Survivors-like": "you're a rookie hero, and each wave of villains makes your quirk stronger",
+    "Arena duel": "a duel between 2 students with random quirks",
+    "Metroidvania": "your quirk woke up late, and each new way to use it opens more of the map",
+    "Platform fighter": "a school tournament where everyone fights with their own quirk",
+    "Tower defence": "you run a hero agency: place heroes whose quirks work well together",
+    "Platform race": "an obstacle race where everyone can use their quirk",
+    "Eat-to-grow": "you're a creature whose quirk keeps a bit of everything it eats",
+    "Habit RPG": "you train like a hero student, and every habit makes your quirk stronger",
+    "Point-and-click": "you have no quirk, so you solve cases by working out everyone else's",
+  },
+  "Harry Potter": {
+    "Endless runner": "you're a young wizard running from a dark creature, casting to clear the way",
+    "Artillery turns": "wizards take turns, each with a speciality: spells, potions, herbs or beasts",
+    "Survivors-like": "you're one wizard against a horde of dark creatures, with spells that cast themselves",
+    "Arena duel": "a wizard duel, each with their own speciality",
+    "Metroidvania": "you're a young wizard, and each spell you learn opens more of the map",
+    "Platform fighter": "a duelling club where each wizard fights with their own speciality",
+    "Tower defence": "place wizards by speciality: spells hit, potions slow, herbs trap, beasts block",
+    "Platform race": "wizards race on foot, casting to cross gaps and trip each other up",
+    "Eat-to-grow": "you're a baby basilisk: your stare turns prey to stone, and you eat until wizards fear you",
+    "Habit RPG": "every habit is a class you attend, and a good week wins your house points",
+    "Point-and-click": "you're a student solving a mystery with spells, potions and nosy portraits",
+  },
+  "Naruto": {
+    "Endless runner": "you're a ninja carrying an urgent scroll through enemy land",
+    "Artillery turns": "2 ninja squads take turns, each member with their clan's technique",
+    "Survivors-like": "you're one ninja against an army, and every move spends chakra",
+    "Arena duel": "a ninja duel, with one clan's technique each",
+    "Metroidvania": "you're a young ninja, and each chakra skill opens the map: walk on water, climb walls, see what's hidden",
+    "Platform fighter": "a ninja exam where each fighter has their own clan's moves",
+    "Tower defence": "place ninja along the path, and swap them as their chakra runs out",
+    "Platform race": "ninja race up walls and across water, spending chakra to go faster",
+    "Eat-to-grow": "you're a small summoned beast, eating chakra until you're as big as a tailed beast",
+    "Habit RPG": "your habits are missions, from D rank up to S rank",
+    "Point-and-click": "you're a ninja spy: disguise yourself, sneak and trick your way to a secret",
+  },
+  "One Punch Man": {
+    "Endless runner": "you're a C-class hero running to a monster attack before someone else ends it",
+    "Artillery turns": "heroes and monsters take turns, each with one ridiculous attack",
+    "Survivors-like": "monsters come in waves, from Wolf to God level, and your hero rank climbs with them",
+    "Arena duel": "a hero against a monster, 1 on 1",
+    "Metroidvania": "you're a weak hero in training, and each limit you break opens more of the map",
+    "Platform fighter": "heroes fight to settle who's really S class",
+    "Tower defence": "you run the Hero Association: place heroes by class against monsters by disaster level",
+    "Platform race": "heroes race to the same monster, and only the first gets the credit",
+    "Eat-to-grow": "you loved food so much that you became a monster, eating your way from Wolf to God level",
+    "Habit RPG": "push-ups, sit-ups, a 10 km run: every habit moves you up a hero class",
+    "Point-and-click": "you find out who each monster used to be, and which obsession changed them",
+  },
+  "Fullmetal Alchemist: Brotherhood": {
+    "Endless runner": "you're an alchemist on the run, making the path as you go from what you pick up",
+    "Artillery turns": "alchemists take turns, and every shot uses up materials they've gathered",
+    "Survivors-like": "you're one alchemist against a horde, and what it drops is what you transmute",
+    "Arena duel": "an alchemists' duel, using the floor, walls and metal around you",
+    "Metroidvania": "you're looking for a Philosopher's Stone, and each kind of alchemy you learn opens more of the map",
+    "Platform fighter": "alchemists fight it out, each with a speciality like fire, metal or earth",
+    "Tower defence": "towers follow equivalent exchange: break something down to build something of equal value",
+    "Platform race": "alchemists race, turning the track into ramps and bridges that cost materials",
+    "Eat-to-grow": "you're a newborn homunculus, always hungry and stronger with every life you swallow",
+    "Habit RPG": "equivalent exchange: put in a habit, get back something of equal value",
+    "Point-and-click": "you solve puzzles by turning one thing into another of equal value",
+  },
+  "Pokémon": {
+    "Endless runner": "you run with your team, swapping to the type each obstacle needs",
+    "Artillery turns": "trainers take turns, and each creature's type decides its shot",
+    "Survivors-like": "you and your partner hold off a swarm, and it gets stronger the longer you last",
+    "Arena duel": "a 1-on-1 battle where type matters as much as aim",
+    "Metroidvania": "you play as the creature itself, and each move it learns opens more of the map",
+    "Platform fighter": "creatures fight it out, each type with its own moves",
+    "Tower defence": "your team guards the path, and the right type beats each wave",
+    "Platform race": "creatures race, and each type has ground it's fastest on",
+    "Eat-to-grow": "you're something as weak as a Magikarp, eating until you evolve into something huge",
+    "Habit RPG": "every habit gives your partner experience",
+    "Point-and-click": "you're a trainer solving a mystery, with a partner whose type helps with each puzzle",
+  },
+  "Toy Story": {
+    "Endless runner": "you're a toy left behind, running to catch up with your kid",
+    "Artillery turns": "2 toy armies take turns firing whatever they were made to fire",
+    "Survivors-like": "you're one toy holding off a swarm of broken ones",
+    "Arena duel": "a duel between 2 wind-up toys",
+    "Metroidvania": "you're a lost toy trying to get home, and each spare part you find opens the way",
+    "Platform fighter": "toys fight while nobody's looking, and everyone freezes when a human walks past",
+    "Tower defence": "toys guard their sleeping kid, each doing what it was made to do",
+    "Platform race": "toys race while nobody's looking, and everyone freezes when a human walks past",
+    "Eat-to-grow": "you're a hungry toy monster, swallowing small things and growing",
+    "Habit RPG": "every habit repairs an old toy, until it's as good as new",
+    "Point-and-click": "you're a toy fixing a problem without any human seeing you move",
+  },
+  "Shrek": {
+    "Endless runner": "you're an ogre running from a crowd with pitchforks",
+    "Artillery turns": "ogres, witches and knights take turns throwing whatever they have",
+    "Survivors-like": "you're an ogre who wants some peace, and every fairy-tale creature turns up at once",
+    "Arena duel": "an ogre against a knight, 1 on 1",
+    "Metroidvania": "you're trying to lift a curse, and each potion or wand you find opens more of the map",
+    "Platform fighter": "fairy-tale creatures brawl, each with a trick from their own story",
+    "Tower defence": "you're an ogre keeping visitors away from your home",
+    "Platform race": "fairy-tale creatures race to lift their curse before midnight",
+    "Eat-to-grow": "you're a baby dragon, eating until knights run from you",
+    "Habit RPG": "every habit lifts a bit of your curse",
+    "Point-and-click": "you do favours for fairy-tale creatures, who each want something odd",
+  },
+  "Real world": {
+    "Endless runner": "you're on the run with a bag of cash, and what you pick up pays for better gear",
+    "Artillery turns": "2 feuding neighbours take turns, and every shot costs money",
+    "Survivors-like": "you're a shopkeeper on sale day, holding off the crowd with whatever you can afford",
+    "Arena duel": "a paintball duel, and the prize money buys better gear",
+    "Metroidvania": "you start with nothing, and each job, tool or key you earn opens more of the map",
+    "Platform fighter": "people fight with the tools of their own jobs",
+    "Tower defence": "you guard a small shop, and what it earns pays for the next lock, camera or guard",
+    "Platform race": "a street race on foot, and the prize money buys better gear",
+    "Eat-to-grow": "you're a small wild animal, eating your way up the food chain with no powers, just size",
+    "Habit RPG": "good habits earn you money, and bad ones cost you",
+    "Point-and-click": "you're an ordinary person getting what you need with favours, trades and money",
+  },
 };
+// What each twist looks like in each world. A twist with no line for a world never comes with it: the real world
+// has no magic, so nobody there possesses things, mixes elements or grows new body parts.
+const GI_IN_WORLD = {
+  "Avatar: The Last Airbender": {
+    "Bouncing bullets + 1-hit KO": "boomerangs and earth discs that ricochet",
+    "Possess objects": "leave your body as a spirit and slip into things",
+    "Element magic": "water, earth, fire and air, mixed into steam, mud or lava",
+    "Friendly-fire chaos": "fire and lightning that catch whoever is near",
+    "Destructible terrain": "earthbending that raises, breaks and tunnels through the ground",
+    "Stack and evolve items": "bending scrolls that add up to a stronger style",
+    "Kill combos unlock weapons": "a streak teaches you the next bending form",
+    "Dangerous arena": "rockfalls, boiling springs and barrels of blasting jelly",
+    "Evolve body parts": "parts of hybrid animals, like badgermole claws or a turtle-duck shell",
+    "Bash off enemies and their shots": "a blast of air that throws you off whatever you hit",
+    "Steer a partner": "a flying lemur",
+    "Level editor": "build with earth walls, water gates and air vents",
+    "Ragdoll physics": "air blasts that send bodies flying",
+    "Jetpacks": "a glider, or fire from your feet",
+    "Slow motion": "a few seconds of the Avatar State",
+    "Items to sabotage rivals": "ice on the floor, sudden walls and gusts of wind",
+    "Catch and raise allies": "sky bison, badgermoles and other hybrid animals",
+    "Friends damage a shared boss": "a giant, angry spirit",
+    "Solve a planet's riddle to change it": "a troubled spirit in each place, calm once you fix what's wrong",
+    "Limited oxygen, darker the deeper": "an air bubble around you that shrinks as you go",
+  },
+  "My Hero Academia": {
+    "Bouncing bullets + 1-hit KO": "a quirk that makes shots ricochet",
+    "Possess objects": "a quirk that moves your mind into things",
+    "Element magic": "quirks used together, like ice and fire, or water and electricity",
+    "Friendly-fire chaos": "explosive quirks that nobody fully controls",
+    "Destructible terrain": "quirks strong enough to smash or reshape the ground",
+    "Stack and evolve items": "support gear that adds to your quirk",
+    "Kill combos unlock weapons": "a streak unlocks your next special move",
+    "Dangerous arena": "a training ground full of robots, traps and falling rubble",
+    "Evolve body parts": "a quirk that grows claws, wings or a tail",
+    "Bash off enemies and their shots": "a rebound quirk that throws you off whatever you hit",
+    "Steer a partner": "a living shadow that you send ahead",
+    "Level editor": "build your own hero training course",
+    "Ragdoll physics": "super-strong hits that send people flying",
+    "Jetpacks": "boosters built into your hero costume",
+    "Slow motion": "a quirk that speeds up your mind, so everything else slows",
+    "Items to sabotage rivals": "sticky balls, tape and patches of ice",
+    "Catch and raise allies": "animals with quirks of their own",
+    "Friends damage a shared boss": "one huge villain that takes the whole class",
+    "Solve a planet's riddle to change it": "a villain's quirk has changed each place, and working it out undoes it",
+    "Limited oxygen, darker the deeper": "a flooded disaster zone that few quirks can breathe in",
+  },
+  "Harry Potter": {
+    "Bouncing bullets + 1-hit KO": "spells that bounce off walls and mirrors",
+    "Possess objects": "slip into suits of armour and paintings like a ghost",
+    "Element magic": "spells that mix, like water and then a freeze",
+    "Friendly-fire chaos": "spells that hit anyone in the way",
+    "Destructible terrain": "enchanted ground that can be blasted, dug up or mended",
+    "Stack and evolve items": "potions and charms that add up",
+    "Kill combos unlock weapons": "a streak teaches you the next spell",
+    "Dangerous arena": "cursed objects, exploding cauldrons and trees that hit back",
+    "Evolve body parts": "potions that give you claws, wings or a tail",
+    "Bash off enemies and their shots": "a shield charm that throws you off whatever hits it",
+    "Steer a partner": "a trained owl",
+    "Level editor": "build with moving stairs, secret doors and talking portraits",
+    "Ragdoll physics": "jelly-legs jinxes, and spells that throw people across the room",
+    "Jetpacks": "a broomstick that tires and needs to rest",
+    "Slow motion": "a charm that slows time",
+    "Items to sabotage rivals": "jinxes and joke-shop tricks",
+    "Catch and raise allies": "magical beasts like Nifflers, Bowtruckles and Hippogriffs",
+    "Friends damage a shared boss": "a dragon too strong for any one wizard",
+    "Solve a planet's riddle to change it": "an enchantment on each place that lifts once you solve it",
+    "Limited oxygen, darker the deeper": "gillyweed for air and glowing plants for light",
+  },
+  "Naruto": {
+    "Bouncing bullets + 1-hit KO": "kunai and shuriken that ricochet",
+    "Possess objects": "a mind-transfer jutsu that works on things too",
+    "Element magic": "chakra natures combined, as wind feeds fire and water carries lightning",
+    "Friendly-fire chaos": "huge jutsu that catch your own squad",
+    "Destructible terrain": "earth jutsu that raise walls or let you tunnel",
+    "Stack and evolve items": "scrolls and seals that add to your jutsu",
+    "Kill combos unlock weapons": "a streak opens your next chakra gate",
+    "Dangerous arena": "explosive tags, spike pits and trip wires",
+    "Evolve body parts": "chakra from a sealed beast that grows into claws and tails",
+    "Bash off enemies and their shots": "kick off anything with chakra in your feet",
+    "Steer a partner": "a shadow clone",
+    "Level editor": "build a ninja course with traps and secret paths",
+    "Ragdoll physics": "hits that send ninja spinning through the trees",
+    "Jetpacks": "bursts of chakra from your feet, until it runs out",
+    "Slow motion": "special eyes that see every move coming",
+    "Items to sabotage rivals": "smoke bombs, shadows that hold you still and fake clones",
+    "Catch and raise allies": "toads, snakes and ninja dogs that sign a contract with you",
+    "Friends damage a shared boss": "a tailed beast on the loose",
+    "Solve a planet's riddle to change it": "an illusion over each place that breaks once you see through it",
+    "Limited oxygen, darker the deeper": "chakra keeps your air and light going, and it runs out",
+  },
+  "One Punch Man": {
+    "Bouncing bullets + 1-hit KO": "one punch ends it, and its shockwave bounces back",
+    "Possess objects": "psychic powers that put your mind into things",
+    "Element magic": "cyborg weapons that mix fire, ice and electricity",
+    "Friendly-fire chaos": "attacks so big that they flatten your own side",
+    "Destructible terrain": "punches that leave craters",
+    "Stack and evolve items": "cyborg upgrades that add up",
+    "Kill combos unlock weapons": "a streak moves you up a hero class, with a new weapon at each",
+    "Dangerous arena": "gas tanks, live cables and rubble left by the last monster",
+    "Evolve body parts": "your obsession turns you into a monster, one part at a time",
+    "Bash off enemies and their shots": "leap off monsters as they swing at you",
+    "Steer a partner": "a drone built by a genius hero",
+    "Level editor": "build the test that every new hero has to pass",
+    "Ragdoll physics": "punches that send bodies over the horizon",
+    "Jetpacks": "cyborg boosters",
+    "Slow motion": "you're so fast that everyone else looks frozen",
+    "Items to sabotage rivals": "cheap tricks from jealous low-rank heroes",
+    "Catch and raise allies": "monsters you beat that now follow you",
+    "Friends damage a shared boss": "a God-level monster that takes every hero",
+    "Solve a planet's riddle to change it": "a monster has changed each place, and finding its old obsession undoes it",
+    "Limited oxygen, darker the deeper": "the deeper you go, the higher the monsters' disaster level",
+  },
+  "Fullmetal Alchemist: Brotherhood": {
+    "Bouncing bullets + 1-hit KO": "bullets that bounce off transmuted metal",
+    "Possess objects": "a soul bound to armour, or to anything else",
+    "Element magic": "flame, water and metal alchemy used together",
+    "Friendly-fire chaos": "transmutations that take in everyone nearby",
+    "Destructible terrain": "alchemy that raises walls or opens the ground",
+    "Stack and evolve items": "materials you transmute into something stronger",
+    "Kill combos unlock weapons": "a streak unlocks your next transmutation",
+    "Dangerous arena": "transmuted spikes, unstable chemicals and falling walls",
+    "Evolve body parts": "automail limbs and chimera parts",
+    "Bash off enemies and their shots": "kick off anything with a steel automail leg",
+    "Steer a partner": "a small chimera you trained",
+    "Level editor": "draw transmutation circles that build it",
+    "Ragdoll physics": "armour and automail that fly apart on a big hit",
+    "Jetpacks": "burn what you carry to fly",
+    "Slow motion": "give up some health to slow time",
+    "Items to sabotage rivals": "turn the floor to mud, or their weapon to wood",
+    "Catch and raise allies": "rescued chimeras",
+    "Friends damage a shared boss": "a homunculus that keeps healing",
+    "Solve a planet's riddle to change it": "a hidden transmutation circle in each place that changes it once solved",
+    "Limited oxygen, darker the deeper": "alchemy makes air and light, but uses up your materials",
+  },
+  "Pokémon": {
+    "Bouncing bullets + 1-hit KO": "Swift stars that bounce off everything",
+    "Possess objects": "a Ghost type like Rotom, which slips into machines",
+    "Element magic": "types used together, like Water then Electric or Grass then Fire",
+    "Friendly-fire chaos": "moves like Earthquake that hit your own side",
+    "Destructible terrain": "moves like Dig and Rock Smash",
+    "Stack and evolve items": "held items and vitamins that add up",
+    "Kill combos unlock weapons": "a streak unlocks the next move",
+    "Dangerous arena": "Spikes, Stealth Rock and Voltorb that explode",
+    "Evolve body parts": "evolution one part at a time, from claws to wings to a tail",
+    "Bash off enemies and their shots": "a U-turn off whatever you hit",
+    "Steer a partner": "a small flying type",
+    "Level editor": "build your own gym, with its puzzles and traps",
+    "Ragdoll physics": "everyone fights as a Substitute doll, so nobody gets hurt",
+    "Jetpacks": "a flying type that tires and needs to land",
+    "Slow motion": "Agility, which makes you so fast that everything else looks slow",
+    "Items to sabotage rivals": "Sticky Web, Sand Attack and Sleep Powder",
+    "Catch and raise allies": "wild Pokémon",
+    "Friends damage a shared boss": "a legendary Pokémon raid",
+    "Solve a planet's riddle to change it": "a sleeping legendary in each place that changes it when it wakes",
+    "Limited oxygen, darker the deeper": "a Water type for air and a glowing Lanturn for light",
+  },
+  "Toy Story": {
+    "Bouncing bullets + 1-hit KO": "foam darts and rubber balls that bounce off everything",
+    "Possess objects": "jump into any toy that isn't awake yet",
+    "Element magic": "water, soap, magnets and batteries that react with each other",
+    "Friendly-fire chaos": "foam darts and water balloons that don't pick sides",
+    "Destructible terrain": "blocks, sand and cardboard that you knock down and rebuild",
+    "Stack and evolve items": "batteries, stickers and spare parts that add up",
+    "Kill combos unlock weapons": "a streak opens the next toy box",
+    "Dangerous arena": "mousetraps, a vacuum cleaner and falling books",
+    "Evolve body parts": "doll arms, car wheels and plastic wings swapped with other toys",
+    "Bash off enemies and their shots": "spring off other toys like a coil",
+    "Steer a partner": "a remote-control car",
+    "Level editor": "build with blocks, toy tracks and cardboard boxes",
+    "Ragdoll physics": "floppy dolls whose arms and legs pop off",
+    "Jetpacks": "plastic wings and a small firework",
+    "Slow motion": "everything winds down like an old music box",
+    "Items to sabotage rivals": "marbles, glue and sticky hands",
+    "Catch and raise allies": "lost toys that you fix up and upgrade",
+    "Friends damage a shared boss": "the family cat",
+    "Solve a planet's riddle to change it": "each place is a playset that unfolds once you work it out",
+    "Limited oxygen, darker the deeper": "a battery in place of air, which drains faster in the dark",
+  },
+  "Shrek": {
+    "Bouncing bullets + 1-hit KO": "wand bolts that bounce off magic mirrors",
+    "Possess objects": "a curse that puts you inside furniture and mirrors",
+    "Element magic": "potions that react when their puddles meet",
+    "Friendly-fire chaos": "dragon fire and potions that hit everyone nearby",
+    "Destructible terrain": "soft swamp mud that you dig, pile up and dive into",
+    "Stack and evolve items": "potions and magic trinkets that add up",
+    "Kill combos unlock weapons": "a streak earns you a wish for a better weapon",
+    "Dangerous arena": "lava, shaky bridges and exploding outhouses",
+    "Evolve body parts": "potions that change one part of you at a time",
+    "Bash off enemies and their shots": "bounce off ogre bellies and swinging tails",
+    "Steer a partner": "a small talking animal that never stops talking",
+    "Level editor": "build your own fairy tale with castles, bridges and swamps",
+    "Ragdoll physics": "gingerbread bodies that snap and get iced back together",
+    "Jetpacks": "fairy dust that wears off",
+    "Slow motion": "a spell that holds the clock just before midnight",
+    "Items to sabotage rivals": "sleeping apples, love potions and sticky mud",
+    "Catch and raise allies": "fairy-tale creatures who need a home",
+    "Friends damage a shared boss": "a dragon that no hero beats alone",
+    "Solve a planet's riddle to change it": "a curse on each place, with a riddle that breaks it",
+    "Limited oxygen, darker the deeper": "swamp bubbles for air and fireflies for light",
+  },
+  "Real world": {
+    "Bouncing bullets + 1-hit KO": "paintballs and rubber balls that ricochet",
+    "Friendly-fire chaos": "paint, foam and water that hit your own side too",
+    "Destructible terrain": "digging and dynamite, with no magic to undo it",
+    "Stack and evolve items": "gear that you buy, then upgrade",
+    "Kill combos unlock weapons": "a streak earns a bonus that buys the next weapon",
+    "Dangerous arena": "fuel barrels, saws and swinging loads, like a building site",
+    "Bash off enemies and their shots": "parkour off whoever is in your way",
+    "Steer a partner": "a drone that you saved up for",
+    "Level editor": "every piece has a price, so build within a budget",
+    "Ragdoll physics": "everyone's built like a crash-test dummy, so parts pop off",
+    "Jetpacks": "a very expensive jet suit, with fuel you pay for",
+    "Slow motion": "a rush of adrenaline",
+    "Items to sabotage rivals": "banana peels, loose shoelaces and bribed referees",
+    "Catch and raise allies": "strays that trust you once you feed them",
+    "Friends damage a shared boss": "a greedy giant company, with money as its health",
+    "Solve a planet's riddle to change it": "a local problem in each place, like a blocked river, that changes it once fixed",
+    "Limited oxygen, darker the deeper": "there's no magic air, so only bigger lungs or better gear get you deeper",
+  },
+};
+// The maps that suit each world, and why. A map with no line for a world never comes with it; "None" and
+// "Procedurally generated" go with every world. Kanto and Hoenn are only for Pokémon; San Andreas,
+// Bullworth and Real world only for the real world.
+const GI_PLACE = {
+  "Avatar: The Last Airbender": {
+    "Gielinor": "each kingdom lives by one element, with fire in the desert, water on the coast and earth in the mines",
+    "Pelican Town": "a quiet village where bending does the farm work",
+    "Teyvat": "7 nations that each live by one element",
+    "The Constant": "a wild land where fire gets you through winter and water through summer",
+  },
+  "My Hero Academia": {
+    "Pelican Town": "a small town with no heroes yet, where everyone knows your quirk",
+  },
+  "Harry Potter": {
+    "Gielinor": "wizard towers, rune shops and dungeons in every kingdom",
+    "Pelican Town": "a village that already has a wizard's tower in the woods",
+    "The Constant": "a cursed wild land where you brew with whatever you find",
+  },
+  "Naruto": {
+    "Gielinor": "every kingdom hides its own ninja village and clan",
+    "Teyvat": "each nation hides a ninja village trained in its element",
+  },
+  "One Punch Man": {
+    "Pelican Town": "the last place anyone expected a monster attack",
+    "The Constant": "a land where everything is a monster, ranked by disaster level",
+  },
+  "Fullmetal Alchemist: Brotherhood": {
+    "Gielinor": "mines, forges and markets full of materials to transmute",
+    "Teyvat": "each nation has its own kind of alchemy",
+    "The Constant": "nothing is free here, so you only get back what you gather",
+  },
+  "Pokémon": {
+    "Kanto": "towns, caves and tall grass you already know by heart",
+    "Hoenn": "jungle, desert, a volcano and a lot of sea, each with its own types",
+    "Pelican Town": "a farm village where partners help in the fields",
+    "Palpagos Islands": "islands where each area has its own wild types",
+  },
+  "Toy Story": {
+    "Gielinor": "the whole kingdom is a board game left out on the floor",
+    "Pelican Town": "the whole town is a playset",
+    "The Constant": "a back garden at night, which is wild when you're 10 cm tall",
+  },
+  "Shrek": {
+    "Gielinor": "kingdoms already full of ogres, dragons, goblins and knights",
+    "The Constant": "a dark storybook forest where anything could be a fairy-tale creature",
+  },
+  "Real world": {
+    "Pelican Town": "a village where you live on what you grow and sell",
+    "San Andreas": "3 cities, from poor streets to rich hills",
+    "Real world": "your own neighbourhood, from real map data",
+    "Bullworth": "a boarding school where rich kids and poor kids each have their own turf",
+  },
+};
+// What a new map each time means, by gameplay loop.
+const GI_NEW_MAP = {
+  "Endless runner": "a new track every run",
+  "Artillery turns": "new hills and caves to shoot over every match",
+  "Survivors-like": "new ground to learn every run",
+  "Arena duel": "a new maze every round",
+  "Metroidvania": "new rooms to explore every run",
+  "Platform fighter": "a new stage every round",
+  "Tower defence": "a new path to defend every game",
+  "Platform race": "a new track every race",
+  "Eat-to-grow": "a new feeding ground every run",
+};
+const giMapByWorld = () => Object.fromEntries(Object.keys(GI_WORLDS).map((w) =>
+  [w, Object.keys(GI_MAPS).filter((m) => m === "None" || m === "Procedurally generated" || GI_PLACE[w][m])]));
+// Which worlds go with each twist: the ones with a line for it.
+const giWorldByTwist = (none) => Object.fromEntries([...(none ? ["None"] : []), ...Object.keys(GI_MECH)].map((t) =>
+  [t, Object.keys(GI_WORLDS).filter((w) => t === "None" || GI_IN_WORLD[w][t])]));
+const giWorldFit = () => ({ "Twist 1": giWorldByTwist(false), "Twist 2": giWorldByTwist(true), "Twist 3": giWorldByTwist(true) });
 // Maps by loop: Habit RPG has no map, and Point-and-click's puzzles are hand-made, so it never
-// gets a generated one. Every other loop takes any map.
-const GI_MAP_NOT = { "Habit RPG": Object.keys(GI_MAPS).filter((m) => m !== "None"), "Point-and-click": ["Procedurally generated"] };
+// gets a generated one. Eat-to-grow is about animals and monsters, so never in a school (Bullworth), and nowhere in
+// a school is deep enough to run out of air. Everything else takes any map.
+const GI_MAP_NOT = { "Habit RPG": Object.keys(GI_MAPS).filter((m) => m !== "None"), "Point-and-click": ["Procedurally generated"], "Eat-to-grow": ["Bullworth"] };
 const giMapByLoop = () => Object.fromEntries(Object.keys(GI_LOOPS).map((l) =>
   [l, Object.keys(GI_MAPS).filter((m) => !(GI_MAP_NOT[l] || []).includes(m))]));
-const giMapFit = () => ({ "World & powers": giMapByWorld(), "Gameplay loop": giMapByLoop() });
+const giMapByTwist = () => ({ "Limited oxygen, darker the deeper": Object.keys(GI_MAPS).filter((m) => m !== "Bullworth"), "Level editor": Object.keys(GI_MAPS) });
+const giMapFit = () => ({ "World & powers": giMapByWorld(), "Gameplay loop": giMapByLoop(),
+  "Twist 1": giMapByTwist(), "Twist 2": giMapByTwist(), "Twist 3": giMapByTwist() });
 const GAME_IDEA = {
   name: "Game Idea Generator", emoji: "🎮", labels: ["Fun"],
-  description: "Camera angle, art style, gameplay loop, twists, world & powers and specific world map",
+  description: "Camera angle, art style, gameplay loop, twists, world & powers and specific world map/location",
   cats: [
     // UI only: no game world, just screens and cards.
     // The description says 2D or 3D, by the art styles each angle goes with.
@@ -2082,7 +2505,7 @@ const GAME_IDEA = {
       often: { item: "None", share: 0.6 }, fit: { "Gameplay loop": GI_MECH_FIT, "Camera angle": giTwistByCam(true), "Twist 1": giTwistPairs(true) } },
     { name: "Twist 3", items: ["None", ...Object.keys(GI_MECH)], notes: { None: "No third twist", ...GI_MECH }, unique: "twist",
       often: { item: "None", share: 0.75 }, fit: { "Gameplay loop": GI_MECH_FIT, "Camera angle": giTwistByCam(true), "Twist 1": giTwistPairs(true), "Twist 2": giTwist3Fit() } },
-    { name: "World & powers", items: Object.keys(GI_WORLDS), notes: { ...GI_WORLDS } },
+    { name: "World & powers", items: Object.keys(GI_WORLDS), notes: { ...GI_WORLDS }, fit: giWorldFit() },
     // A bonus: most rolls get no map. It goes with the world.
     { name: "Specific world map", items: Object.keys(GI_MAPS), notes: { ...GI_MAPS }, often: { item: "None", share: 0.7 }, fit: giMapFit() },
   ],
@@ -5696,6 +6119,31 @@ function load() {
     });
   }
   d.gameIdeaLogic1 = true;
+  // Once: the world goes with the twists, each world keeps only the maps that suit it, and 4 more pairs of twists
+  // never come together. Rules for your own options stay.
+  if (gameIdea && !d.gameIdeaLogic2 && gameIdea.type === "multi") {
+    const cat = (n) => gameIdea.cats.find((x) => x.name === n), world = cat("World & powers"), map = cat("Specific world map");
+    gameIdea.cats.filter((c) => /^Twist \d$/.test(c.name)).forEach((c) => ["Twist 1", "Twist 2"].forEach((n) =>
+      Object.entries((c.fit && c.fit[n]) || {}).forEach(([a, r]) => {
+        for (let j = r.length - 1; j >= 0; j--) if (giClash(a, r[j])) r.splice(j, 1);
+      })));
+    if (world) Object.entries(giWorldFit()).forEach(([n, t]) => {
+      if (cat(n) && !(world.fit && world.fit[n])) world.fit = { ...(world.fit || {}), [n]: t };
+    });
+    const t = map && map.fit && map.fit["World & powers"];
+    if (t) Object.entries(giMapByWorld()).forEach(([w, r]) => {
+      if (t[w]) t[w] = [...r, ...t[w].filter((m) => !GI_MAPS[m])];
+    });
+    if (map) ["Twist 1", "Twist 2", "Twist 3"].forEach((n) => {
+      if (cat(n) && !(map.fit && map.fit[n])) map.fit = { ...(map.fit || {}), [n]: giMapByTwist() };
+    });
+    const eat = map && map.fit && map.fit["Gameplay loop"] && map.fit["Gameplay loop"]["Eat-to-grow"];
+    if (eat && eat.includes("Bullworth")) eat.splice(eat.indexOf("Bullworth"), 1);
+    if (gameIdea.description === "Camera angle, art style, gameplay loop, twists, world & powers and specific world map") gameIdea.description = GAME_IDEA.description;
+  }
+  d.gameIdeaLogic2 = true;
+  // Its last category has a new name. The updates above still know it by its old one.
+  if (gameIdea && gameIdea.type === "multi") gameIdea.cats.filter((c) => c.name === "Specific world map").forEach((c) => renameCat(gameIdea, c, "Specific world map/location"));
   // Art style's badges only repeat the camera angles it goes with, so results don't show them. They
   // link to pictures of the game instead of describing it.
   if (gameIdea && gameIdea.type === "multi") gameIdea.cats.filter((c) => c.name === "Art style").forEach((c) => (c.hideBadges = c.pics = true));
@@ -6656,11 +7104,21 @@ function badgesOf(owner, item) { return (owner && owner.badges && owner.badges[i
 const optionBadges = (list, cat, item) =>
   cat ? [...new Set([...badgesOf(cat, item), ...badgesOf(linkedList(cat), item)])] : badgesOf(list, item);
 // An option's description, if it has one.
-// A twist's description says how it works in the gameplay loop that came up (GI_HOW), unless you wrote your own.
-const twistNote = (list, c, v) => {
-  const loop = GI_MECH[v] && c.notes && c.notes[v] === GI_MECH[v] && cur && cur.picks && list.cats.find((x) => x.name === "Gameplay loop");
-  const how = loop && (GI_HOW[cur.picks[loop.id]] || {})[v];
-  return how ? `<span class="opt-note">${esc(`${GI_MECH[v].split(":")[0]}: ${how}`)}</span>` : optionNote(c, v);
+// Game Idea Generator's descriptions follow the rest of the result, so it reads as one game: a twist says how it
+// works in the gameplay loop and what it looks like in the world, the world says who you are, and the map why it
+// suits. One you wrote yourself stays as it is.
+const ideaNote = (list, c, v) => {
+  const now = c.notes && c.notes[v];
+  const of = (n) => { const d = cur && cur.picks && list.cats.find((x) => x.name === n); return d && !d.off ? cur.picks[d.id] : null; };
+  const line = (s) => (s ? `<span class="opt-note">${esc(s)}</span>` : "");
+  if (now && now === GI_MECH[v]) {
+    const how = (GI_HOW[of("Gameplay loop")] || {})[v], w = of("World & powers"), look = (GI_IN_WORLD[w] || {})[v];
+    return line(how ? `${now.split(":")[0]}: ${how}` : now) + line(how && look && `In ${w === "Real world" ? "the real world" : w.split(":")[0]}: ${look}`);
+  }
+  const role = now && now === GI_WORLDS[v] && (GI_ROLE[v] || {})[of("Gameplay loop")];
+  if (role) return line(role[0].toUpperCase() + role.slice(1));
+  const why = now && now === GI_MAPS[v] && (v === "Procedurally generated" ? GI_NEW_MAP[of("Gameplay loop")] : (GI_PLACE[of("World & powers")] || {})[v]);
+  return why ? line(`${v === "Procedurally generated" ? now.split(":")[0] : now}: ${why}`) : optionNote(c, v);
 };
 const optionNote = (owner, item) => (owner && owner.notes && owner.notes[item] ? `<span class="opt-note">${esc(owner.notes[item])}</span>` : "");
 const BADGE_HUES = { Gold: 45, Diamond: 190 };
@@ -6911,7 +7369,7 @@ function renderCombo(list) {
       const lockMark = some && !allLocked && cur.locks.has(c.id) ? `<span class="sub-lock" aria-label="Locked">${I.lock}</span>` : "";
       const body = spinning && gReels.includes(c)
         ? reelOf(c)
-        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${twistNote(list, c, v)}`;
+        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${ideaNote(list, c, v)}`;
       return `<button class="combo-sub" data-act="pickCat" data-cat="${c.id}" aria-label="${esc(c.name)}" ${off}>${body}</button>`;
     }).join("");
     const firstEmpty = g.members.find((c) => !fills(c));
@@ -6940,7 +7398,7 @@ function renderCombo(list) {
     const locked = cur.locks.has(c.id);
     const val = spinning && reels.includes(c)
       ? `<span class="combo-val reel" data-cat="${c.id}"><span class="strip"><span>${esc(shownVal(cur, c, cur.picks[c.id]))}</span></span></span>`
-      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${c.pics ? "" : twistNote(list, c, cur.picks[c.id])}`;
+      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${c.pics ? "" : ideaNote(list, c, cur.picks[c.id])}`;
     const pics = spinning && reels.includes(c) ? "" : picLinks(c, cur.picks[c.id]);
     const shine = spinning && reels.includes(c) ? "" : gold.includes(c) ? "gold" : shineOf(c, cur.picks[c.id]);
     return `
@@ -7489,7 +7947,7 @@ function renderSheet(again) {
       </div>` : "";
     const rows = o.map((it, i) => !shown.includes(it) || !hasAll(it) ? "" : `
         <button class="row compact" data-act="chooseCat" data-i="${i}">
-          <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(optionBadges(list, c, it))}${twistNote(list, c, it)}</span>
+          <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(optionBadges(list, c, it))}${ideaNote(list, c, it)}</span>
           ${it === cur.picks[c.id] ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     const note = shown.length < o.length ? " Only options that go with your locked results are shown." : "";
