@@ -7126,7 +7126,7 @@ function settingsChanges() {
 // Resolves true for the main button; false for Cancel, a backdrop tap or Back.
 let asking = null;
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
-// `more`: { lines: [...] shown as a list, alt: "a third choice" (resolves "alt"), primary: true }.
+// `more`: { lines: [...] shown as a list, alt: "a third choice" (resolves "alt"), primary: true, swap: true (main button on the left) }.
 function ask(title, text, ok, more = {}) {
   return new Promise((resolve) => {
     asking = { title, text, ok, resolve, ...more };
@@ -7190,9 +7190,11 @@ function renderSheet(again) {
       ${asking.text ? `<p class="hint ask-text">${esc(asking.text)}</p>` : ""}
       ${asking.lines ? `<ul class="change-list">${asking.lines.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join("")}${asking.lines.length > 8 ? `<li class="more">+${asking.lines.length - 8} more changes</li>` : ""}</ul>` : ""}
       <div class="btn-row">
-        <button class="btn" data-act="askNo">${esc(asking.no || "Cancel")}</button>
-        ${asking.alt ? `<button class="btn danger-text" data-act="askAlt">${esc(asking.alt)}</button>` : ""}
-        <button class="btn ${asking.primary ? "primary" : "danger"}" data-act="askYes">${esc(asking.ok)}</button>
+        ${((b) => (asking.swap ? b.reverse() : b).join(""))([
+          `<button class="btn" data-act="askNo">${esc(asking.no || "Cancel")}</button>`,
+          asking.alt ? `<button class="btn danger-text" data-act="askAlt">${esc(asking.alt)}</button>` : "",
+          `<button class="btn ${asking.primary ? "primary" : "danger"}" data-act="askYes">${esc(asking.ok)}</button>`,
+        ])}
       </div>`;
   } else if (kind === "labels") {
     const list = currentList();
@@ -7520,7 +7522,7 @@ const actions = {
     $("[data-act=discardSettings]").setAttribute("aria-disabled", !settingsChanges().length);
   },
   discardSettings: async () => {
-    if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep" }))) return;
+    if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep", swap: true }))) return;
     const was = settingsStart;
     db.wheel = was.wheel;
     save();
