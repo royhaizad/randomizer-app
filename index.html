@@ -1831,6 +1831,132 @@ const GI_MECH_FIT = {
   "Habit RPG": ["Catch and raise allies", "Friends damage a shared boss"],
   "Point-and-click": ["Possess objects", "Steer a partner", "Level editor", "Solve a planet's riddle to change it"],
 };
+// How each twist works in each gameplay loop. Results (and picking one) say this after the twist's games,
+// since "Level editor: Happy Wheels" doesn't tell you what it does in a tower defence.
+const GI_HOW = {
+  "Endless runner": {
+    "Destructible terrain": "blast or dig through walls to open a new path as you run",
+    "Stack and evolve items": "pick-ups on the track stack for the whole run, and copies merge into a stronger one",
+    "Kill combos unlock weapons": "take down enemies in your way without a miss to unlock the next weapon",
+    "Dangerous arena": "the track throws saws, spikes and falling blocks at you; set off barrels to clear the way",
+    "Bash off enemies and their shots": "launch off enemies and their shots to cross gaps too wide to jump",
+    "Level editor": "build a stretch of track, and it turns up in other players' runs",
+    "Jetpacks": "fly over obstacles until the fuel runs out; grab more along the track",
+    "Slow motion": "slow time to squeeze through tight gaps; near misses refill it",
+    "Items to sabotage rivals": "run against others and drop traps in their way",
+    "Limited oxygen, darker the deeper": "the further you run, the deeper and darker it gets; grab air to keep going",
+  },
+  "Artillery turns": {
+    "Bouncing bullets + 1-hit KO": "shots bounce off walls and one hit takes a player out, so a bad angle can hit you",
+    "Element magic": "mix elements into each turn's shot: soak a group, then shock them all",
+    "Friendly-fire chaos": "every blast hurts your own team too, so aim around them",
+    "Destructible terrain": "shots blow holes in the ground; raise a wall or tunnel in to hide before the next turn",
+    "Stack and evolve items": "grab a crate on your turn; copies of a weapon merge into a stronger one",
+    "Dangerous arena": "hit barrels next to rivals, or knock them into spikes and saws",
+    "Ragdoll physics": "a hit sends bodies tumbling, and where they land is where they play from next",
+    "Catch and raise allies": "spend a turn summoning a creature that fights and evolves over the match",
+  },
+  "Survivors-like": {
+    "Element magic": "your weapons mix elements: oil then fire burns the whole horde",
+    "Friendly-fire chaos": "in co-op your weapons hit friends too, so spread out as the horde closes in",
+    "Destructible terrain": "raise walls or dig trenches to slow the horde, or tunnel under it and burst out",
+    "Stack and evolve items": "every level-up stacks an item, until effects chain and weapons evolve",
+    "Kill combos unlock weapons": "keep the kill streak going to unlock the next weapon; stop and it resets",
+    "Dangerous arena": "lure the horde into barrels, saws and spikes, and barricade the gaps",
+    "Evolve body parts": "each level-up grows a part, like claws, wings or a tail, and your parts are your weapons",
+    "Bash off enemies and their shots": "launch off enemies and their shots to escape when you're surrounded",
+    "Ragdoll physics": "the horde flies apart, and the bodies pile up and slow the next wave",
+    "Slow motion": "slow time when you're surrounded; kills refill it",
+    "Catch and raise allies": "tame some of the horde to fight beside you, level up and evolve",
+    "Friends damage a shared boss": "every run by you and your friends takes health off the same boss",
+    "Limited oxygen, darker the deeper": "deeper has better loot, but it's darker, the horde is bigger and your air runs out",
+  },
+  "Arena duel": {
+    "Bouncing bullets + 1-hit KO": "shots bounce around the maze and one hit ends the round, even your own shot",
+    "Possess objects": "take over a wall, barrel or turret to ambush your rival",
+    "Element magic": "mix elements into shots that change the maze: icy floors, burning corridors, electric puddles",
+    "Friendly-fire chaos": "in 2v2, every shot can hit your own partner",
+    "Destructible terrain": "shoot holes in the maze's walls to open a new line of fire",
+    "Stack and evolve items": "each round's loser picks an item, and items stack until the match ends",
+    "Kill combos unlock weapons": "win rounds in a row to unlock the next weapon",
+    "Dangerous arena": "barrels, saws and spikes hurt you both; place barricades to cut your rival off",
+    "Slow motion": "slow everything but yourself for a second to dodge a shot",
+    "Items to sabotage rivals": "grab items that freeze your rival, pull them in or swap their controls",
+  },
+  "Metroidvania": {
+    "Possess objects": "take over creatures and objects to get where your own body can't",
+    "Element magic": "each element you find opens new paths: burn vines, freeze water, power doors",
+    "Destructible terrain": "dig and smash through the map to find hidden rooms and make shortcuts",
+    "Stack and evolve items": "items you find exploring stack into a build, and copies merge into a stronger one",
+    "Dangerous arena": "saws, spikes and falling blocks guard the rooms; lure enemies into them",
+    "Bash off enemies and their shots": "launch off enemies and their shots to reach higher rooms",
+    "Steer a partner": "send a partner through gaps you can't fit, to scout and pull switches",
+    "Level editor": "players build rooms and whole maps for others to explore",
+    "Ragdoll physics": "bodies stay where they fall, so throw one onto a switch or a bed of spikes to get past",
+    "Jetpacks": "find the jetpack, then more fuel tanks, to reach higher and higher areas",
+    "Slow motion": "a power you unlock to get past fast traps and dodge bosses",
+    "Catch and raise allies": "each creature you tame has a skill that opens a new path",
+    "Solve a planet's riddle to change it": "solve each area's riddle to change it and open the way on",
+    "Limited oxygen, darker the deeper": "the map goes down; better air and light let you go deeper",
+  },
+  "Platform fighter": {
+    "Bouncing bullets + 1-hit KO": "shots bounce off platforms and one hit knocks you out, so rounds last seconds",
+    "Possess objects": "once knocked out, take over objects on the stage and keep hitting the others",
+    "Element magic": "mix elements mid-fight: soak a rival, then shock them",
+    "Friendly-fire chaos": "in team fights, every punch and shot hits your teammates too",
+    "Destructible terrain": "the stage breaks as you fight, leaving less and less to stand on",
+    "Stack and evolve items": "pick an item after each round, and items stack until the match ends",
+    "Kill combos unlock weapons": "chain hits without getting hit to unlock the next weapon",
+    "Dangerous arena": "knock rivals into saws and spikes, or barricade yourself when the barrels blow",
+    "Evolve body parts": "each round evolves a part, like long arms, wings or a tail, with its own move",
+    "Bash off enemies and their shots": "launch off rivals and their shots to get back on the stage",
+    "Level editor": "players build and share their own stages",
+    "Ragdoll physics": "wobbly fighters swing with their whole body, and a big hit takes a limb off",
+    "Jetpacks": "fight in the air, and drop when the fuel runs out",
+    "Slow motion": "a perfect dodge slows time for a free hit",
+    "Items to sabotage rivals": "grab items that trip, freeze or pull rivals off the stage",
+    "Catch and raise allies": "bring a creature that fights beside you and evolves as you land hits",
+  },
+  "Tower defence": {
+    "Element magic": "towers side by side mix elements: water next to lightning shocks a whole lane",
+    "Friendly-fire chaos": "towers can hit each other, so where you place and aim them matters",
+    "Destructible terrain": "dig or raise the ground to change the path enemies take",
+    "Stack and evolve items": "merge copies of a tower into a stronger one, and stack items on it",
+    "Dangerous arena": "traps are towers too: barrels, saws and falling blocks on the path, and barricades to hold enemies there",
+    "Evolve body parts": "your towers are creatures; spend coins to grow them claws, eyes or wings",
+    "Steer a partner": "fly a partner around the map yourself to catch what the towers miss",
+    "Level editor": "players build and share their own maps and waves",
+    "Catch and raise allies": "weaken enemies, catch them and place them as towers that level up and evolve",
+    "Friends damage a shared boss": "friends defend their own maps, and every wave beaten hurts the same boss",
+  },
+  "Platform race": {
+    "Bouncing bullets + 1-hit KO": "shots bounce along the track, and one hit puts you out of the round",
+    "Stack and evolve items": "pick-ups stack for the whole race, and copies merge into a stronger one",
+    "Dangerous arena": "set off barrels and falling blocks on the track to hit whoever's behind you",
+    "Bash off enemies and their shots": "launch off rivals and their shots to overtake them",
+    "Steer a partner": "send a partner ahead to open a shortcut, or close one on your rivals",
+    "Level editor": "players build and share their own tracks",
+    "Ragdoll physics": "trip and you tumble until you get up; lose a leg and you hop to the finish",
+    "Jetpacks": "burn fuel to fly over part of the track; when you use it decides the race",
+    "Items to sabotage rivals": "hook, freeze or block the leader until someone falls off the screen",
+  },
+  "Eat-to-grow": {
+    "Destructible terrain": "tunnel through the ground, then burst out to eat what's above",
+    "Evolve body parts": "what you eat decides what you grow: jaws, fins or spikes",
+    "Catch and raise allies": "small creatures you spare follow you, help you hunt and evolve",
+    "Limited oxygen, darker the deeper": "the best food is deep in the dark, and you have to come back up for air",
+  },
+  "Habit RPG": {
+    "Catch and raise allies": "finish habits to hatch a creature, and keep your streak to level it up and evolve it",
+    "Friends damage a shared boss": "every habit your group finishes hurts the boss; a missed one hurts the group",
+  },
+  "Point-and-click": {
+    "Possess objects": "take over objects in the room to spook people and solve the puzzle",
+    "Steer a partner": "send a partner where you can't reach, and pass items between you",
+    "Level editor": "players make and share their own puzzle rooms",
+    "Solve a planet's riddle to change it": "each planet is one puzzle, and solving it changes the whole planet",
+  },
+};
 // Twist 3 by Twist 2: none after "None"; after a twist, anything. Every twist is named, since a
 // rule leaves an option it never names free to go with anything.
 const giTwist3Fit = () => ({ None: ["None"], ...giTwistPairs(true) });
@@ -6529,6 +6655,12 @@ function badgesOf(owner, item) { return (owner && owner.badges && owner.badges[i
 const optionBadges = (list, cat, item) =>
   cat ? [...new Set([...badgesOf(cat, item), ...badgesOf(linkedList(cat), item)])] : badgesOf(list, item);
 // An option's description, if it has one.
+// A twist's description says how it works in the gameplay loop that came up (GI_HOW), unless you wrote your own.
+const twistNote = (list, c, v) => {
+  const loop = GI_MECH[v] && c.notes && c.notes[v] === GI_MECH[v] && cur && cur.picks && list.cats.find((x) => x.name === "Gameplay loop");
+  const how = loop && (GI_HOW[cur.picks[loop.id]] || {})[v];
+  return how ? `<span class="opt-note">${esc(`${GI_MECH[v].split(":")[0]}: ${how}`)}</span>` : optionNote(c, v);
+};
 const optionNote = (owner, item) => (owner && owner.notes && owner.notes[item] ? `<span class="opt-note">${esc(owner.notes[item])}</span>` : "");
 const BADGE_HUES = { Gold: 45, Diamond: 190 };
 const badgeHue = (s) => (/^\+/.test(s) ? 140 : /^[−-]/.test(s) ? 0 : BADGE_HUES[s] ?? labelHue(s));
@@ -6778,7 +6910,7 @@ function renderCombo(list) {
       const lockMark = some && !allLocked && cur.locks.has(c.id) ? `<span class="sub-lock" aria-label="Locked">${I.lock}</span>` : "";
       const body = spinning && gReels.includes(c)
         ? reelOf(c)
-        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
+        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${c.hideBadges ? "" : badgePills(optionBadges(list, c, v))}${twistNote(list, c, v)}`;
       return `<button class="combo-sub" data-act="pickCat" data-cat="${c.id}" aria-label="${esc(c.name)}" ${off}>${body}</button>`;
     }).join("");
     const firstEmpty = g.members.find((c) => !fills(c));
@@ -6807,7 +6939,7 @@ function renderCombo(list) {
     const locked = cur.locks.has(c.id);
     const val = spinning && reels.includes(c)
       ? `<span class="combo-val reel" data-cat="${c.id}"><span class="strip"><span>${esc(shownVal(cur, c, cur.picks[c.id]))}</span></span></span>`
-      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${c.pics ? "" : optionNote(c, cur.picks[c.id])}`;
+      : `${levelChips(cur, c) || valPills(c, cur.picks[c.id]) || `<span class="combo-val${isEmptyVal(c, cur.picks[c.id]) ? " empty" : ""}">${esc(shownVal(cur, c, cur.picks[c.id]))}</span>`}${c.hideBadges ? "" : badgePills(optionBadges(list, c, cur.picks[c.id]))}${c.pics ? "" : twistNote(list, c, cur.picks[c.id])}`;
     const pics = spinning && reels.includes(c) ? "" : picLinks(c, cur.picks[c.id]);
     const shine = spinning && reels.includes(c) ? "" : gold.includes(c) ? "gold" : shineOf(c, cur.picks[c.id]);
     return `
@@ -7356,7 +7488,7 @@ function renderSheet(again) {
       </div>` : "";
     const rows = o.map((it, i) => !shown.includes(it) || !hasAll(it) ? "" : `
         <button class="row compact" data-act="chooseCat" data-i="${i}">
-          <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(optionBadges(list, c, it))}${optionNote(c, it)}</span>
+          <span class="row-text"><div class="row-name">${esc(it)}</div>${badgePills(optionBadges(list, c, it))}${twistNote(list, c, it)}</span>
           ${it === cur.picks[c.id] ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
     const note = shown.length < o.length ? " Only options that go with your locked results are shown." : "";
