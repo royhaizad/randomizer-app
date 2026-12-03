@@ -506,6 +506,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     background: linear-gradient(to bottom, transparent, var(--bg) 18px);
   }
   .rollbar .btn { min-width: max-content; padding: 0 12px; white-space: nowrap; } /* one line, on narrow phones too */
+  .rollbar [data-act="reroll"] { flex: none; padding: 0 clamp(12px, 20vw - 52px, 20px); } /* as wide as its label; Copy Result takes the rest */
   .actions:has(+ .rollbar) { padding-bottom: 0; }
   .linkbtn {
     align-self: center; height: 44px; padding: 0 14px;
