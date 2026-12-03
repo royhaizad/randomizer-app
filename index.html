@@ -7016,7 +7016,7 @@ function renderSettings() {
   const row = (act, ico, name, sub, value) => `
         <button class="row" data-act="${act}">
           <span class="menu-icon">${ico}</span>
-          <span class="row-text"><div class="row-name">${name}</div><div class="row-sub">${sub}</div></span>
+          <span class="row-text"><div class="row-name">${name}</div>${sub ? `<div class="row-sub">${sub}</div>` : ""}</span>
           ${value == null ? "" : `<span class="row-value">${esc(value)}</span><span class="chev">${I.chev}</span>`}
         </button>`;
   app.innerHTML = `
@@ -7030,16 +7030,16 @@ function renderSettings() {
       <div class="group">
         <button class="row toggle" data-act="wheel" role="switch" aria-checked="${!!db.wheel}">
           <span class="menu-icon">${I.reroll}</span>
-          <span class="row-text"><div class="row-name">Wheel and Reels</div><div class="row-sub">Spin before showing the answer</div></span>
+          <span class="row-text"><div class="row-name">Wheel and Reels</div></span>
           <span class="switch" aria-hidden="true"></span>
         </button>
-        ${row("themeSheet", I.moon, "Theme", "Light or dark", theme === "auto" ? `Auto (${THEMES[document.documentElement.dataset.theme]})` : THEMES[theme])}
-        ${row("styleSheet", I.brush, "Style", "How the app looks", STYLES[style][0])}
+        ${row("themeSheet", I.moon, "Theme", "", theme === "auto" ? `Auto (${THEMES[document.documentElement.dataset.theme]})` : THEMES[theme])}
+        ${row("styleSheet", I.brush, "Style", "", STYLES[style][0])}
       </div>
       <div class="label">Lists</div>
       <div class="group">
-        ${row("newPick", I.plus, "Add a list", "New list or Multiple")}
-        ${row("openManage", I.lists, "Edit lists", "Add, rename, reorder, hide, delete", hidden ? `${hidden} hidden` : "")}
+        ${row("newPick", I.plus, "Add a list")}
+        ${row("openManage", I.lists, "Edit lists", "", hidden ? `${hidden} hidden` : "")}
       </div>
       <div class="label">Backup</div>
       <div class="group">
