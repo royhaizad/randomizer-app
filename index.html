@@ -121,7 +121,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* ---------- Shared pieces ---------- */
   .head { display: flex; align-items: center; justify-content: space-between; padding: 20px 2px 16px; }
   .head h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-  /* Home header: die logo, app name + one-line tagline, then + and menu. */
+  /* Home header: die logo, app name + one-line tagline, then Settings. */
   .head:has(.logo) { justify-content: flex-start; gap: 12px; }
   .logo {
     width: 46px; height: 46px; flex: none;
@@ -154,7 +154,8 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .search svg { flex: none; }
   .search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: var(--text); font-size: 16px; }
   .search input::placeholder { color: var(--muted); }
-  .sortbtn { height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 14px; flex: none; }
+  .sortbtn { display: flex; align-items: center; gap: 6px; flex: none; }
+  .toolbar .sortbtn { height: 44px; } /* as tall as the search box */
   .chips-row {
     display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
     margin: 0 -16px 12px; padding: 2px 16px;
@@ -348,7 +349,6 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
-  .menu-title ~ .group + .label { margin-top: 18px; }
   /* Eye: is this category visible? */
   .eyebtn { flex: none; display: grid; place-items: center; color: var(--accent); }
   .eyebtn.is-off { color: var(--muted); }
@@ -1348,7 +1348,6 @@ const PIXEL = (() => {
   const undo = `..#....... .##....... ########.. .##.....#. ..#......# .........# ........#. ...#####..`;
   const icons = {
     back: art(`.....## ....##. ...##.. ..##... .##.... ..##... ...##.. ....##. .....##`, 24),
-    more: art(`##.##.## ##.##.##`, 24),
     edit: art(pencil, 22), lists: art(pencil, 20),
     reroll: art(`..####..# .#....#.# #......## #....#### #........ #........ #.......# .#.....#. ..#####..`, 20),
     hand: art(`#.####### ......... ......... #.####### ......... ......... #.#######`, 18),
@@ -1372,7 +1371,7 @@ const PIXEL = (() => {
     image: art(`########## #........# #.##.....# #.##..#..# #....###.# #.#.####.# ##########`, 20),
     search: art(`..####... .#....#.. #......#. #......#. #......#. #......#. .#....#.. ..#####.. .......## ........#`, 18),
     moon: art(`..###.... .##...... ##....... ##....... ##......# ###....## .#######. ..#####..`, 20),
-    sliders: art(`.#...#...#. .#...#..### .#..###..#. ###..#...#. .#...#...#. .#...#...#. .#...#...#.`, 20),
+    gear: art(`....###.... .##.###.##. .#########. ..##...##.. ###.....### ###.....### ###.....### ..##...##.. .#########. .##.###.##. ....###....`, 22),
     sort: art(`..#.....#.. .###....#.. #####...#.. ..#.....#.. ..#.....#.. ..#...##### ..#....###. ..#.....#..`, 18),
     copy: art(`######... #....#... #....#... #..###### #..#....# ####....# ...#....# ...######`, 18),
     brush: art(`........## .......### ......###. .....###.. .##.###... ####.#.... ####...... .###...... ##........`, 20),
@@ -6638,7 +6637,6 @@ const ic = (paths, size = 22, width = 2) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths.split("|").map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 const I = {
   back: ic("M15 18l-6-6 6-6", 24),
-  more: ic("M5 12h.01|M12 12h.01|M19 12h.01", 24, 3),
   edit: ic("M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"),
   reroll: ic("M21 12a9 9 0 1 1-2.6-6.4L21 8|M21 3v5h-5", 20, 2.4),
   hand: ic("M8 6h13|M8 12h13|M8 18h13|M3 6h.01|M3 12h.01|M3 18h.01", 18),
@@ -6670,7 +6668,7 @@ I.chevDown = ic("M6 9l6 6 6-6", 18, 2.4);
 I.copy = ic("M11 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z|M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1", 18);
 I.brush = ic("M14.6 17.9L3.9 15|M18.4 2.6a1 1 0 1 1 3 3l-4 4a.5.5 0 0 0 0 .7l.9 1a2.4 2.4 0 0 1 0 3.4l-.9.9a.5.5 0 0 1-.7 0L8.4 7.3a.5.5 0 0 1 0-.7l.9-.9a2.4 2.4 0 0 1 3.4 0l1 .9a.5.5 0 0 0 .7 0z|M9 8c-1.8 2.7-4 3.5-6.6 4a.5.5 0 0 0-.3.8l7.3 8.8a1 1 0 0 0 1.2.2C12.7 20.4 16 16.8 16 15", 20);
 I.moon = ic("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", 20);
-I.sliders = ic("M4 21v-7|M4 10V3|M12 21v-9|M12 8V3|M20 21v-5|M20 12V3|M1 14h6|M9 8h6|M17 16h6", 20);
+I.gear = ic("M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z|M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", 22);
 I.sort = ic("M7 4v16|M3 8l4-4 4 4|M17 20V4|M13 16l4 4 4-4", 18);
 
 // Labels: your own tags on a list (e.g. "Food", "Weekend"), shown as little
@@ -6832,7 +6830,7 @@ function renderHome() {
           <h1>Randomizer</h1>
           <p class="tagline">Tap a list, get an answer.</p>
         </div>
-        <button class="iconbtn" data-act="menu" aria-label="Menu">${I.more}</button>
+        <button class="iconbtn" data-act="settings" aria-label="Settings">${I.gear}</button>
       </header>
       ${db.lists.length ? `
       <div class="toolbar">
@@ -7262,7 +7260,7 @@ dressIcons();
 deviceDark.addEventListener("change", () => route().view === "settings" && render()); // "Auto (Dark)"
 
 // Every app-wide setting in one place, the ones you'd change most often first. All but the look can
-// also be changed where they're used (result screen, Home, Menu). A list's own are in Edit lists.
+// also be changed where they're used (Home). A list's own are in Edit lists.
 function renderSettings() {
   const hidden = db.lists.filter((l) => l.off).length;
   const row = (act, ico, name, sub, value) => `
@@ -7294,6 +7292,7 @@ function renderSettings() {
       </div>
       <div class="label">Lists</div>
       <div class="group">
+        ${row("newPick", I.plus, "Add a list", "New list or Multiple")}
         ${row("openManage", I.lists, "Edit lists", "Add, rename, reorder, hide, delete", hidden ? `${hidden} hidden` : "")}
       </div>
       <div class="label">Backup</div>
@@ -7339,25 +7338,7 @@ function renderSheet(again) {
   if (!kind) { el.hidden = true; el.innerHTML = ""; return; }
 
   let body = "";
-  if (kind === "menu") {
-    body = `
-      <h2 class="sheet-title menu-title">Menu</h2>
-      <div class="label">Lists</div>
-      <div class="group">
-        <button class="row" data-act="menuNew"><span class="menu-icon">${I.plus}</span><span class="row-text"><div class="row-name">Add a list</div><div class="row-sub">New list or Multiple</div></span></button>
-        <button class="row" data-act="manage"><span class="menu-icon">${I.lists}</span><span class="row-text"><div class="row-name">Edit lists</div><div class="row-sub">Add, rename, reorder, hide, delete</div></span></button>
-      </div>
-      <div class="label">Backup</div>
-      <div class="group">
-        <button class="row" data-act="export"><span class="menu-icon">${I.download}</span><span class="row-text"><div class="row-name">Back up</div><div class="row-sub">Save a backup file to Downloads</div></span></button>
-        <button class="row" data-act="import"><span class="menu-icon">${I.upload}</span><span class="row-text"><div class="row-name">Restore from backup</div><div class="row-sub">Replace lists with a backup file</div></span></button>
-      </div>
-      <div class="label">App</div>
-      <div class="group">
-        <button class="row" data-act="settings"><span class="menu-icon">${I.sliders}</span><span class="row-text"><div class="row-name">Settings</div><div class="row-sub">Wheel, theme, style, backup</div></span></button>
-      </div>
-      <p class="foot">Your lists are saved on this phone only.<br>Back up now and then.</p>`;
-  } else if (kind === "pick") {
+  if (kind === "pick") {
     const list = cur && findList(cur.id);
     if (!list) return noSheet();
     const rows = activeItems(list).map((it, i) => `
@@ -7570,6 +7551,7 @@ function renderSheet(again) {
     body = `<h2 class="sheet-title">Link a list</h2><p class="hint">Its options are used in this category and stay in sync when you edit that list.</p><div class="group">${rows}</div>`;
   }
 
+  if (!body) return noSheet(); // a sheet from an older version, after a reload
   el.innerHTML = `
     <div class="backdrop${again ? " still" : ""}" data-act="closeSheet"></div>
     <div class="panel${again ? " still" : ""}" role="dialog" aria-modal="true">
@@ -7607,7 +7589,6 @@ function uniqueName(name, exceptId) {
 const actions = {
   open: (el) => go("/list/" + el.dataset.id),
   openEdit: (el) => go("/edit/" + el.dataset.id),
-  menu: () => openSheet("menu"),
   back: () => {
     // Don't lose an item that was typed but not yet added.
     const add = $("#addInput"), r = route();
@@ -7736,17 +7717,8 @@ const actions = {
     closeSheet();
   },
 
-  manage: () => {
-    // Swap the open menu for the Edit lists screen, so Back returns home.
-    history.replaceState({ d: depth() }, "", "#/manage");
-    render();
-  },
   openManage: () => go("/manage"),
-  settings: () => {
-    // Same for the Settings screen.
-    history.replaceState({ d: depth() }, "", "#/settings");
-    render();
-  },
+  settings: () => go("/settings"),
   listActive: (el) => {
     // Hidden lists stay out of Home and its search; they're only here in Edit lists.
     const l = findList(el.dataset.id);
@@ -7843,11 +7815,6 @@ const actions = {
     closeSheet();
   },
   newPick: () => openSheet("new"),
-  // Swap the open menu for the "New randomizer" sheet, so Back returns home.
-  menuNew: () => {
-    history.replaceState({ d: depth(), sheet: "new" }, "", location.hash);
-    render();
-  },
   newList: (el) => {
     const l = el.dataset.type === "multi"
       ? { id: uid(), name: uniqueName("New multiple"), emoji: MULTI_EMOJI, type: "multi", cats: [], created: Date.now() }
@@ -7930,15 +7897,8 @@ const actions = {
     closeSheet();
   },
 
-  // From the Menu (close it) or from Settings (stay there).
-  export: () => {
-    if (shownSheet) closeSheet();
-    exportBackup();
-  },
-  import: () => {
-    $("#file").click();
-    if (shownSheet) closeSheet();
-  },
+  export: () => exportBackup(),
+  import: () => $("#file").click(),
 };
 
 // Save a list's labels, then redraw its edit screen and the open Labels sheet.
