@@ -134,6 +134,9 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .head-text { flex: 1; min-width: 0; }
   .tagline { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .head:has(.logo) > .iconbtn { margin-right: -6px; }
+  /* Settings and Edit lists: Back sits where the other screens have it. */
+  .head > .iconbtn:first-child { margin: -4px 6px -4px -8px; }
+  .head > .iconbtn:first-child + h1 { flex: 1; min-width: 0; }
 
   /* Home: the header, search and chips stay at the top while the lists scroll under them
      (not on very short screens, where they'd cover most of it). */
@@ -6990,6 +6993,7 @@ function renderManage() {
   app.innerHTML = `
     <main class="view">
       <header class="head">
+        <button class="iconbtn" data-act="done" aria-label="Back">${I.back}</button>
         <h1>Edit lists</h1>
         <button class="pill" data-act="done">Done</button>
       </header>
@@ -7019,6 +7023,7 @@ function renderSettings() {
   app.innerHTML = `
     <main class="view settings">
       <header class="head">
+        <button class="iconbtn" data-act="done" aria-label="Back">${I.back}</button>
         <h1>Settings</h1>
         <button class="pill" data-act="done">Done</button>
       </header>
