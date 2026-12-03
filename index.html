@@ -342,6 +342,10 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .sub-split > span:last-child { flex: none; }
   .chev { color: var(--muted); opacity: 0.6; display: grid; }
   .check { color: var(--accent); display: grid; flex: none; }
+  /* styles.webp: a screenshot of each style, in the order of STYLES, light above dark. */
+  .look-pic { flex: none; width: 96px; aspect-ratio: 27 / 19; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); background: url("styles.webp") calc(var(--i) * 100% / 7) 0 / 800% 200%; }
+  [data-theme="dark"] .look-pic { background-position-y: 100%; }
+  :is([data-style="neo"], [data-style="pixel"]) .look-pic { border-radius: 0; }
 
   .hint { font-size: 14px; color: var(--muted); margin: 0 2px 14px; line-height: 1.45; }
 
@@ -7906,8 +7910,9 @@ function renderSheet(again) {
         </button>`).join("");
     body = `<h2 class="sheet-title">Theme</h2><div class="group">${rows}</div>`;
   } else if (kind === "style") {
-    const rows = Object.entries(STYLES).map(([v, [name, sub]]) => `
+    const rows = Object.entries(STYLES).map(([v, [name, sub]], i) => `
         <button class="row compact" data-act="setStyle" data-v="${v}">
+          <span class="look-pic" style="--i:${i}" aria-hidden="true"></span>
           <span class="row-text"><div class="row-name">${name}</div><div class="row-sub">${sub}</div></span>
           ${style === v ? `<span class="check">${I.check}</span>` : ""}
         </button>`).join("");
