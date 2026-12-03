@@ -2737,7 +2737,7 @@ const FB_FIT = (() => {
     "Fridge magnet": all,
     "Mousepad": all,
     "Phone / tablet / laptop case": all,
-    "TnG / debit / credit card": all,
+    "TnG / debit / credit card sticker": all,
     "Tufting rug": all,
     "Keycap": all,
     "T-shirt": all,
@@ -6422,6 +6422,16 @@ function load() {
     }
   }
   d.noMobileWeb = true;
+  // Once: the card output is a sticker for the card.
+  if (!d.cardSticker) {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), was = "TnG / debit / credit card", now = was + " sticker";
+    const c = l.cats && l.cats.find((x) => x.name === "Output"), i = c ? c.items.indexOf(was) : -1;
+    if (i >= 0 && !c.items.includes(now)) {
+      c.items[i] = now;
+      renameOption(l, c, was, now);
+    }
+  }
+  d.cardSticker = true;
   // What to Watch, after Order mamak. It comes back if deleted.
   if (!d.lists.some((l) => l.name === WATCH.name)) {
     const at = d.lists.findIndex((l) => l.name === MAMAK.name);
