@@ -359,6 +359,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   /* Settings: the current choice, at the end of a row */
   .row-value { flex: none; max-width: 40%; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .settings .group { margin-bottom: 24px; }
+  .settings .row-name { white-space: normal; } /* a long name wraps on the smallest phones */
   /* Eye: is this category visible? */
   .eyebtn { flex: none; display: grid; place-items: center; color: var(--accent); }
   .eyebtn.is-off { color: var(--muted); }
@@ -7030,7 +7031,7 @@ function renderSettings() {
       <div class="group">
         <button class="row toggle" data-act="wheel" role="switch" aria-checked="${!!db.wheel}">
           <span class="menu-icon">${I.reroll}</span>
-          <span class="row-text"><div class="row-name">Wheel and Reels</div></span>
+          <span class="row-text"><div class="row-name">Animation when rolling</div></span>
           <span class="switch" aria-hidden="true"></span>
         </button>
         ${row("themeSheet", I.moon, "Theme", "", theme === "auto" ? `Auto (${THEMES[document.documentElement.dataset.theme]})` : THEMES[theme])}
