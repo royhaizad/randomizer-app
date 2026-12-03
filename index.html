@@ -492,7 +492,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .combo-main { flex: 1; min-width: 0; display: block; padding: 14px 6px 14px 18px; background: none; border: 0; text-align: left; }
   .combo-main:active { background: var(--surface-2); }
   .combo-cat { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .combo-val { display: block; margin-top: 3px; font-size: clamp(19px, 5.2vw, 22px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+  .combo-val { display: block; margin-top: 3px; font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
   .lockbtn { color: var(--muted); }
   .combo-row .grip { margin-left: -4px; }
   .combo-row.locked .lockbtn { color: var(--accent); }
@@ -524,7 +524,6 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
   }
   :where([data-theme="dark"]) .combo-sub + .combo-sub::before { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 5px, transparent 5px 9px); }
-  .combo-val.sub { font-size: clamp(17px, 4.6vw, 19px); }
   .sub-lock { display: inline-block; margin-left: 6px; vertical-align: -1px; color: var(--accent); }
   .sub-lock svg { width: 15px; height: 15px; }
   .combo-add { margin: 4px 0 0 -2px; padding: 4px 2px; background: none; border: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
@@ -6705,12 +6704,12 @@ function renderCombo(list) {
       const lockMark = some && !allLocked && cur.locks.has(c.id) ? `<span class="sub-lock" aria-label="Locked">${I.lock}</span>` : "";
       const body = spinning && gReels.includes(c)
         ? reelOf(c)
-        : `<span class="combo-val sub${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
+        : `<span class="combo-val${isEmptyVal(c, v) ? " empty" : ""}">${esc(shownVal(cur, c, v))}${lockMark}</span>${badgePills(optionBadges(list, c, v))}${optionNote(c, v)}`;
       return `<button class="combo-sub" data-act="pickCat" data-cat="${c.id}" aria-label="${esc(c.name)}" ${off}>${body}</button>`;
     }).join("");
     const firstEmpty = g.members.find((c) => !fills(c));
     const none = !seen.length
-      ? `<button class="combo-sub" data-act="pickCat" data-cat="${g.members[0].id}" ${off}><span class="combo-val sub empty">-</span><span class="opt-note">No ${esc(g.name.toLowerCase())}</span></button>` : "";
+      ? `<button class="combo-sub" data-act="pickCat" data-cat="${g.members[0].id}" ${off}><span class="combo-val empty">-</span><span class="opt-note">No ${esc(g.name.toLowerCase())}</span></button>` : "";
     const add = !spinning && seen.length && firstEmpty ? `<button class="combo-add" data-act="pickCat" data-cat="${firstEmpty.id}">+ Add</button>` : "";
     const n = catOptions(g.members[0]).length;
     return `
