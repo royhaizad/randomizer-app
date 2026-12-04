@@ -36,8 +36,8 @@ jobs:
         with: { ref: adam, path: site/adam }
       - uses: actions/checkout@v4
         with: { ref: default, path: site/default }
-      - name: Leave out git files
-        run: rm -rf site/.git site/.github site/*/.git site/*/.github
+      - name: Leave out git files and notes
+        run: rm -rf site/.git site/.github site/*/.git site/*/.github site/CLAUDE.md site/*/CLAUDE.md site/docs site/*/docs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
