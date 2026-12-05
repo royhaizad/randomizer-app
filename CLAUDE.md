@@ -3,7 +3,7 @@
 ## Parallel mode
 More than one Claude session pushes to this repo at the same time. Never undo another session's work.
 
-1. **Before any task that changes code or files:** fetch origin and merge `origin/roy` into local `roy`. Skip this for questions and chat. Never reset, discard or overwrite local work.
+1. **Before any task that changes code or files:** fetch origin and merge `origin/roy` into local `roy`, in the same command as your first step. Skip this for questions and chat. Never reset, discard or overwrite local work.
 2. **Push only to the branches the user names.** "push all" means roy, main, adam and default.
 3. **Before each push:** fetch that branch, merge it in, test, then push. Never force-push. Never rebase or reset pushed commits.
 4. **Copying to main, adam or default:** bring only the new change (cherry-pick or merge). Keep each branch's own label, offline cache name and starting lists.
