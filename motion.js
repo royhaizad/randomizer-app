@@ -5,10 +5,15 @@
 (() => {
   if (!window.gsap) return;
   if (window.SplitText) gsap.registerPlugin(SplitText);
+  gsap.ticker.lagSmoothing(0); // always real time: a slow phone skips frames instead of playing in slow motion
 
-  let on = false, hover = false;
+  const live = new Set(); // what's moving on the current screen
+  let on = false, wanted = false, hover = false;
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => { on = true; return () => { on = false; settle(); }; });
+  mm.add("(prefers-reduced-motion: no-preference)", () => { wanted = true; check(); return () => { wanted = false; check(); }; });
+  // Out of sight, a browser barely runs animations: everything is simply in place when you come back.
+  function check() { on = wanted && !document.hidden; if (!on) settle(); }
+  document.addEventListener("visibilitychange", check);
   mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => { hover = true; return () => { hover = false; }; });
 
   /* ---------- Helpers ---------- */
@@ -18,7 +23,6 @@
   // Pixel Art moves in steps, like its wheel and reels.
   const ease = (e) => (look() === "pixel" ? "steps(8)" : e);
   const CLEAR = "transform,translate,rotate,scale,transformOrigin,transition,opacity";
-  const live = new Set(); // what's moving on the current screen
   const keep = (t) => { live.add(t); t.eventCallback("onComplete", () => live.delete(t)); return t; };
   // From `vars` to how the CSS has it. Opacity, not visibility: a button can be tapped while it arrives.
   function enter(els, vars) {
@@ -188,9 +192,12 @@
       // What's still on its way in doesn't make the page longer or wider.
       app().style.overflow = "clip";
       clearTimeout(clip);
-      clip = setTimeout(() => { app().style.overflow = ""; }, 2000);
       onScroll(rowsOf().filter((el) => !seen(el)));
+      gsap.ticker.tick(); // start from now, not from before the screen was drawn
       (screens[r.view] || screens.home)(dir, was);
+      // Whatever happens to the animations, the screen is whole by then.
+      const mine = [...live];
+      clip = setTimeout(() => { app().style.overflow = ""; mine.forEach((t) => live.has(t) && t.progress(1)); }, 2600);
     },
     settle,
 
