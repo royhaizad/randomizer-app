@@ -6399,7 +6399,7 @@ const activeItems = (list) => list.items.filter((it) => !isOffItem(list, it));
 function roll(list) {
   const p = activeItems(list);
   cur.item = p.length ? weighted(p, (it) => weightOf([list], it)) : null;
-  cur.spin = animates(list);
+  cur.spin = !!db.wheel;
   record(list);
 }
 
@@ -6446,7 +6446,7 @@ function rollCombo(list, keepValid) {
   cur.before = before;
   cur.picks = picks;
   rollLevels(list, !keepValid);
-  cur.spin = !keepValid && animates(list);
+  cur.spin = !keepValid && !!db.wheel;
   record(list);
 }
 // Categories in play: switched on (`off` is set in Edit) and with something to pick.
@@ -7112,13 +7112,12 @@ function listLabelHue(s) {
 }
 const labelPill = (s) => `<span class="pill-label" style="--h:${listLabelHue(s)}">${esc(s)}</span>`;
 const allLabels = (lists = db.lists) => [...new Set(lists.flatMap((l) => l.labels || []))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
-// Whether a list's rolls are animated: its own switch in Edit, or else the one in Settings.
-const animates = (l) => (typeof l.wheel === "boolean" ? l.wheel : !!db.wheel);
-const wheelField = (l) => `
+// The same switch as in Settings, also in Edit: it's for every list.
+const wheelField = () => `
       <div class="group stack">
-        <button class="row toggle" data-act="listWheel" role="switch" aria-checked="${animates(l)}">
+        <button class="row toggle" data-act="wheel" role="switch" aria-checked="${!!db.wheel}">
           <span class="menu-icon">${I.reroll}</span>
-          <span class="row-text"><div class="row-name">Animation when rolling</div></span>
+          <span class="row-text"><div class="row-name">Animation when rolling</div><div class="row-sub">For all lists</div></span>
           <span class="switch" aria-hidden="true"></span>
         </button>
       </div>`;
@@ -7517,11 +7516,11 @@ ${undoBtns()}
       </div>
       <textarea class="input desc-in" data-field="description" rows="1" placeholder="Add a description…" aria-label="Description">${esc(list.description || "")}</textarea>
       ${labelsField(list)}
+${wheelField()}
       <hr class="divider">
       <div class="label">Items · <span id="itemCount">${list.items.length}</span>${f.on ? ` · ${f.n} shown` : ""}</div>
       ${f.html}
       ${list.items.length ? (f.n ? `<div class="group"${f.on ? "" : ' data-sort="items"'}>${items}</div>` : `<p class="hint filter-none">No item has all of these labels.</p>`) : `<p class="hint">No items yet. Add your first one below.</p>`}
-${wheelField(list)}
       <button class="dangerbtn" data-act="deleteList">Delete this list</button>
       <form class="addbar" data-form="add">
         <input class="input" id="addInput" placeholder="Add an item…" enterkeyhint="send" autocomplete="off">
@@ -7612,13 +7611,13 @@ ${undoBtns()}
       </div>
       <textarea class="input desc-in" data-field="description" rows="1" placeholder="Add a description…" aria-label="Description">${esc(list.description || "")}</textarea>
       ${labelsField(list)}
+${wheelField()}
       <hr class="divider">
       <div class="label">Categories · ${list.cats.length}</div>
       ${list.cats.length
         ? `<div class="group" data-sort="cats">${rows}</div>`
         : `<p class="hint">No categories yet. Each category gives one result per roll.</p>`}
       ${list.cats.length ? `<p class="hint group-hint">Tap the eye to hide a category and leave it out of the roll.</p>` : ""}
-${wheelField(list)}
       <button class="btn ghost" data-act="addCat">+ Add category</button>
       <button class="dangerbtn" data-act="deleteList">Delete this multiple</button>
     </main>`;
@@ -8175,15 +8174,8 @@ const actions = {
     db.wheel = !db.wheel;
     save();
     el.setAttribute("aria-checked", db.wheel);
-    $("[data-act=discardSettings]").setAttribute("aria-disabled", !settingsChanges().length);
-  },
-  // Back to the same as Settings, the list follows Settings again.
-  listWheel: (el) => {
-    const list = currentList(), on = !animates(list);
-    if (on === !!db.wheel) delete list.wheel;
-    else list.wheel = on;
-    save();
-    el.setAttribute("aria-checked", on);
+    const discard = $("[data-act=discardSettings]"); // not in Edit
+    if (discard) discard.setAttribute("aria-disabled", !settingsChanges().length);
   },
   discardSettings: async () => {
     if (!(await ask("Discard changes?", "", "Discard", { lines: settingsChanges(), no: "Keep", swap: true }))) return;
@@ -8801,7 +8793,6 @@ function exportBackup() {
     const extra = {
       ...(l.emoji && { emoji: l.emoji }), // the icon (an uploaded image goes in `image`)
       ...(l.off && { off: true }),
-      ...(typeof l.wheel === "boolean" && { wheel: l.wheel }),
       ...(l.description && { description: l.description }),
       ...(l.labels && { labels: l.labels }),
       ...(l.badges && { badges: l.badges }),
@@ -8894,7 +8885,6 @@ $("#file").addEventListener("change", async (e) => {
     if (!multi && !Array.isArray(v) && cleanWeights(v.weights)) list.weights = cleanWeights(v.weights);
     if (!multi && !Array.isArray(v) && Array.isArray(v.offItems) && v.offItems.length) list.offItems = clean(v.offItems);
     if (Array.isArray(v) ? prev && prev.off : v.off === true) list.off = true;
-    if (!Array.isArray(v) && typeof v.wheel === "boolean") list.wheel = v.wheel;
     list.created = prev ? prev.created : Date.now() + i; // keeps the backup's order for "Date created"
     return list;
   });
