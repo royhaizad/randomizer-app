@@ -258,7 +258,7 @@
     filterLabel: ["", { scale: 0.75, ease: "elastic.out(1, 0.5)" }],
     badgeSheet: ["svg", { rotation: 40 }],
     ...Object.fromEntries(["itemActive", "catActive", "listActive", "toggleHide"].map((a) => [a, [".eyebtn svg", { scaleY: 0.1, duration: 0.6 }]])),
-    ...Object.fromEntries(["wheel", "listWheel"].map((a) => [a, [".switch", { scale: 0.7, ease: "elastic.out(1, 0.5)" }]])),
+    wheel: [".switch", { scale: 0.7, ease: "elastic.out(1, 0.5)" }],
   };
   document.addEventListener("click", (e) => {
     const el = on && e.target.closest("[data-act]");
