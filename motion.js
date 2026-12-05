@@ -110,15 +110,8 @@
       const rows = rowsOf().filter(seen);
       enter(rows, { x: (i) => (i % 2 ? 100 : -100), opacity: 0, duration: 0.8, stagger: spread(rows, 0.05, 0.35), ease: "power4.out" });
     },
-    // Each group tips up like a card.
-    settings(dir) {
-      topbar(dir);
-      enter($$(".view > .label"), { x: -50, opacity: 0, stagger: 0.12 });
-      enter($$(".view > .group"), { y: 90, rotationX: look() === "pixel" ? 0 : -50, transformPerspective: 700, transformOrigin: "50% 0", opacity: 0, duration: 0.9, stagger: 0.12, ease: "back.out(1.2)" });
-      enter($$(".menu-icon"), { scale: 0, rotation: -90, delay: 0.25, duration: 0.8, stagger: 0.07, ease: "back.out(2)" });
-      enter($$(".foot"), { opacity: 0, delay: 0.5 });
-      bottomBar($$(".fabs > *"), 0.3);
-    },
+    // Settings is simply there.
+    settings() {},
   };
   screens.cat = screens.edit;
   function topbar(dir) {
