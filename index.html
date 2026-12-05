@@ -1392,6 +1392,10 @@ html[data-style][data-style] {
 <input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
 <input type="file" id="imgFile" accept="image/*" hidden>
 
+<!-- Animations: GSAP (gsap.com, 3.15.1) and what the app does with it. -->
+<script src="gsap.min.js"></script>
+<script src="SplitText.min.js"></script>
+<script src="motion.js"></script>
 <script>
 /* =========================================================
    Pixel Art style: hand-drawn icons, emoji redrawn as 16×16 sprites, and the wheel, reels,
@@ -7155,7 +7159,11 @@ const icon = (l) => (!l.image && PIXEL.isOn() && l.emoji && PIXEL.sprite(l.emoji
 const emojiBox = (l) => `<span class="emoji">${icon(l)}${isMulti(l) ? `<span class="badge" aria-label="Multiple">${I.layersSm}</span>` : ""}</span>`;
 const grip = () => `<span class="grip" aria-hidden="true">${I.grip}</span>`;
 
+// The animations are in motion.js. The app works the same without them.
+const fx = (what, ...a) => window.motion && motion[what](...a);
+
 function render() {
+  fx("before");
   const r = route();
   if (["home", "manage", "settings"].includes(r.view)) cur = null;
 
@@ -7180,6 +7188,7 @@ function render() {
     settingsStart = null;
     renderHome();
   }
+  fx("after", r, depth());
   renderSheet();
 }
 
@@ -7783,7 +7792,7 @@ function renderSheet(again) {
   const keepScroll = again ? sheetScrollers().map((x) => x.scrollTop) : [];
   shownSheet = kind || null;
   document.body.style.overflow = kind ? "hidden" : "";
-  if (!kind) { el.hidden = true; el.innerHTML = ""; return; }
+  if (!kind) { fx("sheetOut", el); el.hidden = true; el.innerHTML = ""; return; }
 
   let body = "";
   if (kind === "pick") {
@@ -8005,6 +8014,7 @@ function renderSheet(again) {
     </div>`;
   el.hidden = false;
   sheetScrollers().forEach((x, i) => { x.scrollTop = keepScroll[i] || 0; });
+  if (!again) fx("sheetIn", el);
 }
 
 /* =========================================================
@@ -8477,7 +8487,7 @@ function autoGrow(el) {
 }
 document.addEventListener("input", (e) => {
   if (e.target.classList.contains("desc-in")) autoGrow(e.target);
-  if (e.target.id === "search") { homeQuery = e.target.value; fillHomeList(); scrollTo(0, 0); }
+  if (e.target.id === "search") { homeQuery = e.target.value; fx("before"); fillHomeList(); fx("after", route(), depth()); scrollTo(0, 0); }
 });
 
 document.addEventListener("keydown", (e) => {
@@ -8580,6 +8590,7 @@ function endPointer(e) {
 }
 
 function startDrag(row, pointerId, x, y) {
+  fx("settle");
   const group = row.parentElement;
   const rows = [...group.children];
   const from = rows.indexOf(row);
@@ -8899,6 +8910,7 @@ const asDataUrl = async (url) => {
   return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
 };
 async function resultImage(list) {
+  fx("settle");
   const W = 420, root = document.documentElement;
   const result = $(isMulti(list) ? ".combo" : ".stage").cloneNode(true);
   result.querySelectorAll(".combo-count, .lockbtn, .grip, .combo-add, .sub-lock").forEach((el) => el.remove());
@@ -8989,6 +9001,7 @@ function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
   t.classList.add("show");
+  fx("toast", t);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
 }
