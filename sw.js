@@ -6,7 +6,7 @@ const FILES = [
   ...['plus-jakarta-sans', 'urbanist', 'archivo', 'press-start-2p', 'jersey-10', 'outfit', 'fredoka',
     'mr-dafoe', 'chakra-petch-400', 'chakra-petch-500', 'chakra-petch-600', 'chakra-petch-700', 'chakra-petch-700-italic', 'caveat-brush', 'patrick-hand']
     .map((f) => `./fonts/${f}-latin.woff2`),
-  './styles.webp', './gsap.min.js', './SplitText.min.js', './motion.js',
+  './styles.webp', './gsap.min.js', './motion.js',
 ];
 
 self.addEventListener('install', (e) => {
