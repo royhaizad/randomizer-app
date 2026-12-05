@@ -59,7 +59,7 @@
   const rowsOf = () => $$(".group:not(.stack) > *");
   // What a screen is made of, top to bottom. Rows in a box come in one by one; the box stays.
   const CONTENT = [
-    ".head > *", ".topbar > *", ".toolbar > *", ".chips-row", ".list-total", ".no-match", ".view > .hint",
+    ".head > *", ".topbar > *", ".toolbar > *", ".chips-row", ".list-total", ".no-match", ".view > .hint", ".home-top > .hint",
     ".name-row", ".desc-in", ".view > .label", ".labels-in", ".view > .stack", ".divider", ".pick-filter",
     ".group-hint", ".view > .btn.ghost", ".dangerbtn", ".actions", ".combo-stage > .linkbtn",
   ].join(", ");
