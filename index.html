@@ -63,7 +63,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     --accent: #07809D;
     --accent-ink: #FFFFFF;
     --accent-soft: rgba(8, 145, 178, 0.10);
-    --accent-text: #066E87; /* the accent as text: darker than the fill so it reads on tints */
+    --accent-text: var(--accent); /* the accent as text: a style can make it darker than the fill */
     --glow: 0 6px 20px rgba(8, 145, 178, 0.25);
     --text-glow: none;
     --danger: #C42020;
@@ -74,6 +74,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     --gold-hi: #E0A100;
     color-scheme: light;
   }
+  html:not([data-style]) { --accent-text: #066E87; } /* O.G. light: darker than the fill so it reads on tints */
   /* ---------- Design tokens (dark) ---------- */
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -942,13 +943,13 @@ html[data-style="neu"][data-style] {
 html[data-style="neo"][data-style] {
   --f-body: "Archivo", sans-serif; --f-display: "Archivo", sans-serif;
   --bg: #FFF3DC; --surface: #FFFFFF; --surface-2: #FFE98A; --line: #111111; --ink: #111111; --sh: #111111;
-  --text: #111111; --muted: #4A4438; --accent: #FF90E8; --accent-ink: #111111; --accent-soft: #FFE98A;
+  --text: #111111; --muted: #4A4438; --accent: #FF90E8; --accent-text: #B5127F; --accent-ink: #111111; --accent-soft: #FFE98A;
   --danger: #D81E17; --glow: none; --text-glow: none; --shadow: 5px 5px 0 var(--sh); --lift: 8px 8px 0 var(--sh);
   --band: #FFC900; --band-ink: #111111; --page: #FFF3DC; --radius: 0px;
   --w1: #FF5A36; --w2: #FFC900; --w3: #90A8ED; --w4: #FF90E8; --w5: #23C5A5; --w6: #FFFFFF;
   &[data-theme="dark"] {
     --bg: #17150F; --surface: #221F17; --surface-2: #3A3424; --line: #FFF3DC; --ink: #FFF3DC; --sh: #FF90E8;
-    --text: #FFF3DC; --muted: #C7BC9F; --accent: #FFC900; --accent-soft: #3A3424; --danger: #FF7A5C;
+    --text: #FFF3DC; --muted: #C7BC9F; --accent: #FFC900; --accent-text: var(--accent); --accent-soft: #3A3424; --danger: #FF7A5C;
     --band: #5B3DF5; --band-ink: #FFF3DC; --page: #17150F;
   }
   .head h1, .answer, .sheet-title, .gold-title { font-weight: 900; font-stretch: 125%; letter-spacing: -0.04em; }
