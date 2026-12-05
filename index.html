@@ -137,7 +137,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
   .head > .iconbtn:first-child { margin: -4px 6px -4px -8px; }
   .head > .iconbtn:first-child + h1 { flex: 1; min-width: 0; }
 
-  /* Home: the header, search and chips stay at the top while the lists scroll under them
+  /* Home and Edit lists: the header, search and chips (or the hint) stay at the top while the lists scroll under them
      (not on very short screens, where they'd cover most of it). */
   .home-top {
     margin: calc(-1 * env(safe-area-inset-top)) -16px 0;
@@ -7985,14 +7985,16 @@ function renderManage() {
 
   app.innerHTML = `
     <main class="view">
+      <div class="home-top">
       <header class="head">
         <button class="iconbtn" data-act="done" aria-label="Back">${I.back}</button>
         <h1>Edit lists</h1>
         <button class="pill" data-act="done">Done</button>
       </header>
       <p class="hint">Tap a list to edit its name, description and items. Drag a list to reorder. Tap the eye to hide it from Home.</p>
+      </div>
       ${n ? `<div class="group" data-sort="lists">${rows}</div>` : ""}
-      <button class="btn ghost" data-act="newPick">+ New list</button>
+      <button class="fab" data-act="newPick"><span class="fab-plus">${I.plus}Add a List</span><span class="fab-trash">${I.trash}</span></button>
     </main>`;
 }
 
