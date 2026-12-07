@@ -727,7 +727,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     width: 36px; height: 44px; flex: none;
     display: grid; place-items: center;
     color: var(--muted); opacity: 0.7;
-    touch-action: none; cursor: grab;
+    touch-action: manipulation; cursor: grab;
   }
   .row .grip { margin-right: -8px; }
   .item-row .grip { margin-left: -12px; }
@@ -8581,8 +8581,8 @@ document.addEventListener("submit", (e) => {
 
 /* =========================================================
    6b. Drag to reorder
-   Lists: drag the ⋮⋮ handle, or press and hold a row.
-   Items: drag the ⋮⋮ handle (holding a text field selects text).
+   Lists: press and hold the ⋮⋮ handle or a row, then drag.
+   Items: press and hold the ⋮⋮ handle, then drag (holding a text field selects text).
    ========================================================= */
 const HOLD_MS = 400;
 let hold = null;          // waiting for a long-press to finish
@@ -8593,8 +8593,9 @@ document.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || drag) return;
   const row = e.target.closest("[data-sort] > *");
   if (!row) return;
-  if (e.target.closest(".grip")) { e.preventDefault(); startDrag(row, e.pointerId, e.clientX, e.clientY); return; }
-  if (!["lists", "cats", "combo"].includes(row.parentElement.dataset.sort) || e.target.closest(".eyebtn")) return;
+  // The ⋮⋮ handle lifts the row after a press and hold too, so a quick swipe over it still scrolls.
+  const onGrip = !!e.target.closest(".grip");
+  if (!onGrip && (!["lists", "cats", "combo"].includes(row.parentElement.dataset.sort) || e.target.closest(".eyebtn"))) return;
   const h = { row, id: e.pointerId, x: e.clientX, y: e.clientY };
   h.timer = setTimeout(() => { hold = null; startDrag(h.row, h.id, h.x, h.y); }, HOLD_MS);
   hold = h;
