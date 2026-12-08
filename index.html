@@ -731,7 +731,7 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     width: 36px; height: 44px; flex: none;
     display: grid; place-items: center;
     color: var(--muted); opacity: 0.7;
-    touch-action: none; cursor: grab;
+    touch-action: manipulation; cursor: grab;
   }
   .row .grip { margin-right: -8px; }
   .item-row .grip { margin-left: -12px; }
@@ -1991,6 +1991,9 @@ const GI_TWIST_CAMS = {
   "Limited oxygen, darker the deeper": ["2D side-scrolling", "3D side-scrolling"],
   "Destructible terrain": ["Top-down", "2D side-scrolling", "3D side-scrolling"],
   "Ragdoll physics": ["2D side-scrolling", "3D side-scrolling", "Third person", "UI only"],
+  // UI only has no game world: no objects to possess, no partner to steer.
+  "Possess objects": ["Top-down", "2D side-scrolling", "3D side-scrolling", "Third person"],
+  "Steer a partner": ["Top-down", "2D side-scrolling", "3D side-scrolling", "Third person"],
 };
 const giTwistByCam = (none) => Object.fromEntries(Object.keys(GI_LOOP_BY_CAM).map((cam) =>
   [cam, [...(none ? ["None"] : []), ...Object.keys(GI_MECH).filter((t) => !GI_TWIST_CAMS[t] || GI_TWIST_CAMS[t].includes(cam))]]));
@@ -3670,6 +3673,27 @@ const ABILITY_TYPES = Object.fromEntries(Object.entries({
 }).flatMap(([types, names]) => names.split(", ").map((n) => [n, types.split(", ")])));
 POKEMON_FIT["Hidden Ability"].Type = Object.fromEntries(POKEMON.cats.Type.map((t) => [t,
   POKEMON.cats["Hidden Ability"].filter((a) => !ABILITY_TYPES[a] || t.split(" · ").some((x) => ABILITY_TYPES[a].includes(x)))]));
+// Hidden Abilities that need a body part, by the egg groups that can't have it (real-world
+// logic: fur, fat, scales, a shell, a beak, insect eyes, a cud-chewing stomach, a tail fin).
+// Every ability not listed here suits any egg group.
+const ALL_EGGS = POKEMON.cats["Egg Group"];
+const eggsBut = (...g) => ALL_EGGS.filter((x) => !g.includes(x));
+const ABILITY_EGGS_NOT = {
+  "Fluffy": ["Mineral", "Amorphous", "Water 2", "Water 3", "Grass"],
+  "Thick Fat": ["Mineral", "Amorphous", "Bug", "Grass", "Water 3"],
+  "Multiscale": eggsBut("Dragon", "Water 1", "Water 2", "Monster", "Undiscovered"),
+  "Shell Armor": ["Amorphous", "Grass", "Fairy", "Flying", "Human-Like"],
+  "Big Pecks": eggsBut("Flying", "Water 1", "Undiscovered"),
+  "Compound Eyes": eggsBut("Bug", "Undiscovered"),
+  "Cud Chew": eggsBut("Field", "Undiscovered"),
+  "Propeller Tail": eggsBut("Water 1", "Water 2", "Water 3", "Dragon", "Undiscovered"),
+};
+const abilityByEgg = (abilities) => Object.fromEntries(ALL_EGGS.map((g) => [g, abilities.filter((a) => !(ABILITY_EGGS_NOT[a] || []).includes(g))]));
+POKEMON_FIT["Hidden Ability"]["Egg Group"] = abilityByEgg(POKEMON.cats["Hidden Ability"]);
+// Gender by egg group: groups that breed are male or female; only blobs, minerals,
+// legendaries and Ditto can be genderless (Ditto always is).
+POKEMON_FIT.Gender = { "Egg Group": Object.fromEntries(ALL_EGGS.map((g) =>
+  [g, g === "Ditto" ? ["Genderless"] : ["Mineral", "Amorphous", "Undiscovered"].includes(g) ? ["Male", "Female", "Genderless"] : ["Male", "Female"]])) };
 // Halal places to eat at KLIA2 (terminal, gateway@klia2 mall and airside piers): JAKIM-certified
 // or Muslim-owned, as reported by klia2.info, RouteJunction, AirportMY and Halal Ke Tak? (Nov 2026).
 // Pork-free-only places (DIN by Din Tai Fung) and bars (The Refinery) are left out.
@@ -5479,7 +5503,7 @@ const ultimateMulti = () => {
       cat("Gender", ["Male", "Female", "Genderless"], { fit: { "Egg Group": byEgg((g) =>
         ["Mineral", "Amorphous", "Ditto"].map(eggNamed).includes(g) ? ["Genderless"] : g === EGG_UNDISCOVERED ? ["Male", "Female", "Genderless"] : ["Male", "Female"]) } }),
       cat("Nature", [...POKEMON.cats.Nature], { badges: natureBadges(POKEMON.cats.Nature) }),
-      cat("Hidden Ability", Object.keys(HIDDEN_ABILITIES), { notes: { ...HIDDEN_ABILITIES } }),
+      cat("Hidden Ability", Object.keys(HIDDEN_ABILITIES), { notes: { ...HIDDEN_ABILITIES }, fit: { "Egg Group": abilityByEgg(Object.keys(HIDDEN_ABILITIES)) } }),
       cat("Activity", ["Daytime", "Nocturnal"], { fit: { Type: byType((t) => {
         const day = typesOf(t).some((x) => x === "Grass" || x === "Fairy"), night = typesOf(t).some((x) => x === "Ghost" || x === "Dark");
         return day === night ? ["Daytime", "Nocturnal"] : day ? ["Daytime"] : ["Nocturnal"];
@@ -6457,6 +6481,25 @@ function load() {
     d.lists.sort((a, b) => at(a) - at(b));
   }
   d.listOrder2 = true;
+  // Once: tighter logic in the generators (options you added yourself go with anything).
+  // Pokémon Generator: gender follows the egg group. Both Pokémon generators: abilities that need
+  // a body part follow the egg group. Game Idea: UI only gets no Possess objects or Steer a partner.
+  if (!d.generatorLogic1) {
+    const multi = (name) => d.lists.find((l) => l.type === "multi" && l.name === name);
+    const catOf = (l, name) => l && l.cats.find((c) => c.name === name);
+    [POKEMON.name, ULTIMATE.name].forEach((name) => {
+      const ha = catOf(multi(name), "Hidden Ability");
+      if (ha) ha.fit = { ...ha.fit, "Egg Group": abilityByEgg(ha.items) };
+    });
+    const gender = catOf(multi(POKEMON.name), "Gender");
+    if (gender && !(gender.fit && gender.fit["Egg Group"])) gender.fit = { ...gender.fit, "Egg Group": structuredClone(POKEMON_FIT.Gender["Egg Group"]) };
+    const gi = multi(GAME_IDEA.name);
+    (gi ? gi.cats.filter((c) => /^Twist \d$/.test(c.name)) : []).forEach((c) => {
+      const row = c.fit && c.fit["Camera angle"] && c.fit["Camera angle"]["UI only"];
+      if (row) c.fit["Camera angle"]["UI only"] = row.filter((t) => !["Possess objects", "Steer a partner"].includes(t));
+    });
+    d.generatorLogic1 = true;
+  }
   // Once (and on new installs): the generators get a Generator label, after Fun.
   if (!d.generatorLabel) {
     ["Pokémon Generator", "Ultimate Poké/Pal Generator", "Game Idea Generator", "Fictional Brand Generator"].forEach((name) => {
@@ -8849,8 +8892,8 @@ document.addEventListener("submit", (e) => {
 
 /* =========================================================
    6b. Drag to reorder
-   Lists: drag the ⋮⋮ handle, or press and hold a row.
-   Items: drag the ⋮⋮ handle (holding a text field selects text).
+   Lists: press and hold the ⋮⋮ handle or a row, then drag.
+   Items: press and hold the ⋮⋮ handle, then drag (holding a text field selects text).
    ========================================================= */
 const HOLD_MS = 400;
 let hold = null;          // waiting for a long-press to finish
@@ -8861,8 +8904,9 @@ document.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || drag) return;
   const row = e.target.closest("[data-sort] > *");
   if (!row) return;
-  if (e.target.closest(".grip")) { e.preventDefault(); startDrag(row, e.pointerId, e.clientX, e.clientY); return; }
-  if (!["lists", "cats", "combo"].includes(row.parentElement.dataset.sort) || e.target.closest(".eyebtn")) return;
+  // The ⋮⋮ handle lifts the row after a press and hold too, so a quick swipe over it still scrolls.
+  const onGrip = !!e.target.closest(".grip");
+  if (!onGrip && (!["lists", "cats", "combo"].includes(row.parentElement.dataset.sort) || e.target.closest(".eyebtn"))) return;
   const h = { row, id: e.pointerId, x: e.clientX, y: e.clientY };
   h.timer = setTimeout(() => { hold = null; startDrag(h.row, h.id, h.x, h.y); }, HOLD_MS);
   hold = h;
