@@ -2760,7 +2760,7 @@ const FB_FIT = (() => {
     "Keycap": all,
     "T-shirt": all,
     "Socks": all,
-    "Light": all,
+    "Lamp": all,
     "Tissue holder": but(...army, "Oscorp", "Skynet", "Ammu-Nation", "Akatsuki", "12 Moons", "Monster Association", "Hero Association", "Men in Black"),
     "Jar / bottle": but("Ollivanders", "Skynet", "Ammu-Nation", "Daily Bugle", "AOT Military Police", "12 Moons", "Monster Association", "Men in Black"),
     "Bag": all,
@@ -6489,6 +6489,16 @@ function load() {
     }
   }
   d.userManagement = true;
+  // Once: the "Light" output is called "Lamp".
+  if (!d.lampOutput) {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), was = "Light", now = "Lamp";
+    const c = l && l.cats && l.cats.find((x) => x.name === "Output"), i = c ? c.items.indexOf(was) : -1;
+    if (i >= 0 && !c.items.includes(now)) {
+      c.items[i] = now;
+      renameOption(l, c, was, now);
+    }
+  }
+  d.lampOutput = true;
   // What to Watch, after Order mamak. It comes back if deleted.
   if (!d.lists.some((l) => l.name === WATCH.name)) {
     const at = d.lists.findIndex((l) => l.name === MAMAK.name);
@@ -9508,7 +9518,7 @@ const FB_KIND = {
   video: ["Motion social media posts", "AI video", "Event photography and video footage"],
   book: ["eBooks", "Printed books"],
   resume: ["Resume"],
-  product: ["Product design", "Furniture design", "Automotive design", "Physical models", "Fridge magnet", "Mousepad", "Phone / tablet / laptop case", "TnG / debit / credit card sticker", "Tufting rug", "Keycap", "T-shirt", "Socks", "Light", "Tissue holder", "Jar / bottle", "Bag", "Hat / cap"],
+  product: ["Product design", "Furniture design", "Automotive design", "Physical models", "Fridge magnet", "Mousepad", "Phone / tablet / laptop case", "TnG / debit / credit card sticker", "Tufting rug", "Keycap", "T-shirt", "Socks", "Lamp", "Tissue holder", "Jar / bottle", "Bag", "Hat / cap"],
   visual: ["Static posters", "Social media posts", "Logos", "Wayfinders / signage", "Webinar backgrounds", "Packaging design", "Freehand illustration", "Game artwork", "3D renders", "Product presentation boards"],
 };
 // An Output inside a sentence: "Lottie UI animations", "a corporate website", "packaging design".
