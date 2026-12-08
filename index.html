@@ -2686,6 +2686,8 @@ const FB_BRANDS = {
   "The Chomps": "Our own superhero team, me and my friends as kids: names, powers, costumes, the logo",
   "Pokémon Centre": "Pokémon: the red roof, Nurse Joy, the healing machine, free healing for every trainer",
   "Poké Mart": "Pokémon: the blue roof, Poké Balls, Potions and everything else a trainer needs",
+  "Kyoshi Warriors": "Avatar: The Last Airbender: Kyoshi Island, war fans, face paint, green armour",
+  "Teen Titans": "Cartoon Network series (2003): Titans Tower, the T-Car, communicators, \"Titans, go!\"",
 };
 // Which brands each output goes with: the ones that could really ask for it.
 const FB_FIT = (() => {
@@ -2694,8 +2696,8 @@ const FB_FIT = (() => {
   const food = ["Warung Azlee / Mazlan", "Ichiraku Ramen", "Krusty Krab", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Gusteau's Restaurant", "Adample's Magic Cafe"];
   const shops = ["Ollivanders", "JojaMart", "Ammu-Nation", "Pelican Farm", "Poké Mart"];
   const corps = ["Monsters, Inc.", "Wayne Enterprises", "Stark Industries", "Oscorp", "Umbrella Corp"];
-  const heroes = ["Avengers", "Justice League", "X-Men", "Fantastic Four"];
-  const army = ["AOT Scouts", "AOT Garrison", "AOT Military Police"];
+  const heroes = ["Avengers", "Justice League", "X-Men", "Fantastic Four", "Teen Titans"];
+  const army = ["AOT Scouts", "AOT Garrison", "AOT Military Police", "Kyoshi Warriors"];
   const shown = but("Men in Black", "12 Moons"); // the rest don't hide from the public
   const landing = but("Men in Black", "12 Moons", "Skynet", "Monster Association");
   const app = only(...food, ...shops, ...corps, ...heroes, "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
@@ -2714,7 +2716,7 @@ const FB_FIT = (() => {
     "Webinar backgrounds": only(...corps, ...heroes, "JojaMart", "Skynet", "Daily Bugle", "Jurassic Park", "UA Hero School", "Hogwarts School", "Hogwarts Houses",
       "Hero Association", "Men in Black", "Akatsuki", "The Chomps", "Pokémon Centre", "Poké Mart"),
     "Packaging design": only(...food, ...shops, ...corps, ...heroes, "AOT Scouts", "Team Rocket", "Jurassic Park", "Men in Black", "Ghostbusters", "The Chomps", "Pokémon Centre"),
-    "Event photography and video footage": only(...corps, ...heroes, "Hogwarts School", "Hogwarts Houses", "ATLA Four Nations", "AOT Scouts", "AOT Military Police",
+    "Event photography and video footage": only(...corps, ...heroes, "Hogwarts School", "Hogwarts Houses", "ATLA Four Nations", "AOT Scouts", "AOT Military Police", "Kyoshi Warriors",
       "Pelican Farm", "Krusty Krab", "Freddy Fazbear's Pizza", "JojaMart", "Wonka Chocolate", "Gusteau's Restaurant", "Daily Bugle", "Jurassic Park",
       "Hero Association", "UA Hero School", "Ghostbusters", "Adample's Magic Cafe", "The Chomps", "Pokémon Centre", "Poké Mart"),
     "Landing page": landing,
@@ -6435,16 +6437,20 @@ function load() {
     d.lists.splice(at < 0 ? d.lists.length : at + 1, 0, fictionalBrandMulti());
   }
   // Once: Pokémon Centre and Poké Mart join the brands, with the outputs each goes with.
-  if (!d.brandsPokemon) {
-    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), c = l.cats && l.cats.find((x) => x.name === "Fictional brand");
-    if (c) ["Pokémon Centre", "Poké Mart"].forEach((b) => {
+  const addBrands = (names) => {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), c = l && l.cats && l.cats.find((x) => x.name === "Fictional brand");
+    if (c) names.forEach((b) => {
       if (c.items.includes(b)) return;
       c.items.push(b);
       c.notes = { ...(c.notes || {}), [b]: FB_BRANDS[b] };
       Object.entries((c.fit && c.fit.Output) || {}).forEach(([o, r]) => { if (FB_FIT[o] && FB_FIT[o].includes(b)) r.push(b); });
     });
-  }
+  };
+  if (!d.brandsPokemon) addBrands(["Pokémon Centre", "Poké Mart"]);
   d.brandsPokemon = true;
+  // Once: Kyoshi Warriors and Teen Titans join them.
+  if (!d.brandsKyoshiTitans) addBrands(["Kyoshi Warriors", "Teen Titans"]);
+  d.brandsKyoshiTitans = true;
   // Once: "Responsive mobile web" is gone from its outputs.
   if (!d.noMobileWeb) {
     const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), v = "Responsive mobile web";
