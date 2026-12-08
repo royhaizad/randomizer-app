@@ -2728,7 +2728,7 @@ const FB_FIT = (() => {
     "Operational dashboard": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Team Rocket",
       "Daily Bugle", "Jurassic Park", "Akatsuki", "Demon Slayer Corps", "Hero Association", "Men in Black", "Ghostbusters", "Pokémon Centre", "Poké Mart"),
     "Government e-service portal": only("ATLA Four Nations", "AOT Garrison", "AOT Military Police", "Hero Association", "Men in Black", "Pokémon Centre"),
-    "Enterprise system": only(...corps, "JojaMart", "Ammu-Nation", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Daily Bugle", "Jurassic Park", "Hero Association", "Pokémon Centre", "Poké Mart"),
+    "User Management System": only(...corps, "Hogwarts School", "UA Hero School", "Men in Black", "JojaMart", "Ammu-Nation", "Freddy Fazbear's Pizza", "Wonka Chocolate", "Daily Bugle", "Jurassic Park", "Hero Association", "Pokémon Centre", "Poké Mart"),
     "Fintech platform": only("Wayne Enterprises", "Stark Industries", "JojaMart", "Team Rocket", "Akatsuki", "Poké Mart"),
     "Data and statistics system": only(...corps, ...heroes, ...army, "Skynet", "JojaMart", "Pelican Farm", "Hogwarts School", "ATLA Four Nations", "Daily Bugle",
       "Jurassic Park", "Demon Slayer Corps", "Hero Association", "UA Hero School", "Men in Black", "Pokémon Centre", "Poké Mart"),
@@ -2774,7 +2774,7 @@ const FICTIONAL_BRAND = {
   cats: [
     { name: "Output", items: FB_OUTPUTS,
       notes: {
-        "Landing page": "Leads to a CTA", "Mobile app": "Such as IoT agriculture, ticketing or smart city", "Enterprise system": "Vendor management",
+        "Landing page": "Leads to a CTA", "Mobile app": "Such as IoT agriculture, ticketing or smart city", "User Management System": "E.g. user registration such as vendors, students, workers, etc.",
         "AI video": "Digital greeting card", "Personal portfolio website": "For one of the brand's people", "Resume": "For one of the brand's people", "Bag": "Any kind",
       },
       badges: Object.fromEntries(FB_OUTPUTS.slice(0, FB_OUTPUTS.indexOf("Resume") + 1).map((o) => [o, ["Roy boleh buat"]])) },
@@ -6475,6 +6475,20 @@ function load() {
     }
   }
   d.cardSticker = true;
+  // Once: "Enterprise system" becomes "User Management System" (registering vendors, students,
+  // workers…), and the schools and Men in Black go with it too.
+  if (!d.userManagement) {
+    const l = d.lists.find((x) => x.name === FICTIONAL_BRAND.name), was = "Enterprise system", now = "User Management System";
+    const c = l && l.cats && l.cats.find((x) => x.name === "Output"), i = c ? c.items.indexOf(was) : -1;
+    if (i >= 0 && !c.items.includes(now)) {
+      c.items[i] = now;
+      renameOption(l, c, was, now);
+      if (!c.notes || !c.notes[now] || c.notes[now] === "Vendor management") c.notes = { ...(c.notes || {}), [now]: FICTIONAL_BRAND.cats[0].notes[now] };
+      const b = l.cats.find((x) => x.name === "Fictional brand"), r = b && b.fit && b.fit.Output && b.fit.Output[now];
+      if (r) ["Hogwarts School", "UA Hero School", "Men in Black"].forEach((x) => { if (b.items.includes(x) && !r.includes(x)) r.push(x); });
+    }
+  }
+  d.userManagement = true;
   // What to Watch, after Order mamak. It comes back if deleted.
   if (!d.lists.some((l) => l.name === WATCH.name)) {
     const at = d.lists.findIndex((l) => l.name === MAMAK.name);
@@ -9487,7 +9501,7 @@ PROMPTS["Ultimate Poké/Pal Generator"] = creaturePrompt(true);
 const FB_KIND = {
   web: ["Landing page", "Corporate website", "Government website", "Microsite", "Personal portfolio website", "Web advertisements"],
   app: ["Mobile app", "Clickable prototypes"],
-  system: ["Operational dashboard", "Government e-service portal", "Enterprise system", "Fintech platform", "Data and statistics system"],
+  system: ["Operational dashboard", "Government e-service portal", "User Management System", "Fintech platform", "Data and statistics system"],
   designSystem: ["Design system / Figma component library"],
   guidelines: ["Design documentation and guidelines"],
   motionCode: ["Website motion graphics", "Lottie UI animations"],
@@ -9499,7 +9513,7 @@ const FB_KIND = {
 };
 // An Output inside a sentence: "Lottie UI animations", "a corporate website", "packaging design".
 const lowName = (s) => s.split(" ").map((w) => (/[A-Z]/.test(w.slice(1)) || /^(Figma|Lottie)$/.test(w) ? w : w.toLowerCase())).join(" ");
-const withArticle = (s) => (/(s|design|footage|artwork|signage)$/i.test(s) ? "" : /^[aeiou]/i.test(s) ? "an " : "a ") + lowName(s);
+const withArticle = (s) => (/(s|design|footage|artwork|signage)$/i.test(s) ? "" : /^([aeio]|u(?!s|ni))/i.test(s) ? "an " : "a ") + lowName(s); // "a user", "an operational"
 const FB_ROLE = {
   web: "a senior web designer and front-end developer", app: "a senior product designer and front-end developer",
   system: "a senior product designer for complex systems and a front-end developer", designSystem: "a design systems lead",
@@ -9526,6 +9540,7 @@ const fbMake = (kind, out, brand) => ({
     "The main screens a real user needs every day: navigation, tables, filters, search, forms with validation, and detail views.",
     "Charts drawn in SVG or canvas from realistic sample data from the brand's world.",
     "User roles and permissions, where they matter.",
+    ...(/user management/i.test(out) ? ["Registration for each kind of user the brand deals with (such as vendors, students or workers): sign-up, approval, profiles, statuses and an activity log."] : []),
     "Works from tablet to desktop, in light and dark themes.",
     "One line per screen: what it's for and what data it shows.",
   ]],
