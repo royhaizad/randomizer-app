@@ -524,6 +524,9 @@ STYLES[style].slice(4).forEach((f) => document.head.append(Object.assign(documen
     color: var(--muted); font-size: 14px; font-weight: 500;
   }
   .linkbtn:active { background: var(--surface-2); }
+  /* Copy prompt (Generator lists): under the result, quieter than Copy Result but clearly a button. */
+  .prompt-btn { flex: none; align-self: stretch; width: 100%; height: 52px; margin-top: 4px; color: var(--accent-text); border-color: var(--accent); }
+  .actions .prompt-btn { margin-top: 6px; }
   .shot-box { display: grid; place-items: center; height: min(56dvh, 520px); margin-bottom: 16px; }
   .shot-box img { max-width: 100%; max-height: min(56dvh, 520px); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.25); }
   .shot-box .hint { margin: 0; }
@@ -1451,6 +1454,7 @@ const PIXEL = (() => {
     gear: art(`....###.... .##.###.##. .#########. ..##...##.. ###.....### ###.....### ###.....### ..##...##.. .#########. .##.###.##. ....###....`, 22),
     sort: art(`..#.....#.. .###....#.. #####...#.. ..#.....#.. ..#.....#.. ..#...##### ..#....###. ..#.....#..`, 18),
     copy: art(`######... #....#... #....#... #..###### #..#....# ####....# ...#....# ...######`, 18),
+    sparkle: art(`....#....#. ....#...### ....#....#. ...###..... ######### ...###..... ....#...... ....#...... ....#......`, 18),
     brush: art(`........## .......### ......###. .....###.. .##.###... ####.#.... ####...... .###...... ##........`, 20),
     tag: art(`#######... ##..####.. ##..#####. ########## #########. .#######.. ..#####... ...###.... ....#.....`, 18),
   };
@@ -7416,6 +7420,7 @@ I.image = ic("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1
 I.search = ic("M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z|M21 21l-4.35-4.35", 18);
 I.chevDown = ic("M6 9l6 6 6-6", 18, 2.4);
 I.copy = ic("M11 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z|M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1", 18);
+I.sparkle = ic("M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z|M20 3v4|M22 5h-4", 18);
 I.brush = ic("M14.6 17.9L3.9 15|M18.4 2.6a1 1 0 1 1 3 3l-4 4a.5.5 0 0 0 0 .7l.9 1a2.4 2.4 0 0 1 0 3.4l-.9.9a.5.5 0 0 1-.7 0L8.4 7.3a.5.5 0 0 1 0-.7l.9-.9a2.4 2.4 0 0 1 3.4 0l1 .9a.5.5 0 0 0 .7 0z|M9 8c-1.8 2.7-4 3.5-6.6 4a.5.5 0 0 0-.3.8l7.3 8.8a1 1 0 0 0 1.2.2C12.7 20.4 16 16.8 16 15", 20);
 I.moon = ic("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", 20);
 I.gear = ic("M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z|M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", 22);
@@ -7679,6 +7684,7 @@ function renderResult(list) {
       ${on.length ? `
       <div class="actions">
         <button class="linkbtn" data-act="pick" ${spinning ? 'aria-disabled="true"' : ""}>${I.hand} Pick by hand</button>
+        ${isGenerator(list) ? `<button class="btn prompt-btn" data-act="copyPrompt" ${spinning ? 'aria-disabled="true"' : ""}>${I.sparkle} Copy prompt</button>` : ""}
       </div>
       <div class="btn-row rollbar">
         <button class="btn" data-act="reroll" ${spinning ? 'aria-disabled="true"' : ""}>${I.reroll} Reroll</button>
@@ -7810,6 +7816,7 @@ function renderCombo(list) {
       ? `<div class="slots"><div class="slots-glow"></div><div class="slots-frame"><div class="bulbs"></div>${combo}</div></div>`
       : combo;
     stage += `<button class="linkbtn" data-act="hideSheet" ${off}>${I.eye} ${cur.hidden.size ? `Show or hide · ${live.length - shown.length} hidden` : "Show or hide categories"}</button>`;
+    if (isGenerator(list)) stage += `<button class="btn prompt-btn" data-act="copyPrompt" ${off}>${I.sparkle} Copy prompt</button>`;
     cur.reveal = false;
   }
 
@@ -8407,6 +8414,7 @@ const actions = {
   closeSheet,
 
   copyResult: () => copyText(cur.item),
+  copyPrompt: () => { const list = currentList(); if (list && cur) copyText(buildPrompt(list), "Prompt copied. Paste it into any AI"); },
   resultSheet: () => openSheet("result"),
   copySheet: () => {
     copyText(isMulti(currentList()) ? cur.copy : cur.item);
@@ -9324,7 +9332,276 @@ async function resultImage(list) {
   return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("No image"))), "image/png"));
 }
 
-async function copyText(s) {
+/* =========================================================
+   Copy prompt. Lists labelled "Generator" get a button under the result that copies a ready-to-paste
+   prompt for any AI, built from the result as it shows: only the categories on show, with their
+   descriptions, badges and reference links.
+   To give a generator its own prompt, add PROMPTS["<list name>"] = (t) => ({ role, task, title, make, bar }).
+   `t` is { list, traits, get }: get("Category") is that category's first value. `make` and `bar` are lists;
+   an entry in `make` can be [text, [sub-points]]. Any other Generator list uses PROMPTS.any.
+   ========================================================= */
+const isGenerator = (list) => !!list && (list.labels || []).includes("Generator");
+
+// The result on screen: [{ cat, values: [{ text, notes, badges }], links: [{ label, url }] }], one per row.
+function promptTraits(list) {
+  const texts = (el, sel) => [...el.querySelectorAll(sel)].map((n) => n.textContent.trim()).filter(Boolean);
+  if (!isMulti(list)) {
+    const note = list.notes && list.notes[cur.item];
+    return [{ cat: list.name, values: [{ text: cur.item, notes: note ? [note] : [], badges: badgesOf(list, cur.item) }], links: [] }];
+  }
+  return [...document.querySelectorAll(".combo .combo-row")].map((row) => {
+    const cat = (id) => list.cats.find((c) => c.id === id);
+    const value = (el, c) => {
+      const v = c && cur.picks[c.id];
+      // "None" rolls are left out: the AI treats every line as a requirement.
+      if (!c || v == null || isEmptyVal(c, v) || /^none$/i.test(String(v).trim())) return null;
+      const text = shownVal(cur, c, v), seen = String(text).toLowerCase();
+      // Notes that only repeat the value ("2D side-scrolling — 2D") add nothing.
+      const notes = texts(el, ".opt-note").filter((n) => !seen.includes(n.toLowerCase()));
+      return { text, notes, badges: c.hideBadges ? [] : optionBadges(list, c, v) };
+    };
+    const values = row.dataset.cats
+      ? [...row.querySelectorAll(".combo-sub")].map((el) => value(el, cat(el.dataset.cat)))
+      : [value(row, cat(row.dataset.cat))];
+    const links = [...row.querySelectorAll(".pics a")].map((a) => ({ label: a.textContent.trim(), url: a.href }));
+    return { cat: row.querySelector(".combo-cat").textContent.trim(), values: values.filter(Boolean), links };
+  }).filter((t) => t.values.length);
+}
+
+function buildPrompt(list) {
+  const traits = promptTraits(list);
+  const get = (name) => { const t = traits.find((x) => x.cat.toLowerCase() === name.toLowerCase()); return t ? t.values[0].text : null; };
+  const p = (PROMPTS[list.name] || PROMPTS.any)({ list, traits, get });
+  const tidy = (s) => String(s).trim().replace(/[.:;,]+$/, "");
+  const one = (v) => `${v.text}${v.badges.length && !p.noBadges ? ` [${v.badges.join(", ")}]` : ""}${v.notes.length ? ` — ${v.notes.map(tidy).join(". ")}` : ""}`;
+  const details = traits.map((t) => {
+    const head = t.values.length > 1 ? `- ${t.cat}:\n${t.values.map((v) => `  • ${one(v)}`).join("\n")}` : `- ${t.cat}: ${one(t.values[0])}`;
+    return head + t.links.map((l) => `\n  Reference pictures (${l.label}): ${l.url}`).join("");
+  }).join("\n");
+  const make = p.make.map((m, i) => (Array.isArray(m) ? `${i + 1}. ${m[0]}\n${m[1].map((s) => `   - ${s}`).join("\n")}` : `${i + 1}. ${m}`)).join("\n");
+  return [
+    p.role,
+    p.task,
+    `${p.title || "THE DETAILS"} (rolled at random; treat every item as a requirement)\n${details}`,
+    `WHAT TO MAKE\n${make}`,
+    `QUALITY BAR\n${p.bar.map((b) => `- ${b}`).join("\n")}`,
+    `BEFORE YOU START\nAsk me up to 3 short questions about anything that would change the result, each with your suggested answer so I can simply reply "yes". Wait for my answers, then deliver everything above in full.`,
+  ].join("\n\n");
+}
+
+const PROMPTS = {};
+const ONE_FILE = "one complete index.html file (HTML, CSS and JavaScript; Google Fonts allowed, no other libraries or downloads) that runs by opening it in a browser";
+const NO_GAPS = "Complete: no placeholders, lorem ipsum or TODOs, and nothing left out \"for brevity\".";
+
+PROMPTS.any = ({ list }) => ({
+  role: "You are a world-class creative director and maker, expert in whatever field these details point to: art, design, games, writing, products or software.",
+  task: `Turn the details below, rolled at random from my "${list.name}" list${list.description ? ` (${tidyEnd(list.description)})` : ""}, into one finished, high-quality piece of work.`,
+  make: [
+    "Decide the best thing to make from these details and say it in one line: for example a playable web prototype for a game, a working website or app, ready-to-paste image-AI prompts plus a design spec for visual work, or a document for writing and plans.",
+    "A short concept: how all the details fit together into one idea.",
+    `The work itself, complete. If it's code: ${ONE_FILE}. If it's visual: the design described precisely, plus ready-to-paste prompts for an image AI, each complete on its own.`,
+    "A few lines on the choices you made, and 3 ideas to take it further.",
+  ],
+  bar: ["Every detail is used visibly, not just mentioned.", "Original and specific, never generic.", NO_GAPS],
+});
+function tidyEnd(s) { return String(s).trim().replace(/[.]+$/, ""); }
+
+PROMPTS["Game Idea Generator"] = () => ({
+  role: "You are an award-winning game designer and a senior web game developer who ships polished, fun browser games.",
+  task: "Turn the game idea below into a design brief and a small but complete playable prototype that runs in a web browser on desktop and mobile. If part of the idea is too big for a prototype (an open world, online play), build a small slice that still shows it, and say what you cut.",
+  title: "THE GAME IDEA",
+  make: [
+    "A one-paragraph pitch: the player fantasy, who you play, and why these pieces belong together.",
+    ["A design brief, in short bullet points:", [
+      "Core loop: what the player does second to second, and what changes from run to run (or level to level).",
+      "Controls: every action, for keyboard (and mouse if needed) and for touch.",
+      "The player character: look, moves and powers, and how the world and powers shape them.",
+      "Enemies, obstacles and hazards: a list, with what each one does and how to beat it.",
+      "Items and power-ups: a list, with what each one does and how long it lasts.",
+      "Twists: how each one works in play, step by step.",
+      "World and level structure: how the map is built, and how difficulty ramps up over the first 3 minutes.",
+      "Screens and HUD: start screen, what's on screen while playing, pause, game over.",
+      "Art direction: palette (hex codes), shapes, animation, and how to capture the art style with graphics drawn in code.",
+      "Audio: music mood and the main sound effects, all generated in code with the Web Audio API.",
+    ]],
+    [`The playable prototype: ${ONE_FILE.replace("Google Fonts allowed, no other libraries", "canvas, no libraries")}.`, [
+      "Start screen, play, fail (or win), score and best score (saved in localStorage), restart.",
+      "Pause, and a mute button; sound starts after the first tap or key press.",
+      "Keyboard and touch controls; fits any screen, portrait and landscape.",
+      "Code in clear, commented sections: config, input, entities, world generation, collisions, rendering, audio, UI.",
+    ]],
+    "After the code: how to play, what's in the prototype and what's left out, and 3 ideas for the next version.",
+  ],
+  bar: [
+    "Fun within 10 seconds; a new player gets it without reading instructions.",
+    "Every rolled item is felt in play, not just mentioned in text.",
+    "Smooth 60 fps on a mid-range phone, and no errors in the console.",
+    "Original characters, names and art inspired by the references: no copyrighted sprites, logos, music or character names.",
+    NO_GAPS,
+  ],
+});
+
+// Pokémon Generator and Ultimate Poké/Pal roll traits, not a creature: the AI designs a new one.
+const creaturePrompt = (pal) => ({ get }) => ({
+  role: `You are an award-winning creature designer and game designer, with years of work on monster-collecting games like Pokémon${pal ? " and Palworld" : ""}.`,
+  task: `Design a brand-new, original creature with exactly the traits below, ${pal ? "for a game that mixes Pokémon-style battles with Palworld-style survival, base building and work" : "as if for the next Pokémon game"}.`,
+  title: "THE CREATURE'S TRAITS",
+  make: [
+    "Concept: its name (and where the name comes from), a one-line idea, and how each trait shaped the design.",
+    ["Design sheet:", [
+      "Look: silhouette, body shape, colours (hex codes), markings and key features, and what makes it recognisable at a glance.",
+      "Size and weight, habitat, behaviour and diet.",
+      "A dex entry: two or three sentences.",
+      "Type, ability and hidden ability, and what each one does in battle.",
+      "Base stats (HP, Attack, Defense, Sp. Atk, Sp. Def, Speed) and their total, fitting its stage, rarity and nature.",
+      "Moves: 4 signature or level-up moves and 4 it can learn, each with type, power and effect.",
+      "Evolution line: every stage before and after it, how and when it evolves, and how the look changes.",
+      "Gender, nature, form and shiny details, where rolled.",
+      ...(pal ? ["Palworld side: work suitability with levels and what it does at a base, a partner skill, its passive skills and IV, and how its alpha version looks and differs."] : []),
+    ]],
+    ["Ready-to-paste prompts for an image AI, each a full paragraph and complete on its own:", [
+      "Official artwork: the creature alone, full body, three-quarter view, clean cel-shaded monster-collecting game art, plain white background, no text.",
+      "In its habitat: the creature doing something typical in its natural setting, cinematic lighting.",
+      "The evolution line side by side, same style and scale.",
+      `${get("Shiny") === "Yes" ? "Its shiny colours" : "A shiny variant"}${pal ? " and its alpha version" : ""}, in the same pose as the official artwork.`,
+    ]],
+  ],
+  bar: [
+    "Completely original: not a recolour or mix of an existing creature, and no existing names.",
+    "Every rolled trait shows in the design or the stats, not just in the list.",
+    "Stats, moves and abilities make sense together for its type, nature and stage.",
+    "A strong, simple silhouette that still reads at icon size; friendly for all ages.",
+    "The image prompts describe the same creature every time: colours, features and proportions.",
+  ],
+});
+PROMPTS["Pokémon Generator"] = creaturePrompt(false);
+PROMPTS["Ultimate Poké/Pal Generator"] = creaturePrompt(true);
+
+// Fictional Brand Generator: what to make depends on the Output it rolled.
+const FB_KIND = {
+  web: ["Landing page", "Corporate website", "Government website", "Microsite", "Personal portfolio website", "Web advertisements"],
+  app: ["Mobile app", "Clickable prototypes"],
+  system: ["Operational dashboard", "Government e-service portal", "Enterprise system", "Fintech platform", "Data and statistics system"],
+  designSystem: ["Design system / Figma component library"],
+  guidelines: ["Design documentation and guidelines"],
+  motionCode: ["Website motion graphics", "Lottie UI animations"],
+  video: ["Motion social media posts", "AI video", "Event photography and video footage"],
+  book: ["eBooks", "Printed books"],
+  resume: ["Resume"],
+  product: ["Product design", "Furniture design", "Automotive design", "Physical models", "Fridge magnet", "Mousepad", "Phone / tablet / laptop case", "TnG / debit / credit card sticker", "Tufting rug", "Keycap", "T-shirt", "Socks", "Light", "Tissue holder", "Jar / bottle", "Bag", "Hat / cap"],
+  visual: ["Static posters", "Social media posts", "Logos", "Wayfinders / signage", "Webinar backgrounds", "Packaging design", "Freehand illustration", "Game artwork", "3D renders", "Product presentation boards"],
+};
+// An Output inside a sentence: "Lottie UI animations", "a corporate website", "packaging design".
+const lowName = (s) => s.split(" ").map((w) => (/[A-Z]/.test(w.slice(1)) || /^(Figma|Lottie)$/.test(w) ? w : w.toLowerCase())).join(" ");
+const withArticle = (s) => (/(s|design|footage|artwork|signage)$/i.test(s) ? "" : /^[aeiou]/i.test(s) ? "an " : "a ") + lowName(s);
+const FB_ROLE = {
+  web: "a senior web designer and front-end developer", app: "a senior product designer and front-end developer",
+  system: "a senior product designer for complex systems and a front-end developer", designSystem: "a design systems lead",
+  guidelines: "a brand designer who writes brand books", motionCode: "a senior motion designer and front-end developer",
+  video: "a senior motion designer and director", book: "a book designer and writer", resume: "a senior designer and copywriter",
+  product: "a senior industrial and product designer", visual: "a senior graphic designer and illustrator",
+};
+const fbMake = (kind, out, brand) => ({
+  web: [`The ${lowName(out)}: ${ONE_FILE}.`, [
+    `Every section a real ${lowName(out)} needs, with real copywriting in the brand's voice.`,
+    ...(out === "Web advertisements" ? ["A set of animated HTML5 banners in the standard sizes 300×250, 728×90, 160×600 and 320×50, shown together on the page."] : []),
+    "Responsive from phone to desktop; working navigation, buttons and forms (with validation), hover and focus states.",
+    "Imagery made in code (SVG, CSS gradients and patterns) in the brand's style: no broken image links.",
+    "Tasteful motion: entrances and micro-interactions, switched off for people who prefer reduced motion.",
+  ]],
+  app: [`${/prototype/i.test(out) ? "A clickable prototype of the brand's main app" : `A clickable prototype of the ${lowName(out)}`}: ${ONE_FILE}.`, [
+    "5 to 8 key screens with working navigation, in a phone frame on desktop and full screen on a phone.",
+    "Realistic content and data from the brand's world.",
+    "The states that matter: empty, loading, error and success.",
+    "The brand through the whole UI: colours, type, icons (inline SVG) and illustration.",
+    "A short user-flow map: which screen leads where.",
+  ]],
+  system: [`A working front-end of the ${lowName(out)}: ${ONE_FILE}.`, [
+    "The main screens a real user needs every day: navigation, tables, filters, search, forms with validation, and detail views.",
+    "Charts drawn in SVG or canvas from realistic sample data from the brand's world.",
+    "User roles and permissions, where they matter.",
+    "Works from tablet to desktop, in light and dark themes.",
+    "One line per screen: what it's for and what data it shows.",
+  ]],
+  designSystem: [`The ${lowName(out)}:`, [
+    "Design tokens as JSON (W3C design-token format): colour, type, spacing, radius, shadow and motion, for light and dark.",
+    "Components with all their states: button, input, select, checkbox, radio, switch, card, tabs, table, modal, toast and navigation, plus 3 components only this brand's world would need.",
+    "Usage rules for each: when to use it, do's and don'ts, accessibility notes.",
+    `A living style guide showing every token and component, built with the tokens: ${ONE_FILE}.`,
+    "How to set it up in Figma: variable collections and modes, text and effect styles, components and their properties.",
+  ]],
+  guidelines: [`The ${lowName(out)}, as a complete brand book:`, [
+    "Brand story, logo (construction, clear space, minimum size, misuse), colour, type, imagery, iconography, layout grids and tone of voice with examples.",
+    "6 example applications, each shown and explained.",
+    `Laid out like a real guideline document, with the logo and examples drawn in SVG: ${ONE_FILE}.`,
+  ]],
+  motionCode: [`The ${lowName(out)}, made in code:`, [
+    "A storyboard: each beat with timing, what moves, and its easing.",
+    `The animations, each one replayable: ${ONE_FILE.replace("Google Fonts allowed, no other libraries", "Google Fonts and GSAP from a CDN allowed, no other libraries")}.`,
+    "If it's for Lottie: how to rebuild it in After Effects (layers and keyframes) and export it with Bodymovin.",
+  ]],
+  video: [`The ${lowName(out)}:`, [
+    "Concept, format (aspect ratio and length) and the script or voice-over, if any.",
+    "A shot list: every shot with timing, framing, camera move, action and sound.",
+    "A ready-to-paste prompt for a video or image AI for every shot, each complete on its own and consistent in look.",
+    "Music and sound direction, on-screen text, and the end frame with the logo.",
+  ]],
+  book: [`The ${lowName(out).replace(/s$/, "")}:`, [
+    "Title, subtitle and a one-paragraph blurb.",
+    "Table of contents with a 2-3 sentence summary of every chapter, and the full first chapter written.",
+    "The cover described precisely, plus a ready-to-paste image-AI prompt for the cover art.",
+    out === "eBooks" ? `The first chapter laid out as the eBook: ${ONE_FILE}.` : "Interior layout: trim size, margins, grid, type, how chapters open, and print specs (bleed, paper, binding).",
+  ]],
+  resume: [`A resume for someone who works for ${brand}: invent a believable person (role, history and skills from its world), then:`, [
+    `A one-page resume in the brand's look that prints cleanly on A4: ${ONE_FILE}.`,
+    "Real, specific content: achievements with numbers, skills, education and experience, all inside the brand's world.",
+  ]],
+  product: [`The ${lowName(out)}:`, [
+    "Concept: what it is, who it's for, and how the brand's world shows up in it.",
+    "Form, materials, colours and finishes (with hex codes), dimensions, and how it's made.",
+    "Where the brand appears: logo placement, patterns, and details people discover later.",
+    "If it's printed (fabric, sticker, case, magnet, keycap, rug): the flat artwork described exactly, plus an SVG of it.",
+    "Ready-to-paste image-AI prompts: a studio product shot, an in-use lifestyle shot, and a close-up of the details.",
+  ]],
+  visual: [`The ${lowName(out)}:`, [
+    "3 concept directions in one line each; pick the strongest and say why.",
+    "The final design described precisely: format and size, layout and grid, every piece of text, colours, type and imagery.",
+    "Ready-to-paste prompts for an image AI that render the final design (and any sizes or variations the format needs), each complete on its own.",
+    "An SVG version where the design is mostly shapes and type (logos, signage, icons, simple posters).",
+    "Production notes: file formats and export sizes, or print specs (bleed, colour mode).",
+  ]],
+})[kind];
+PROMPTS["Fictional Brand Generator"] = (t) => {
+  const out = t.get("Output"), brand = t.get("Fictional brand");
+  const kind = out && Object.keys(FB_KIND).find((k) => FB_KIND[k].includes(out));
+  if (!kind || !brand) return PROMPTS.any(t);
+  return {
+    role: `You are an award-winning creative director and ${FB_ROLE[kind]}, known for brand work that feels real enough to ship.`,
+    task: `Create ${withArticle(out)} for ${brand}, treated as a real organisation inside its own world. It's fan work for my portfolio: make original designs inspired by the source, not copies of official logos or art.`,
+    title: "THE BRIEF",
+    noBadges: true, // the Output badges are notes for me, not for the AI
+    make: [
+      ["Brand foundation (short):", [
+        "Who the brand is inside its world, what it offers, and who it's for.",
+        "Voice: 3 words and one example line.",
+        "Logo idea: describe it, and draw it as clean SVG code.",
+        "Colours with hex codes and what each is for; fonts (free Google Fonts) for headings and text.",
+        "Imagery: style, motifs and textures taken from its world.",
+      ]],
+      fbMake(kind, out, brand),
+      "A few lines on the key design choices, and 3 ideas to extend the work.",
+    ],
+    bar: [
+      "Feels like a real, professional piece the brand could actually use.",
+      "Unmistakably this brand: its world, motifs and voice show in the details, not just the name.",
+      "Original work inspired by the source: no copied logos, official art or trademarks.",
+      "Accessible: WCAG AA contrast and readable type sizes.",
+      NO_GAPS,
+    ],
+  };
+};
+
+async function copyText(s, done = "Copied") {
   try {
     await navigator.clipboard.writeText(s);
   } catch {
@@ -9338,7 +9615,7 @@ async function copyText(s) {
     t.remove();
     if (!ok) return toast("Couldn't copy");
   }
-  toast("Copied");
+  toast(done);
 }
 
 let toastTimer;

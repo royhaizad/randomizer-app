@@ -61,7 +61,7 @@
   const CONTENT = [
     ".head > *", ".topbar > *", ".toolbar > *", ".chips-row", ".list-total", ".no-match", ".view > .hint", ".home-top > .hint",
     ".name-row", ".desc-in", ".view > .label", ".labels-in", ".view > .stack", ".divider", ".pick-filter",
-    ".group-hint", ".view > .btn.ghost", ".dangerbtn", ".actions", ".combo-stage > .linkbtn",
+    ".group-hint", ".view > .btn.ghost", ".dangerbtn", ".actions", ".combo-stage > .linkbtn", ".combo-stage > .prompt-btn",
   ].join(", ");
   const BOTTOM = ".fab, .fabs > *, .rollbar > .btn, .addbar > *";
   function enterScreen(view, dir, was) {
