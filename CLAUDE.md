@@ -19,3 +19,8 @@ More than one Claude session pushes to this repo at the same time. Never undo an
   - `EDITION` in `index.html` (label, starting lists, keepDeleted)
   - the cache name in `sw.js`
 - `CLAUDE.md` and `docs/` are left out of the published site.
+
+## Home Screen widget (roy only)
+- The Android widget "Randomizer" reads `/roy/widget-lists/*.json`.
+- The deploy builds them with `tools/export-lists.mjs` (on roy only). It opens the app with empty storage and saves each starting list with its rules. Never commit `widget-lists/`.
+- If you rename or remove a list, or change how lists store their rules, run `node tools/export-lists.mjs` and check it still writes every list.

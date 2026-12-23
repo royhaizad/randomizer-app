@@ -1,6 +1,10 @@
 # Local preview server (not part of the app)
 .claude/
 
+# The widget's lists: built on each deploy by tools/export-lists.mjs
+widget-lists/
+node_modules/
+
 # Personal notes and data backups
 Randomizer-Handoff*.md
 Randomizer-Backup-*.txt
