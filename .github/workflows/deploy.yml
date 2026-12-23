@@ -36,8 +36,18 @@ jobs:
         with: { ref: adam, path: site/adam }
       - uses: actions/checkout@v4
         with: { ref: default, path: site/default }
-      - name: Leave out git files and notes
-        run: rm -rf site/.git site/.github site/*/.git site/*/.github site/CLAUDE.md site/*/CLAUDE.md site/docs site/*/docs
+      # The Home Screen widget reads its lists from roy/widget-lists/. Only a branch with
+      # tools/export-lists.mjs builds them; if it fails, the site still deploys.
+      - name: Build the widget's lists
+        continue-on-error: true
+        run: |
+          for b in site site/roy site/adam site/default; do
+            if [ -f "$b/tools/export-lists.mjs" ]; then
+              (cd "$b" && npm i --no-save --no-package-lock --silent playwright-core && node tools/export-lists.mjs)
+            fi
+          done
+      - name: Leave out git files, notes and build tools
+        run: rm -rf site/.git site/.github site/*/.git site/*/.github site/CLAUDE.md site/*/CLAUDE.md site/docs site/*/docs site/tools site/*/tools site/node_modules site/*/node_modules
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
